@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Clock } from "lucide-react";
 import MarketingShell, { MarketingCta } from "@/components/landing/MarketingShell";
 import { ARTICLES, getArticle, type ArticleSection } from "@/lib/marketing/articles";
+import AdSlot from "@/components/ads/AdSlot";
 import { articleJsonLd, breadcrumbJsonLd } from "@/lib/seo";
 
 export function generateStaticParams() {
@@ -129,7 +130,11 @@ export default async function BlogArticlePage({
         </header>
 
         {article.sections.map((section, i) => (
-          <Section key={section.heading ?? i} section={section} />
+          <div key={section.heading ?? i}>
+            <Section section={section} />
+            {/* One in-article unit, after the second section */}
+            {i === 1 && article.sections.length > 3 && <AdSlot className="my-10" />}
+          </div>
         ))}
 
         <aside className="panel-strong rounded-2xl p-6 mt-10">
@@ -139,6 +144,8 @@ export default async function BlogArticlePage({
       </article>
 
       <MarketingCta />
+
+      <AdSlot className="mt-16 px-6" />
 
       {related.length > 0 && (
         <section className="max-w-3xl mx-auto px-6 mt-16">

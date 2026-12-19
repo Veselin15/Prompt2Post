@@ -2,6 +2,8 @@ import { auth } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { ensureDbUser } from "@/lib/ensure-user";
+import { showAppAds } from "@/lib/ads";
+import AdSlot from "@/components/ads/AdSlot";
 import { getPostsByUser } from "@/lib/db";
 import { PLAN_LIMITS, resolveFormat } from "@/types";
 import type { Plan } from "@/types";
@@ -111,6 +113,8 @@ export default async function HistoryPage() {
       ) : (
         <HistoryClient posts={items} />
       )}
+
+      {showAppAds(planKey) && <AdSlot placement="app" className="mt-8" />}
     </div>
   );
 }

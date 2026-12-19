@@ -3,6 +3,8 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import { getPostsByUser, getUserPostStats, getDailyPostCounts } from "@/lib/db";
 import { ensureDbUser } from "@/lib/ensure-user";
+import { showAppAds } from "@/lib/ads";
+import AdSlot from "@/components/ads/AdSlot";
 import { PLAN_LIMITS, POST_FORMATS, resolveFormat } from "@/types";
 import CountUp from "@/components/dashboard/CountUp";
 import {
@@ -345,6 +347,8 @@ export default async function DashboardOverview() {
           </Link>
         </div>
       )}
+
+      {showAppAds(dbUser.plan) && <AdSlot placement="app" className="mt-8" />}
     </div>
   );
 }

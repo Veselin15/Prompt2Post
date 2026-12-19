@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import AdSlot from "@/components/ads/AdSlot";
 import MarketingShell from "@/components/landing/MarketingShell";
 import { breadcrumbJsonLd } from "@/lib/seo";
 import TryClient from "./TryClient";
@@ -32,6 +33,7 @@ export default function TryPage() {
         }}
       />
       <TryClient />
+      <AdSlot className="mt-16 px-6" />
     </MarketingShell>
   );
 }

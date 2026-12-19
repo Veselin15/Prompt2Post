@@ -56,6 +56,22 @@ export default function PrivacyPage() {
         (optional publishing). Each processes data only as needed to perform its function.
       </p>
 
+      <h2>Advertising</h2>
+      <p>
+        Some public pages, and the dashboard for users on the free plan, show ads served by
+        <strong> Google AdSense</strong>. Google and its partners may use cookies or similar
+        identifiers to serve ads based on your visits to this and other websites. You can opt out
+        of personalized advertising at{" "}
+        <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">
+          adssettings.google.com
+        </a>{" "}
+        and learn more at{" "}
+        <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">
+          policies.google.com/technologies/ads
+        </a>
+        . Paid plans are ad-free.
+      </p>
+
       <h2>Data retention</h2>
       <p>
         Your content is retained while your account is active. You can delete individual posts at any

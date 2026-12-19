@@ -22,6 +22,7 @@ const isPublicRoute = createRouteMatcher([
   "/twitter-image(.*)",
   // SEO / discovery files and an unauthenticated health probe
   "/robots.txt",
+  "/ads.txt",
   "/sitemap.xml",
   "/llms.txt",
   "/api/health",

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import AdSlot from "@/components/ads/AdSlot";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Check, Sparkles } from "lucide-react";
@@ -143,6 +144,8 @@ export default async function ToolPage({
         </Reveal>
       </section>
 
+      <AdSlot className="mt-20 px-6" />
+
       {/* ── Steps ─────────────────────────────────────────────────────── */}
       <section className="mx-auto mt-24 max-w-5xl px-6">
         <div className="mb-10 text-center">
@@ -233,6 +236,8 @@ export default async function ToolPage({
         title={`Try the ${tool.h1.toLowerCase()} free`}
         subtitle="Type one topic and see a finished carousel in about a minute. No account needed for the first one."
       />
+
+      <AdSlot className="mt-16 px-6" />
 
       {/* ── Internal links ────────────────────────────────────────────── */}
       <section className="mx-auto mt-20 max-w-5xl px-6">

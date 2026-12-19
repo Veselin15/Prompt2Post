@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import AdSlot from "@/components/ads/AdSlot";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Check, Lightbulb, Palette, Wand2 } from "lucide-react";
@@ -85,6 +86,8 @@ export default async function NichePage({
           <p className="text-white/35 text-xs mt-3">3 free posts every month · no card required</p>
         </div>
       </section>
+
+      <AdSlot className="mt-16 px-6" />
 
       {/* Pain points */}
       <section className="max-w-5xl mx-auto px-6 mt-20">
@@ -176,6 +179,8 @@ export default async function NichePage({
         title={`Your next post is one topic away`}
         subtitle={`Join the ${niche.audience} batching a week of carousels in one sitting. 3 free posts every month.`}
       />
+
+      <AdSlot className="mt-16 px-6" />
 
       {/* Cross-links to sibling niches */}
       <section className="max-w-4xl mx-auto px-6 mt-16 text-center">
