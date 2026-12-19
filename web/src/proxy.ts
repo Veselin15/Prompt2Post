@@ -1,4 +1,5 @@
 import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
+import { NextResponse, type NextFetchEvent, type NextRequest } from "next/server";
 import { TOOL_SLUGS } from "@/lib/marketing/tools";
 
 const isPublicRoute = createRouteMatcher([
@@ -40,11 +41,26 @@ const isPublicRoute = createRouteMatcher([
   "/api/instagram/schedule/run",
 ]);
 
-export default clerkMiddleware(async (auth, req) => {
+const clerk = clerkMiddleware(async (auth, req) => {
   if (!isPublicRoute(req)) {
     await auth.protect();
   }
 });
+
+// Search engines, AI crawlers and link-preview bots never sign in. Sending them
+// through Clerk is harmful: on a development instance Clerk answers a cookieless
+// navigation with a handshake redirect to *.clerk.accounts.dev, which carries
+// `X-Robots-Tag: noindex, nofollow` and loops — so Google indexed none of the
+// site. Public pages render identically without Clerk, so bots skip it there.
+const CRAWLER_UA =
+  /bot\b|crawl|spider|slurp|google-inspectiontool|googleother|mediapartners|adsbot|bingpreview|facebookexternalhit|embedly|pinterest|whatsapp|telegram|discord|slack|linkedin|skype|applebot|duckduck|yandex|baidu|petal|perplexity|chatgpt|gptbot|claude|anthropic|bytespider|lighthouse/i;
+
+export default function proxy(req: NextRequest, ev: NextFetchEvent) {
+  if (isPublicRoute(req) && CRAWLER_UA.test(req.headers.get("user-agent") ?? "")) {
+    return NextResponse.next();
+  }
+  return clerk(req, ev);
+}
 
 export const config = {
   matcher: [

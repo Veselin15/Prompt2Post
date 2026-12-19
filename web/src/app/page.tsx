@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ClerkLoaded, ClerkLoading, SignedIn, SignedOut, SignInButton } from "@clerk/nextjs";
+import { HomeAuthButtons } from "@/components/marketing/HomeAuthButtons";
 import {
   Sparkles,
   Image,
@@ -95,33 +95,7 @@ export default function LandingPage() {
 
       <SiteNav
         links={NAV_LINKS}
-        auth={
-          <>
-            <ClerkLoading>
-              <div className="h-9 w-28 animate-pulse rounded-full bg-white/5" />
-            </ClerkLoading>
-            <ClerkLoaded>
-              <SignedOut>
-                <SignInButton>
-                  <button className="rounded-lg px-3 py-1.5 text-sm text-white/65 transition-colors hover:text-white">
-                    Sign in
-                  </button>
-                </SignInButton>
-                <Link href="/sign-up" className="btn-primary px-4 py-2 text-sm">
-                  Start free
-                </Link>
-              </SignedOut>
-              <SignedIn>
-                <Link
-                  href="/dashboard/create"
-                  className="btn-primary px-4 py-2 text-sm"
-                >
-                  Dashboard <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </SignedIn>
-            </ClerkLoaded>
-          </>
-        }
+        auth={<HomeAuthButtons />}
       />
 
       {/* ── Hero ────────────────────────────────────────────────────────── */}
