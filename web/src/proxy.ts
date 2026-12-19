@@ -7,6 +7,8 @@ const isPublicRoute = createRouteMatcher([
   "/sign-up(.*)",
   // Marketing & legal pages
   "/privacy",
+  "/about",
+  "/contact",
   "/terms",
   "/features",
   "/pricing",

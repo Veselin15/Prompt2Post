@@ -146,6 +146,8 @@ export default function SiteFooter() {
         <div className="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-white/40 text-xs">
           <span>© 2026 Prompt2Post. The AI content studio for Instagram creators.</span>
           <span className="flex items-center gap-4">
+            <Link href="/about" className="hover:text-white/70 transition-colors">About</Link>
+            <Link href="/contact" className="hover:text-white/70 transition-colors">Contact</Link>
             <Link href="/privacy" className="hover:text-white/70 transition-colors">Privacy</Link>
             <Link href="/terms" className="hover:text-white/70 transition-colors">Terms</Link>
             <a

@@ -6,6 +6,8 @@
  * article targets one primary search query (noted per entry).
  */
 
+import { GUIDE_ARTICLES } from "./articles-guides";
+
 export type ArticleSection = {
   heading?: string;
   paragraphs?: string[];
@@ -27,7 +29,7 @@ export type Article = {
   takeaway: string;
 };
 
-export const ARTICLES: Article[] = [
+const BASE_ARTICLES: Article[] = [
   // Primary query: "instagram carousel size" / "instagram carousel dimensions"
   {
     slug: "instagram-carousel-size-guide",
@@ -379,6 +381,8 @@ export const ARTICLES: Article[] = [
       "Three pillars, 12 ideas, one production batch, one scheduling pass. With AI handling structure, copy, and design, a month of content genuinely fits in an afternoon.",
   },
 ];
+
+export const ARTICLES: Article[] = [...BASE_ARTICLES, ...GUIDE_ARTICLES];
 
 export function getArticle(slug: string): Article | undefined {
   return ARTICLES.find((a) => a.slug === slug);
