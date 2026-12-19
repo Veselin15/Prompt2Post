@@ -6,10 +6,66 @@ import type {
 
 // ── User queries ───────────────────────────────────────────────────────────────
 
+/**
+ * If a row already holds this email under a different Clerk id (e.g. the user
+ * signed up again after the switch from Clerk dev to production keys), move
+ * that account — plan, usage, posts, schedules, subscription — to the new id
+ * so the unique email constraint doesn't block them and their work is kept.
+ */
+async function relinkUserByEmail(newId: string, email: string): Promise<void> {
+  const pool = getPool();
+  const { rows } = await pool.query<{ id: string }>(
+    `select id from users where lower(email) = lower($1) and id <> $2 limit 1`,
+    [email, newId]
+  );
+  const oldId = rows[0]?.id;
+  if (!oldId) return;
+
+  const client = await pool.connect();
+  try {
+    await client.query("begin");
+    const { rows: existing } = await client.query(
+      `select 1 from users where id = $1`, [newId]
+    );
+    if (existing.length > 0) {
+      // New id already exists; just free the email from the stale row.
+      await client.query(
+        `update users set email = email || '#replaced-' || id where id = $1`, [oldId]
+      );
+    } else {
+      // Copy the old row under the new id. Unique columns are freed on the
+      // old row first so the copy can take them.
+      const { rows: snap } = await client.query<{ j: Record<string, unknown> }>(
+        `select to_jsonb(u) as j from users u where u.id = $1 for update`, [oldId]
+      );
+      await client.query(
+        `update users set email = email || '#moving', stripe_customer_id = null where id = $1`,
+        [oldId]
+      );
+      await client.query(
+        `insert into users
+         select * from jsonb_populate_record(null::users, $1::jsonb || jsonb_build_object('id', $2::text, 'email', $3::text))`,
+        [JSON.stringify(snap[0].j), newId, email]
+      );
+      for (const table of ["posts", "scheduled_posts", "subscriptions"]) {
+        await client.query(`update ${table} set user_id = $1 where user_id = $2`, [newId, oldId]);
+      }
+      await client.query(`delete from users where id = $1`, [oldId]);
+    }
+    await client.query("commit");
+  } catch (err) {
+    await client.query("rollback");
+    throw err;
+  } finally {
+    client.release();
+  }
+}
+
 export async function upsertUser(data: {
   id: string;
   email: string;
 }): Promise<User> {
+  await relinkUserByEmail(data.id, data.email);
   const { rows } = await getPool().query<User>(
     `insert into users (id, email)
      values ($1, $2)
