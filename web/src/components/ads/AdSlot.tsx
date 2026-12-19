@@ -3,7 +3,8 @@
 import { useEffect, useRef } from "react";
 import Script from "next/script";
 import { usePathname } from "next/navigation";
-import { ADSENSE_CLIENT, AD_SLOTS, adsEnabled, type AdPlacement } from "@/lib/ads";
+import { ADSENSE_CLIENT, AD_SLOTS, adsenseEnabled, adsterraEnabled, type AdPlacement } from "@/lib/ads";
+import AdsterraBanner from "./AdsterraBanner";
 
 declare global {
   interface Window {
@@ -16,7 +17,12 @@ declare global {
  * configured, and loads the AdSense script only on pages that actually show an
  * ad, so ad-free pages (home, pricing, paid dashboards) stay lean.
  */
-export default function AdSlot({
+export default function AdSlot(props: { placement?: AdPlacement; className?: string }) {
+  if (adsterraEnabled) return <AdsterraBanner className={props.className} />;
+  return <AdSenseSlot {...props} />;
+}
+
+function AdSenseSlot({
   placement = "content",
   className = "",
 }: {
@@ -38,7 +44,7 @@ export default function AdSlot({
     }
   }, [pathname]);
 
-  if (!adsEnabled || !slot) return null;
+  if (!adsenseEnabled || !slot) return null;
 
   return (
     <aside aria-label="Advertisement" className={`mx-auto w-full max-w-3xl ${className}`}>

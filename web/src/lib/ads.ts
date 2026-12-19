@@ -18,7 +18,34 @@ export const AD_SLOTS = {
 
 export type AdPlacement = keyof typeof AD_SLOTS;
 
-export const adsEnabled = ADSENSE_CLIENT.startsWith("ca-pub-");
+/**
+ * Adsterra display banners (interim network). When configured they replace
+ * AdSense everywhere AdSlot renders. Values come from Adsterra's "Get code"
+ * dialog for prompt2post.app:
+ *
+ *   NEXT_PUBLIC_ADSTERRA_SCRIPT_BASE   script URL minus the key, e.g. https://bauval.org/22
+ *   NEXT_PUBLIC_ADSTERRA_BANNER_728    728x90 key (wide screens)
+ *   NEXT_PUBLIC_ADSTERRA_BANNER_320    320x50 key (phones)
+ *
+ * Banners only, on purpose: no popunders or social bar on a paid product.
+ */
+const SAFE_BASE = /^https:\/\/[a-z0-9.-]+(\/[a-z0-9_-]+)*$/i;
+const SAFE_KEY = /^[a-f0-9]{16,64}$/i;
+const base = (process.env.NEXT_PUBLIC_ADSTERRA_SCRIPT_BASE?.trim() || "").replace(/\/+$/, "");
+const key = (v: string | undefined) => (SAFE_KEY.test(v?.trim() || "") ? v!.trim() : "");
+
+export const ADSTERRA = {
+  scriptBase: SAFE_BASE.test(base) ? base : "",
+  wide: key(process.env.NEXT_PUBLIC_ADSTERRA_BANNER_728),
+  narrow: key(process.env.NEXT_PUBLIC_ADSTERRA_BANNER_320),
+};
+
+export const adsterraEnabled = !!ADSTERRA.scriptBase && !!(ADSTERRA.wide || ADSTERRA.narrow);
+
+/** AdSense is used only when Adsterra is not configured. */
+export const adsenseEnabled = !adsterraEnabled && ADSENSE_CLIENT.startsWith("ca-pub-");
+
+export const adsEnabled = adsterraEnabled || adsenseEnabled;
 
 /** Only free-plan users see ads in the app; paying users never do. */
 export function showAppAds(plan: string | null | undefined): boolean {

@@ -11,7 +11,7 @@ import {
   websiteJsonLd,
   softwareApplicationJsonLd,
 } from "@/lib/seo";
-import { ADSENSE_CLIENT, adsEnabled } from "@/lib/ads";
+import { ADSENSE_CLIENT, adsenseEnabled } from "@/lib/ads";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -76,7 +76,7 @@ export const metadata: Metadata = {
     google: "siXqmYd1Q2TMOAMaciA74hvbZe4rEVaZ4V7duzlSEHc",
   },
   // AdSense site-ownership verification (<meta name="google-adsense-account">).
-  ...(adsEnabled ? { other: { "google-adsense-account": ADSENSE_CLIENT } } : {}),
+  ...(adsenseEnabled ? { other: { "google-adsense-account": ADSENSE_CLIENT } } : {}),
 };
 
 export default function RootLayout({
