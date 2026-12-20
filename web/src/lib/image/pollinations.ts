@@ -88,7 +88,7 @@ const RETRY_DELAYS     = [0, 3_000, 6_000, 10_000, 15_000];
 let pollinationsOutUntil = 0;
 const POLLINATIONS_COOLDOWN = 10 * 60 * 1000;
 
-export type ImageSource = "pollinations" | "cloudflare" | "placeholder";
+export type ImageSource = "pollinations" | "cloudflare" | "stock" | "placeholder";
 
 async function fetchPollinations(
   prompt: string,
@@ -222,6 +222,64 @@ async function fetchCloudflare(prompt: string, opts: ImageOptions): Promise<Buff
   return null;
 }
 
+// ── Stock photo fallback (Pexels, free API) ─────────────────────────────────
+
+const FRAMING = /^(an?\s+)?(extreme\s+)?(close[- ]?up|macro|wide|aerial|overhead|top[- ]down|low[- ]angle|high[- ]angle|medium|cinematic|dramatic|detailed|minimalist|flat[- ]lay)?\s*(shot|view|photo(graph)?|image|portrait|scene|still)?\s*(of\s+)?/i;
+const STOP = new Set(("a an the of on in at with and or for to from by into over under near its their his her " +
+  "sleek matte soft warm cool glowing vibrant dramatic cinematic beautiful stunning moody bright dark " +
+  "single lone small large tiny huge modern vintage old new subtle gentle deep rich crisp clean").split(" "));
+
+/** Image-model prompt → a short stock-photo search ("laptop desk morning light"). */
+export function photoQuery(prompt: string): string {
+  const first = prompt.split(/[.;:\n]/)[0].replace(FRAMING, "");
+  const words = first
+    .toLowerCase()
+    .replace(/[^a-z0-9\s-]/g, " ")
+    .split(/\s+/)
+    .filter((w) => w.length > 2 && !STOP.has(w));
+  return words.slice(0, 5).join(" ");
+}
+
+async function pexelsSearch(query: string, orientation: string, key: string) {
+  const url = `https://api.pexels.com/v1/search?query=${encodeURIComponent(query)}&orientation=${orientation}&per_page=15`;
+  const res = await fetch(url, { headers: { Authorization: key }, signal: AbortSignal.timeout(15_000) });
+  if (!res.ok) {
+    console.warn(`[pexels] HTTP ${res.status} for "${query}"`);
+    return [];
+  }
+  const data = (await res.json()) as { photos?: { src: { original: string } }[] };
+  return data.photos ?? [];
+}
+
+/**
+ * Real stock photo matched to the slide's subject. Used when the AI image
+ * services are out, so posts keep real pictures. Needs PEXELS_API_KEY.
+ */
+async function fetchStockPhoto(prompt: string, opts: ImageOptions, seed: number): Promise<Buffer | null> {
+  const key = process.env.PEXELS_API_KEY;
+  if (!key) return null;
+  const w = opts.width ?? 1080;
+  const h = opts.height ?? 1080;
+  const orientation = h > w * 1.1 ? "portrait" : w > h * 1.1 ? "landscape" : "square";
+  try {
+    const q = photoQuery(prompt);
+    // Full query first, then a broader one (first two words) if nothing matched.
+    let photos = q ? await pexelsSearch(q, orientation, key) : [];
+    if (!photos.length && q.includes(" ")) photos = await pexelsSearch(q.split(" ").slice(0, 2).join(" "), orientation, key);
+    if (!photos.length) return null;
+    // The seed varies per slide, so slides of one post pick different photos.
+    const pick = photos[Math.abs(seed) % photos.length];
+    const imgUrl = `${pick.src.original}?auto=compress&cs=tinysrgb&fit=crop&w=${w}&h=${h}`;
+    const res = await fetch(imgUrl, { signal: AbortSignal.timeout(20_000) });
+    if (!res.ok) return null;
+    const buf = Buffer.from(await res.arrayBuffer());
+    return buf.byteLength > 15_000 ? buf : null;
+  } catch (err) {
+    console.warn(`[pexels] failed: ${err instanceof Error ? err.message : err}`);
+    return null;
+  }
+}
+
 /**
  * Background image for a slide: Pollinations first, then the free Cloudflare
  * fallback, then a placeholder. `source` tells the caller which one it got, so a
@@ -238,6 +296,8 @@ export async function fetchImage(
   if (fromPollinations) return { buffer: fromPollinations, source: "pollinations" };
   const fromCloudflare = await fetchCloudflare(prompt, opts);
   if (fromCloudflare) return { buffer: fromCloudflare, source: "cloudflare" };
+  const fromStock = await fetchStockPhoto(prompt, opts, seed);
+  if (fromStock) return { buffer: fromStock, source: "stock" };
   console.warn("[images] no provider produced an image, using placeholder");
   return {
     buffer: await generateGradientBuffer(opts.style, seed, opts.width ?? 1080, opts.height ?? 1080),
