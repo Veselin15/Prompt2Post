@@ -10,6 +10,7 @@ import DesignPreview, { type DesignState } from "@/components/generator/DesignPr
 import SlideGallery from "@/components/generator/SlideGallery";
 import ContentPanel from "@/components/generator/ContentPanel";
 import QuickStarts from "@/components/generator/QuickStarts";
+import GenerationStatus from "@/components/generator/GenerationStatus";
 import { fireConfetti } from "@/lib/confetti";
 import type { GenerateEvent, PostStructure, CreativeContent, SlideData, Post } from "@/types";
 import { PLAN_LIMITS, DEFAULT_ACCENT } from "@/types";
@@ -39,12 +40,6 @@ const DEFAULT_DESIGN: DesignState = {
   handle: "",
 };
 
-const STAGES = [
-  { key: "plan",   label: "Plan",   from: 0   },
-  { key: "write",  label: "Write",  from: 17  },
-  { key: "images", label: "Images", from: 33  },
-  { key: "done",   label: "Done",   from: 100 },
-];
 
 export default function CreatePageClient({ planKey, limits, postsThisMonth, prefill }: Props) {
   const [isGenerating, setIsGenerating]               = useState(false);
@@ -180,6 +175,14 @@ export default function CreatePageClient({ planKey, limits, postsThisMonth, pref
 
   const showResult  = isGenerating || slides.length > 0 || structure !== null;
 
+  // Show progress in the browser tab, so a backgrounded tab still says it's working.
+  useEffect(() => {
+    if (!isGenerating) return;
+    const original = document.title;
+    document.title = progress?.value != null ? `(${progress.value}%) Generating… · Prompt2Post` : "Generating… · Prompt2Post";
+    return () => { document.title = original; };
+  }, [isGenerating, progress?.value]);
+
   // On phones the result appears above the form, so bring it into view when
   // a generation starts (the user is scrolled down at the Generate button).
   useEffect(() => {
@@ -276,66 +279,6 @@ export default function CreatePageClient({ planKey, limits, postsThisMonth, pref
             </div>
           )}
 
-          {/* ── Progress / stage tracker ── */}
-          <AnimatePresence>
-            {progress && (
-              <motion.div
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                className="glass rounded-2xl p-4"
-              >
-                <div className="flex items-center gap-1.5 mb-3">
-                  {STAGES.map((s, i) => (
-                    <div key={s.key} className="flex items-center gap-1.5 flex-1 last:flex-none">
-                      <div
-                        className={clsx(
-                          "flex items-center gap-1.5 text-[11px] font-medium transition-colors",
-                          i <= activeStage ? "text-brand-300" : "text-white/30"
-                        )}
-                      >
-                        <span
-                          className={clsx(
-                            "w-1.5 h-1.5 rounded-full",
-                            i < activeStage
-                              ? "bg-brand-400"
-                              : i === activeStage
-                              ? "bg-brand-400 animate-pulse"
-                              : "bg-white/20"
-                          )}
-                        />
-                        {s.label}
-                        {/* Priority badge on the Images stage for Creator */}
-                        {s.key === "images" && limits.priority && i === activeStage && (
-                          <Zap className="w-2.5 h-2.5 text-yellow-300" />
-                        )}
-                      </div>
-                      {i < STAGES.length - 1 && (
-                        <div
-                          className={clsx(
-                            "flex-1 h-px",
-                            i < activeStage ? "bg-brand-500/40" : "bg-white/10"
-                          )}
-                        />
-                      )}
-                    </div>
-                  ))}
-                </div>
-                <div className="flex items-center justify-between mb-2">
-                  <p className="text-xs text-white/60">{progress.message}</p>
-                  <p className="text-xs text-brand-400 font-mono">{progress.value}%</p>
-                </div>
-                <div className="h-1.5 bg-white/10 rounded-full overflow-hidden">
-                  <motion.div
-                    className="h-full bg-gradient-to-r from-brand-500 to-purple-500 rounded-full"
-                    animate={{ width: `${progress.value}%` }}
-                    transition={{ duration: 0.5, ease: "easeOut" }}
-                  />
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-
           {!limits.zip_download && !showResult && (
             <p className="text-xs text-white/30 text-center">
               Upgrade to Pro for ZIP downloads &amp; up to 10 slides.
@@ -345,6 +288,20 @@ export default function CreatePageClient({ planKey, limits, postsThisMonth, pref
 
         {/* ── Right: live preview → result (shown first on phones once generating) ── */}
         <div className={clsx("min-w-0 space-y-4 lg:sticky lg:top-6 self-start lg:order-2", showResult ? "order-1" : "order-2")}>
+          <AnimatePresence>
+            {isGenerating && progress && (
+              <GenerationStatus
+                key="status"
+                message={progress.message}
+                value={progress.value}
+                stage={Math.max(0, activeStage)}
+                slidesReady={slides.filter(Boolean).length}
+                total={totalSlides}
+                textOnly={["tweet", "notebook", "numbers", "magazine"].includes(design.template)}
+                priority={limits.priority}
+              />
+            )}
+          </AnimatePresence>
           <AnimatePresence mode="wait">
             {showResult ? (
               <motion.div

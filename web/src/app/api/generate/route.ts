@@ -70,8 +70,16 @@ export async function POST(req: NextRequest) {
   const writer = stream.writable.getWriter();
   const enc = new TextEncoder();
 
+  // If the user leaves the page the stream closes; keep generating anyway so the
+  // finished post still lands in History instead of being thrown away.
+  let clientGone = false;
   const send = async (event: GenerateEvent) => {
-    await writer.write(enc.encode(sse(event)));
+    if (clientGone) return;
+    try {
+      await writer.write(enc.encode(sse(event)));
+    } catch {
+      clientGone = true;
+    }
   };
 
   // Run the pipeline async so we can stream.
@@ -82,6 +90,16 @@ export async function POST(req: NextRequest) {
   // Which credit this run spent: the monthly quota or a referral bonus post.
   let spent: "monthly" | "bonus" | null = null;
   const refCode = req.cookies.get("p2p_ref")?.value ?? "";
+
+  // Per-stage timings, logged once per run so slow steps are easy to spot.
+  const t0 = Date.now();
+  const marks: string[] = [];
+  let tPrev = t0;
+  const mark = (label: string) => {
+    const now = Date.now();
+    marks.push(`${label} ${((now - tPrev) / 1000).toFixed(1)}s`);
+    tPrev = now;
+  };
 
   (async () => {
     try {
@@ -206,6 +224,7 @@ export async function POST(req: NextRequest) {
       structure.audience = steerAudience;
       structure.goal = steerGoal;
       structure.emoji = steerEmoji;
+      mark("plan");
       await send({ type: "structure", structure, progress: 16 });
 
       // ── 3a. Creative brief ───────────────────────────────────────────────
@@ -226,6 +245,7 @@ export async function POST(req: NextRequest) {
       });
 
       // ── 3b. Write creative content ────────────────────────────────────────
+      mark("brief");
       await send({ type: "status", message: "AI is writing creative content…", progress: 24 });
       const content = await writeContent(
         aiTopic,
@@ -247,6 +267,7 @@ export async function POST(req: NextRequest) {
         }
       );
       const { slides: rawSlides, ...contentMeta } = content;
+      mark("write");
       await send({ type: "content", content: contentMeta, progress: 32 });
 
       // ── 4. Create DB record early so we have a post ID ───────────────────
@@ -413,6 +434,8 @@ export async function POST(req: NextRequest) {
 
       // ── 7. Persist final state ─────────────────────────────────────────────
       await updatePostSlides(post.id, composedSlides, zipUrl);
+      mark("slides+zip");
+      console.log(`[generate] ${((Date.now() - t0) / 1000).toFixed(1)}s total — ${marks.join(", ")}`);
 
       // First post by an invited user: both sides get their bonus. Best-effort.
       await rewardReferral(userId).catch((e) => console.error("Referral reward failed:", e));
@@ -456,7 +479,7 @@ export async function POST(req: NextRequest) {
         error: refunded ? `${message} Your post credit was not used.` : message,
       });
     } finally {
-      await writer.close();
+      await writer.close().catch(() => {});
     }
   })();
 
