@@ -64,17 +64,25 @@ interface RenderInput {
   textAlign: TextAlign;
   slideIndex: number;
   slideTotal: number;
+  highlight: string;
 }
 
-const BODY_MAX_LINES: Record<TextAmount, number> = { minimal: 0, balanced: 2, detailed: 5 };
-/** Body font size (px at 1080 px width) per text-amount tier. */
-const BODY_FONT_PX:  Record<TextAmount, number> = { minimal: 0, balanced: 30, detailed: 38 };
+const BODY_MAX_LINES: Record<TextAmount, number> = { minimal: 0, balanced: 3, detailed: 6 };
+/** Body font size (px at 1080 px width) per text-amount tier. Phone-readable:
+ *  most strong carousels keep body copy at 32-36 px on a 1080 canvas. */
+const BODY_FONT_PX:  Record<TextAmount, number> = { minimal: 0, balanced: 36, detailed: 34 };
+/** Smallest the body may shrink to so all of it fits instead of being cut. */
+const BODY_MIN_PX = 27;
+
+/** Lower-case word without punctuation, for matching the highlight word. */
+const norm = (w: string) => w.toLowerCase().replace(/[^\p{L}\p{N}$%]/gu, "");
 
 function renderOverlay(input: RenderInput): string {
   const {
     W, H, headline, body, kicker, position, textSize, template, accent, handle,
-    textAmount, fontTheme, headlineCase, textAlign, slideIndex, slideTotal,
+    textAmount, fontTheme, headlineCase, textAlign, slideIndex, slideTotal, highlight,
   } = input;
+  const highlightWords = new Set(highlight.split(/\s+/).map(norm).filter(Boolean));
 
   // Each text block gets a face that has its glyphs (Cyrillic, CJK...) and
   // loses emoji, which no bundled font can draw.
@@ -94,9 +102,12 @@ function renderOverlay(input: RenderInput): string {
   const cx = W / 2;
   const leftX = padX;
 
-  const kSize = Math.round(26 * scale);
-  const kTrack = 4 * scale;
-  const kCapH = Math.round(kSize * 0.8);
+  // Kicker sits in a solid accent pill so it reads on any photo.
+  const kSize = Math.round(24 * scale);
+  const kTrack = 3 * scale;
+  const kPadX = Math.round(18 * scale);
+  const kPillH = Math.round(48 * scale);
+  const kCapH = kPillH;
   // Body font size and line-height scale with the chosen text-amount tier
   const bodyPx  = BODY_FONT_PX[textAmount] || 30;
   const bodyMax = Math.round(bodyPx * scale);
@@ -136,12 +147,28 @@ function renderOverlay(input: RenderInput): string {
   const hCapH = capHeight(HF, hSize);
 
   const maxBody = BODY_MAX_LINES[textAmount];
-  const bodyLines = bodyFont.text && maxBody > 0 ? wrap(SB, bodyFont.text, bodyMax, maxW).slice(0, maxBody) : [];
-  // Tighter leading for detailed (more lines) so the block stays on-screen
-  const bodyLead = Math.round(bodyMax * (textAmount === "detailed" ? 1.28 : 1.34));
+  // Shrink the body until all of it fits — never cut a sentence off mid-way.
+  let bodySize = bodyMax;
+  let bodyLines: string[] = [];
+  if (bodyFont.text && maxBody > 0) {
+    const minSize = Math.round(BODY_MIN_PX * scale);
+    bodyLines = wrap(SB, bodyFont.text, bodySize, maxW);
+    while (bodyLines.length > maxBody && bodySize > minSize) {
+      bodySize -= Math.max(1, Math.round(scale));
+      bodyLines = wrap(SB, bodyFont.text, bodySize, maxW);
+    }
+    if (bodyLines.length > maxBody) {
+      // Still too long at the minimum size: end on a clean word with an ellipsis.
+      bodyLines = bodyLines.slice(0, maxBody);
+      let last = bodyLines[maxBody - 1].replace(/[\s,;:.\-–—]+$/, "");
+      while (lineWidth(SB, last + "…", bodySize) > maxW && last.includes(" ")) last = last.slice(0, last.lastIndexOf(" "));
+      bodyLines[maxBody - 1] = last + "…";
+    }
+  }
+  const bodyLead = Math.round(bodySize * (bodyLines.length > 3 ? 1.3 : 1.36));
 
   const kickerText = kick.text;
-  const gapKicker = kickerText ? Math.round(20 * scale) : 0;
+  const gapKicker = kickerText ? Math.round(24 * scale) : 0;
   const gapBar    = showBar ? Math.round(26 * scale) : 0;
   // Slightly more breathing room before the body when there's more of it
   const gapBody   = bodyLines.length ? Math.round((textAmount === "detailed" ? 28 : 24) * scale) : 0;
@@ -159,18 +186,20 @@ function renderOverlay(input: RenderInput): string {
   let topY: number;
   if (position === "top") topY = Math.round(H * 0.085);
   else if (position === "center") topY = Math.round((H - blockH) / 2);
-  else topY = H - Math.round(H * 0.075) - handleReserve - blockH;
+  // Bottom text clears the swipe arrow / progress bar zone.
+  else topY = H - Math.round(H * 0.105) - handleReserve - blockH;
 
   // ── Backing treatment ──────────────────────────────────────────────────
-  const scrimDepth = textAmount === "detailed" ? 0.72 : 0.62;
-  const scrimPad   = textAmount === "detailed" ? Math.round(180 * scale) : Math.round(150 * scale);
+  // Strong enough that white text passes contrast on bright photos too.
+  const scrimDepth = textAmount === "detailed" ? 0.88 : 0.8;
+  const scrimPad   = textAmount === "detailed" ? Math.round(260 * scale) : Math.round(220 * scale);
 
   const defs: string[] = [];
   let backing = "";
   if (template === "classic" || isQuote) {
     const bandTop = Math.max(0, topY - Math.round(60 * scale));
     if (position === "center" || isQuote) {
-      const centerOpacity = textAmount === "detailed" ? 0.60 : 0.50;
+      const centerOpacity = textAmount === "detailed" ? 0.7 : 0.6;
       const bandH = Math.min(H, topY + blockH + Math.round(80 * scale)) - bandTop;
       defs.push(`<linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" stop-color="#000" stop-opacity="0"/>
@@ -180,12 +209,13 @@ function renderOverlay(input: RenderInput): string {
       backing = `<rect x="0" y="${bandTop}" width="${W}" height="${bandH}" fill="url(#g)"/>`;
     } else if (position === "top") {
       defs.push(`<linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#000" stop-opacity="0.65"/>
+        <stop offset="0%" stop-color="#000" stop-opacity="0.8"/>
         <stop offset="100%" stop-color="#000" stop-opacity="0"/></linearGradient>`);
       backing = `<rect x="0" y="0" width="${W}" height="${topY + blockH + Math.round(80 * scale)}" fill="url(#g)"/>`;
     } else {
       defs.push(`<linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" stop-color="#000" stop-opacity="0"/>
+        <stop offset="45%" stop-color="#000" stop-opacity="${(scrimDepth * 0.75).toFixed(2)}"/>
         <stop offset="100%" stop-color="#000" stop-opacity="${scrimDepth}"/></linearGradient>`);
       const y0 = Math.max(0, bandTop - scrimPad);
       backing = `<rect x="0" y="${y0}" width="${W}" height="${H - y0}" fill="url(#g)"/>`;
@@ -198,7 +228,7 @@ function renderOverlay(input: RenderInput): string {
     const cardH = blockH + cardPad * 2;
     const r = Math.round(28 * scale);
     backing =
-      `<rect x="${cardX}" y="${cardY}" width="${cardW}" height="${cardH}" rx="${r}" fill="#0b0a14" opacity="0.78"/>` +
+      `<rect x="${cardX}" y="${cardY}" width="${cardW}" height="${cardH}" rx="${r}" fill="#0b0a14" opacity="0.86"/>` +
       `<rect x="${cardX}" y="${cardY}" width="${Math.round(10 * scale)}" height="${cardH}" rx="${Math.round(5 * scale)}" fill="${accent}"/>`;
   } else {
     // minimal – soft vignette only, legibility comes from text shadows
@@ -221,12 +251,31 @@ function renderOverlay(input: RenderInput): string {
   }
 
   if (kickerText) {
-    els.push(emit(kick.font, kickerText, kSize, y + kCapH, accent, { tracking: kTrack }));
+    const tw = lineWidth(kick.font, kickerText, kSize, kTrack);
+    const pw = Math.round(tw + kPadX * 2);
+    const px = align === "left" ? leftX : cx - pw / 2;
+    els.push(`<rect x="${px}" y="${y}" width="${pw}" height="${kPillH}" rx="${kPillH / 2}" fill="${accent}"/>`);
+    els.push(linePath(kick.font, kickerText, px + kPadX, y + kPillH / 2 + capHeight(kick.font, kSize) / 2, kSize, "#ffffff", 1, kTrack));
     y += kCapH + gapKicker;
   }
 
   for (const line of hLines) {
-    els.push(emit(HF, line, hSize, y + hCapH, "#ffffff", { shadow: headlineShadow }));
+    const words = line.split(" ");
+    const hasHi = highlightWords.size > 0 && words.some((w) => highlightWords.has(norm(w)));
+    if (!hasHi) {
+      els.push(emit(HF, line, hSize, y + hCapH, "#ffffff", { shadow: headlineShadow }));
+    } else {
+      // Word by word, so the key word can take the accent colour.
+      const space = lineWidth(HF, " ", hSize);
+      let x = align === "left" ? leftX : cx - lineWidth(HF, line, hSize) / 2;
+      for (const w of words) {
+        const ww = lineWidth(HF, w, hSize);
+        const fill = highlightWords.has(norm(w)) ? accent : "#ffffff";
+        els.push(linePath(HF, w, x + headlineShadow, y + hCapH + headlineShadow, hSize, "#000", 0.45));
+        els.push(linePath(HF, w, x, y + hCapH, hSize, fill));
+        x += ww + space;
+      }
+    }
     y += hLead;
   }
 
@@ -240,7 +289,7 @@ function renderOverlay(input: RenderInput): string {
   if (bodyLines.length) {
     y += gapBody;
     for (const line of bodyLines) {
-      els.push(emit(SB, line, bodyMax, y + capHeight(SB, bodyMax), "#ffffff", {
+      els.push(emit(SB, line, bodySize, y + capHeight(SB, bodySize), "#ffffff", {
         opacity: 0.95,
         shadow: Math.round(2.5 * scale),
       }));
@@ -296,10 +345,23 @@ export function carouselChrome(
     `<rect x="${x}" y="${y}" width="${pillW}" height="${pillH}" rx="${pillH / 2}" fill="${bg}" opacity="${bgOpacity}"/>` +
     linePath(SB, label, x + padX, y + pillH / 2 + capHeight(SB, size) / 2, size, fg, 0.9);
 
+  // Progress bar along the bottom edge: shows how far into the carousel you are.
+  const barH = Math.max(4, Math.round(7 * scale));
+  const fillW = Math.round((W * (index + 1)) / total);
+  out +=
+    `<rect x="0" y="${H - barH}" width="${W}" height="${barH}" fill="${surface === "dark" ? "#ffffff" : "#000000"}" opacity="${surface === "dark" ? 0.18 : 0.08}"/>` +
+    `<rect x="0" y="${H - barH}" width="${fillW}" height="${barH}" fill="${accent}"/>`;
+
   if (index < total - 1) {
     const r = Math.round(30 * scale);
     const cx = W - Math.round(W * 0.045) - r;
     const cy = H - Math.round(H * 0.045) - r;
+    if (index === 0) {
+      // Cover: say it out loud — "Swipe" next to the arrow lifts swipe-through.
+      const sSize = Math.round(26 * scale);
+      const sw0 = lineWidth(SB, "Swipe", sSize);
+      out += linePath(SB, "Swipe", cx - r - Math.round(14 * scale) - sw0, cy + capHeight(SB, sSize) / 2, sSize, fg, 0.92);
+    }
     const a = Math.round(9 * scale);
     const sw = Math.max(2, Math.round(4 * scale));
     out +=
@@ -358,6 +420,7 @@ export async function composeSlide(
     textAlign: resolveTextAlign(opts.textAlign),
     slideIndex: opts.slideIndex ?? -1,
     slideTotal: opts.slideTotal ?? 0,
+    highlight: (slide.highlight ?? "").trim(),
   };
 
   const overlaySvg = fontsAvailable() ? renderOverlay(input) : fallbackOverlay(input);

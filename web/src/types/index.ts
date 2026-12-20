@@ -277,6 +277,10 @@ export interface SlideData {
   card_style?: OverlayTemplate;
   /** Background is the user's own uploaded photo. */
   own_photo?: boolean;
+  /** One word (or two) from the headline drawn in the accent colour. */
+  highlight?: string;
+  /** 2-4 plain words for a stock photo search when AI images are unavailable. */
+  photo_query?: string;
 }
 
 export interface PostStructure {

@@ -87,7 +87,7 @@ export async function renderSlide(opts: {
     const dims = genDimensions(fmt.width, fmt.height);
     const got = await fetchImage(
       slide.image_prompt,
-      { style: structure.style, colorMood: structure.color_mood, width: dims.width, height: dims.height },
+      { style: structure.style, colorMood: structure.color_mood, width: dims.width, height: dims.height, stockQuery: slide.photo_query },
       opts.seed
     );
     if (got.source === "placeholder") {

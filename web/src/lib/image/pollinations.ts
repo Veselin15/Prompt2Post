@@ -32,6 +32,8 @@ export interface ImageOptions {
   /** Source generation dimensions (already aspect-correct, downscaled for speed). */
   width?: number;
   height?: number;
+  /** Short stock-photo search written by the AI for this slide. */
+  stockQuery?: string;
 }
 
 /** Generation dimensions — exact Instagram ratios, scaled only when above `cap`. */
@@ -276,9 +278,11 @@ async function fetchStockPhoto(prompt: string, opts: ImageOptions, seed: number)
   // Pixabay has no "square" filter; "all" lets the crop handle it.
   const orientation = h > w * 1.1 ? "vertical" : w > h * 1.1 ? "horizontal" : "all";
   try {
+    const written = (opts.stockQuery ?? "").toLowerCase().replace(/[^a-z0-9\s-]/g, " ").replace(/\s+/g, " ").trim();
     const q = photoQuery(prompt);
-    // Full query first, then broader ones if nothing matched.
-    let urls = q ? await pixabaySearch(q, orientation, key) : [];
+    // The AI's own search phrase first, then words from the image prompt, then broader.
+    let urls = written ? await pixabaySearch(written, orientation, key) : [];
+    if (!urls.length && q) urls = await pixabaySearch(q, orientation, key);
     if (!urls.length && q.includes(" ")) urls = await pixabaySearch(q.split(" ").slice(0, 2).join(" "), orientation, key);
     if (!urls.length && q) urls = await pixabaySearch(q.split(" ")[0], "all", key);
     if (!urls.length) return null;

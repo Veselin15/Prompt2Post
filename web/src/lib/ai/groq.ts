@@ -182,6 +182,8 @@ function validateContent(data: Record<string, unknown>): CreativeContent {
     body: String(s.body ?? ""),
     kicker: s.kicker ? String(s.kicker) : "",
     image_prompt: String(s.image_prompt ?? ""),
+    highlight: s.highlight ? String(s.highlight).trim().slice(0, 40) : "",
+    photo_query: s.photo_query ? String(s.photo_query).trim().slice(0, 60) : "",
     text_position: (s.text_position ?? "bottom") as SlideData["text_position"],
     text_size: (s.text_size ?? "medium") as SlideData["text_size"],
   }));

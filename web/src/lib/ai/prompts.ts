@@ -79,8 +79,10 @@ Respond with valid JSON only — no markdown, no commentary.
     "slide_number": 1,
     "kicker": "<1-3 words naming this slide's role: Step 2, The Catch, Myth, Tool #3 — '' on the cover and pure quotes>",
     "headline": "<2-5 words MAX, punchy fragment — renders HUGE on image>",
+    "highlight": "<the ONE most important word copied exactly from this headline (a number, the key noun) — drawn in the accent colour>",
     "body": "<per TEXT AMOUNT in user message>",
     "image_prompt": "<20-40 words, see IMAGE PROMPTS rules below>",
+    "photo_query": "<2-4 plain English words for a stock-photo search of this slide's main subject: concrete, photographable nouns, e.g. 'espresso cup cafe', 'octopus coral reef', 'student laptop desk'>",
     "text_position": "<top|center|bottom>",
     "text_size": "<large|medium|small>"
   }]
