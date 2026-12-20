@@ -280,13 +280,14 @@ export async function POST(req: NextRequest) {
 
       const progressBase = 34;
       const progressPerSlide = 56 / total;
+      let slidesDone = 0;
 
       /** Process a single slide: fetch → composite → upload → emit SSE. */
       const processSlide = async (slide: SlideData, i: number) => {
         await send({
           type: "status",
           message: textCard ? `Designing slide ${i + 1}/${total}…` : `Generating image ${i + 1}/${total}…`,
-          progress: Math.round(progressBase + i * progressPerSlide),
+          progress: Math.round(progressBase + slidesDone * progressPerSlide),
         });
 
         const rendered = await renderSlide({
@@ -310,10 +311,13 @@ export async function POST(req: NextRequest) {
         const composedSlide: SlideData = { ...rendered.slide, image_url: imageUrl };
         composedSlides[i] = composedSlide;
 
+        // Slides finish out of order when made in parallel, so progress counts
+        // finished slides rather than this slide's position.
+        slidesDone++;
         await send({
           type: "slide",
           slide: { ...composedSlide, index: i, total: displayTotal },
-          progress: Math.round(progressBase + (i + 1) * progressPerSlide),
+          progress: Math.round(progressBase + slidesDone * progressPerSlide),
         });
       };
 
@@ -334,10 +338,23 @@ export async function POST(req: NextRequest) {
         );
         if (failure) throw failure.reason;
       } else {
-        // Free / Pro — sequential generation
-        for (let i = 0; i < rawSlides.length; i++) {
-          await processSlide(rawSlides[i], i);
-        }
+        // Free / Pro: a few at a time. One-by-one made a 6-slide post wait for six
+        // image round trips in a row; 3 lanes cut that to two without hammering
+        // the free image providers.
+        let next = 0;
+        const lane = async () => {
+          while (next < rawSlides.length) {
+            const i = next++;
+            await processSlide(rawSlides[i], i);
+          }
+        };
+        const results = await Promise.allSettled(
+          Array.from({ length: Math.min(3, rawSlides.length) }, lane)
+        );
+        const failure = results.find(
+          (r): r is PromiseRejectedResult => r.status === "rejected"
+        );
+        if (failure) throw failure.reason;
       }
 
       // ── 5b. Branded outro slide (free plan) ───────────────────────────────

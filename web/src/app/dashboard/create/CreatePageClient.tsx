@@ -147,10 +147,14 @@ export default function CreatePageClient({ planKey, limits, postsThisMonth, pref
         // s.total includes the branded outro slide on free plans, which the
         // planner's num_slides doesn't know about — trust the stream.
         setTotalSlides(s.total);
-        setGeneratingSlideIndex(s.index + 1 < s.total ? s.index + 1 : -1);
         setSlides((prev) => {
           const next = [...prev];
           next[s.index] = s;
+          // Slides can land out of order (made in parallel): spin on the first
+          // one still missing, not on the one after whichever just arrived.
+          let missing = -1;
+          for (let k = 0; k < s.total; k++) if (!next[k]) { missing = k; break; }
+          setGeneratingSlideIndex(missing);
           return next;
         });
         setProgress({ message: `Slide ${s.index + 1}/${s.total} ready`, value: event.progress ?? 0 });

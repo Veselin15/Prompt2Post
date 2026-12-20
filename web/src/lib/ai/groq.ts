@@ -118,10 +118,14 @@ async function createCompletion(params: CreateParams): Promise<string> {
   try {
     return contentOf(await groq.chat.completions.create(withReasoningOff(params)));
   } catch (err) {
-    if (!isModelError(err)) throw err;
+    // A per-model rate limit (Groq's on-demand OTPM is tiny) would otherwise make
+    // the caller sleep and retry the same model; limits are per model, so switching
+    // answers in seconds instead.
+    const limited = isRateLimitError(err);
+    if (!isModelError(err) && !limited) throw err;
     const fallback = await liveFallbackModel(String(params.model));
     if (!fallback) throw err;
-    console.warn(`[groq] model ${params.model} unavailable, falling back to ${fallback}`);
+    console.warn(`[groq] model ${params.model} ${limited ? "rate-limited" : "unavailable"}, using ${fallback}`);
     return contentOf(await groq.chat.completions.create(withReasoningOff({ ...params, model: fallback })));
   }
 }
