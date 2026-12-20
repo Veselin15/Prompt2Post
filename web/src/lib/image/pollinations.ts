@@ -160,7 +160,7 @@ async function fetchCloudflare(prompt: string, opts: ImageOptions): Promise<Buff
   if (!account || !token) return null;
   const model = process.env.CLOUDFLARE_AI_MODEL ?? "@cf/black-forest-labs/flux-1-schnell";
   // Schnell takes up to 2048 chars and ignores negative prompts less than Pollinations does
-  const full = composePrompt(prompt, opts).slice(0, 2000);
+  let full = composePrompt(prompt, opts).slice(0, 2000);
 
   for (let attempt = 0; attempt < 2; attempt++) {
     const controller = new AbortController();
@@ -183,6 +183,11 @@ async function fetchCloudflare(prompt: string, opts: ImageOptions): Promise<Buff
         console.warn(`[cloudflare-ai] HTTP ${res.status}: ${text}`);
         // 429 = daily free allowance used up; 401/403 = bad token. Neither recovers on retry.
         if ([401, 403, 429].includes(res.status)) return null;
+        // The safety filter has false positives (an octopus, "bold" lighting…).
+        // Retry once with a plain, explicitly safe prompt instead of the same one.
+        if (text.includes("NSFW")) {
+          full = `${prompt.trim().replace(/\.+$/, "")}. Safe-for-work editorial stock photograph, natural light, photorealistic, no people in focus, no text.`.slice(0, 2000);
+        }
         continue;
       }
       const ct = res.headers.get("content-type") ?? "";
