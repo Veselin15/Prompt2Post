@@ -1,7 +1,9 @@
 import { auth, currentUser } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
 import Link from "next/link";
-import { getPostsByUser, getUserPostStats, getDailyPostCounts } from "@/lib/db";
+import { getPostsByUser, getUserPostStats, getDailyPostCounts, getReferralStats, REFERRAL_BONUS } from "@/lib/db";
+import InviteCard from "@/components/dashboard/InviteCard";
+import { SITE_URL } from "@/lib/seo";
 import { ensureDbUser } from "@/lib/ensure-user";
 import { showAppAds } from "@/lib/ads";
 import AdSlot from "@/components/ads/AdSlot";
@@ -35,18 +37,20 @@ export default async function DashboardOverview() {
 
   const limits = PLAN_LIMITS[dbUser.plan];
 
-  const [recentPosts, stats, activity] = await Promise.all([
+  const [recentPosts, stats, activity, referral] = await Promise.all([
     getPostsByUser(userId, 4),
     getUserPostStats(userId),
     getDailyPostCounts(userId, 14),
+    getReferralStats(userId).catch(() => null),
   ]);
+  const bonusPosts = referral?.bonusPosts ?? dbUser.bonus_posts ?? 0;
 
   const maxDaily = Math.max(1, ...activity.map((d) => d.count));
   const activityTotal = activity.reduce((sum, d) => sum + d.count, 0);
 
   const postsLeft = limits.posts_per_month === Infinity
     ? Infinity
-    : Math.max(0, limits.posts_per_month - dbUser.posts_this_month);
+    : Math.max(0, limits.posts_per_month - dbUser.posts_this_month) + bonusPosts;
   const usagePct = limits.posts_per_month === Infinity
     ? 0
     : Math.min(100, (dbUser.posts_this_month / limits.posts_per_month) * 100);
@@ -290,6 +294,16 @@ export default async function DashboardOverview() {
             </p>
           )}
         </div>
+      )}
+
+      {referral && (
+        <InviteCard
+          link={`${SITE_URL}/r/${referral.code}`}
+          invited={referral.invited}
+          rewarded={referral.rewarded}
+          bonusPosts={bonusPosts}
+          bonusPerFriend={REFERRAL_BONUS}
+        />
       )}
 
       {/* Recent posts */}

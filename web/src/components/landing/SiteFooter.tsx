@@ -24,6 +24,7 @@ const PRODUCT_LINKS = [
   { href: "/pricing", label: "Pricing" },
   { href: "/try", label: "Try free" },
   { href: "/blog", label: "Blog" },
+  { href: "/ideas", label: "Carousel ideas" },
   { href: "/sign-up", label: "Start free" },
 ];
 

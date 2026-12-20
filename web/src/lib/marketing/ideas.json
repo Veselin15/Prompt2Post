@@ -1,0 +1,4628 @@
+{
+ "fitness-coaches": {
+  "audience": "fitness coaches",
+  "intro": [
+   "Fitness coaches thrive on visual proof of progress, quick tips, and client success stories, making carousel posts perfect for showcasing workouts, nutrition hacks, and transformation milestones that grab attention and encourage saves.",
+   "Start by listing the most frequent client questions you answer, then match each to a carousel format—myths, step-by-step, or checklists—to create bite-size, shareable content that fits your coaching style."
+  ],
+  "ideas": [
+   {
+    "title": "5 Common Workout Myths Busted",
+    "hook": "Swipe to stop believing these lies!",
+    "slides": [
+     "Myth 1: No pain, no gain",
+     "Myth 2: Spot reduction works",
+     "Myth 3: More reps = better results",
+     "Myth 4: Cardio burns belly fat",
+     "Myth 5: Stretching before lifts is essential"
+    ],
+    "style": "magazine",
+    "why": "Myths spark curiosity and encourage saves for future reference."
+   },
+   {
+    "title": "Beginner’s Full-Body Routine in 20 Minutes",
+    "hook": "Quick, effective, no equipment needed.",
+    "slides": [
+     "Warm-up: 3 minutes",
+     "Circuit 1: Squat-push combo",
+     "Circuit 2: Lunge-row combo",
+     "Circuit 3: Plank-mountain",
+     "Cool-down stretch"
+    ],
+    "style": "photo",
+    "why": "Step-by-step routines are saved for easy workout repeats."
+   },
+   {
+    "title": "Client Success Template: Goal → Action → Result",
+    "hook": "Copy this framework for your own case studies.",
+    "slides": [
+     "Client goal snapshot",
+     "Weekly action plan",
+     "Mid-point check-in",
+     "Final results with metrics",
+     "Key takeaways for future clients"
+    ],
+    "style": "notebook",
+    "why": "Templates help coaches replicate success stories, boosting credibility."
+   },
+   {
+    "title": "Nutrition Mistakes That Stall Progress",
+    "hook": "Avoid these traps to see faster gains.",
+    "slides": [
+     "Skipping meals",
+     "Relying on supplements only",
+     "Ignoring macros",
+     "Overeating healthy foods",
+     "Not timing carbs properly"
+    ],
+    "style": "magazine",
+    "why": "Clear mistakes drive shares among clients seeking quick fixes."
+   },
+   {
+    "title": "Weekly Planning Checklist for Coaches",
+    "hook": "Stay organized and keep clients on track.",
+    "slides": [
+     "Set weekly goals",
+     "Create content calendar",
+     "Schedule client check-ins",
+     "Prepare workout scripts",
+     "Review performance metrics"
+    ],
+    "style": "numbers",
+    "why": "Checklists are bookmarked for daily workflow management."
+   },
+   {
+    "title": "Before & After: 8-Week Transformation",
+    "hook": "See the real progress you can achieve.",
+    "slides": [
+     "Client intro & goals",
+     "Week 1 snapshot",
+     "Week 3 snapshot",
+     "Week 5 snapshot",
+     "Week 8 final results"
+    ],
+    "style": "photo",
+    "why": "Visual progress fuels inspiration and leads to new client inquiries."
+   },
+   {
+    "title": "5 Quick Mobility Drills for Desk Workers",
+    "hook": "Feel better in minutes, even at the office.",
+    "slides": [
+     "Neck rolls",
+     "Thoracic twists",
+     "Hip flexor stretch",
+     "Ankle circles",
+     "Wrist mobilizers"
+    ],
+    "style": "photo",
+    "why": "Targeted tips attract busy professionals, increasing shares."
+   },
+   {
+    "title": "FAQ: How Often Should I Train Each Muscle Group?",
+    "hook": "Your top training frequency questions answered.",
+    "slides": [
+     "Question 1: Full-body vs split",
+     "Question 2: Recovery time",
+     "Question 3: Volume for beginners",
+     "Question 4: Adjusting for goals",
+     "Question 5: Signs of overtraining"
+    ],
+    "style": "tweet",
+    "why": "FAQs resolve doubts, encouraging saves for future reference."
+   },
+   {
+    "title": "Seasonal Fitness: Summer Outdoor Circuit",
+    "hook": "Take advantage of sunshine with this circuit.",
+    "slides": [
+     "Warm-up jog",
+     "Hill sprints",
+     "Bodyweight circuit",
+     "Cool-down stretch",
+     "Hydration tips"
+    ],
+    "style": "photo",
+    "why": "Season-specific content feels timely and gets shared among local audiences."
+   },
+   {
+    "title": "Comparison: HIIT vs Steady-State Cardio",
+    "hook": "Which burns more fat? Swipe to decide.",
+    "slides": [
+     "Time commitment",
+     "Calorie burn",
+     "Impact on muscle",
+     "Recovery needs",
+     "Best for beginners"
+    ],
+    "style": "numbers",
+    "why": "Side-by-side comparisons simplify decisions, prompting saves."
+   },
+   {
+    "title": "Behind the Scenes: Planning a Live Workout",
+    "hook": "See how a coach prepares a live session.",
+    "slides": [
+     "Equipment checklist",
+     "Tech setup",
+     "Warm-up rehearsal",
+     "Engagement prompts",
+     "Post-session follow-up"
+    ],
+    "style": "notebook",
+    "why": "Transparency builds trust and invites aspiring coaches to share."
+   },
+   {
+    "title": "Step-by-Step: Building a 4-Week Strength Cycle",
+    "hook": "Structure progressive overload without guesswork.",
+    "slides": [
+     "Week 1: Foundation",
+     "Week 2: Volume increase",
+     "Week 3: Intensity peak",
+     "Week 4: Deload",
+     "Tracking progress tips"
+    ],
+    "style": "magazine",
+    "why": "Structured plans are saved as reference guides for client programming."
+   }
+  ],
+  "faq": [
+   {
+    "q": "How many slides should a fitness carousel have?",
+    "a": "Aim for 6-8 slides: a strong cover, 4-5 content slides, and a final call-to-action. This length keeps attention while delivering enough detail to be useful."
+   },
+   {
+    "q": "What visual style works best for workout demos?",
+    "a": "High-contrast photos or short video clips work well. Show the full movement, then add a quick tip overlay. Clear visuals help viewers replicate the exercise correctly."
+   },
+   {
+    "q": "How often should I post carousel content?",
+    "a": "Posting 2-3 carousels per week balances consistency with quality. Align each carousel with a client pain point or seasonal theme to keep the feed relevant and engaging."
+   }
+  ]
+ },
+ "yoga-teachers": {
+  "audience": "yoga teachers",
+  "intro": [
+   "Yoga teachers thrive on visual storytelling that showcases poses, breathwork, and class atmosphere. Carousel posts let them break down sequences, share tips, and inspire students in bite-size steps, driving saves and word-of-mouth referrals.",
+   "Pick ideas that match the class you teach—Vinyasa flow, restorative, or teacher training. Adapt each hook to your voice and swap slide images for your studio, mats, or student photos to keep it authentic."
+  ],
+  "ideas": [
+   {
+    "title": "5-Step Sun Salutation Breakdown",
+    "hook": "Swipe to perfect each pose in the classic flow",
+    "slides": [
+     "Start in Mountain Pose",
+     "Lift into Upward Salute",
+     "Fold into Forward Bend",
+     "Step back to Plank",
+     "Finish in Downward Dog"
+    ],
+    "style": "photo",
+    "why": "Learners save it to reference during practice, increasing repeat engagement."
+   },
+   {
+    "title": "Common Alignment Mistakes",
+    "hook": "Stop these errors before they cause injury",
+    "slides": [
+     "Rounded lower back in Forward Fold",
+     "Knees collapsing in Warrior II",
+     "Collapsed shoulders in Plank",
+     "Hip dropping in Bridge",
+     "Over-arching neck in Headstand"
+    ],
+    "style": "notebook",
+    "why": "Students share to help peers, expanding your reach organically."
+   },
+   {
+    "title": "Weekly Breathwork Cheat Sheet",
+    "hook": "One minute a day, big calm results",
+    "slides": [
+     "Ujjayi – calm focus",
+     "Nadi Shodhana – balance",
+     "Kapalabhati – energize",
+     "Bhramari – soothe anxiety",
+     "Box breathing – stress reset"
+    ],
+    "style": "numbers",
+    "why": "Quick reference encourages saves and daily practice."
+   },
+   {
+    "title": "Before & After: 30-Day Flexibility Challenge",
+    "hook": "See real progress from consistent practice",
+    "slides": [
+     "Week 1 baseline pose",
+     "Week 2 small lift",
+     "Week 3 deeper stretch",
+     "Week 4 full extension",
+     "Final transformation"
+    ],
+    "style": "photo",
+    "why": "Visual proof motivates followers to join your program."
+   },
+   {
+    "title": "Class Planning Template",
+    "hook": "Copy-paste this for any 60-minute class",
+    "slides": [
+     "Warm-up (5 min)",
+     "Peak pose (15 min)",
+     "Flow sequence (30 min)",
+     "Cool-down (5 min)",
+     "Closing meditation (5 min)"
+    ],
+    "style": "magazine",
+    "why": "Teachers save it as a ready-made toolkit, driving repeat traffic."
+   },
+   {
+    "title": "Myth-Busting: Yoga & Weight Loss",
+    "hook": "What the industry gets wrong",
+    "slides": [
+     "Myth: Burn calories fast",
+     "Fact: Build lean muscle",
+     "Myth: No cardio needed",
+     "Fact: Integrated movement",
+     "Takeaway: Consistency beats hype"
+    ],
+    "style": "tweet",
+    "why": "Shares spark conversation and position you as a knowledgeable guide."
+   },
+   {
+    "title": "Behind-the-Scenes: Studio Setup",
+    "hook": "How I create a calming space",
+    "slides": [
+     "Lighting choices",
+     "Soundtrack curation",
+     "Mat layout",
+     "Props organization",
+     "Final ambience snapshot"
+    ],
+    "style": "photo",
+    "why": "Authentic glimpses encourage followers to book private sessions."
+   },
+   {
+    "title": "Seasonal Flow: Autumn Grounding Series",
+    "hook": "Swipe for a flow that matches the season",
+    "slides": [
+     "Opening meditation",
+     "Rooting Warrior II",
+     "Tree Pose variations",
+     "Seated forward fold",
+     "Closing gratitude"
+    ],
+    "style": "magazine",
+    "why": "Seasonal relevance boosts timely shares and class sign-ups."
+   },
+   {
+    "title": "Client Success Story Template",
+    "hook": "Turn a testimonial into a carousel",
+    "slides": [
+     "Client goal",
+     "Initial challenges",
+     "Weekly practice plan",
+     "Progress snapshots",
+     "Result & next steps"
+    ],
+    "style": "notebook",
+    "why": "Proof points attract new students seeking similar outcomes."
+   },
+   {
+    "title": "Quick 5-Minute Desk Yoga",
+    "hook": "Relieve tension without leaving your office",
+    "slides": [
+     "Neck rolls",
+     "Wrist stretches",
+     "Seated cat-cow",
+     "Chair twists",
+     "Standing forward fold"
+    ],
+    "style": "photo",
+    "why": "Easy to save for busy professionals, expanding your audience."
+   },
+   {
+    "title": "Checklist: Preparing for a Workshop",
+    "hook": "Never forget a detail again",
+    "slides": [
+     "Venue setup",
+     "Equipment list",
+     "Handout printing",
+     "Sound check",
+     "Post-workshop follow-up"
+    ],
+    "style": "numbers",
+    "why": "Practical tools encourage saves and referrals among fellow teachers."
+   },
+   {
+    "title": "FAQ: Yoga for Beginners",
+    "hook": "Answers to the most common questions",
+    "slides": [
+     "Do I need flexibility?",
+     "How often should I practice?",
+     "What should I wear?",
+     "Can I skip warm-up?",
+     "When to see a teacher?"
+    ],
+    "style": "tweet",
+    "why": "Direct answers reduce barriers, prompting new student inquiries."
+   }
+  ],
+  "faq": [
+   {
+    "q": "How many slides should a yoga carousel have?",
+    "a": "Aim for 6–8 slides total—one cover, 5 content slides, and an optional call-to-action. This length keeps attention while delivering enough detail for saves."
+   },
+   {
+    "q": "Do I need professional photos for each slide?",
+    "a": "Clear, well-lit images work best, but you can mix photos with simple graphics or handwritten notes. Consistency in color and style matters more than perfection."
+   },
+   {
+    "q": "How often should I post carousel content?",
+    "a": "Start with one carousel per week, aligning it with class themes or seasonal topics. Track saves and adjust frequency based on audience response."
+   }
+  ]
+ },
+ "nutritionists": {
+  "audience": "nutritionists and dietitians",
+  "intro": [
+   "Carousel posts that break down meal-plan logic, myth-busting nutrition facts, and quick client-win templates resonate with nutritionists because they showcase expertise while offering immediate, shareable value for both professionals and their clients.",
+   "Choose ideas that match the advice you give daily—whether it’s a food-group guide, a client intake checklist, or seasonal eating tips—and adapt the tone to your brand voice, using clear visuals and concise copy."
+  ],
+  "ideas": [
+   {
+    "title": "5 Common Nutrition Myths Debunked",
+    "hook": "Swipe to stop the spread of false facts",
+    "slides": [
+     "Myth #1: All fats are bad",
+     "Myth #2: Skipping meals speeds weight loss",
+     "Myth #3: Gluten is always harmful",
+     "Myth #4: Detox diets cleanse the body",
+     "Myth #5: Supplements replace whole foods"
+    ],
+    "style": "magazine",
+    "why": "Myths spark curiosity; clearing them positions you as a trusted source and drives saves."
+   },
+   {
+    "title": "Step-by-Step Client Intake Checklist",
+    "hook": "Never miss a crucial detail again",
+    "slides": [
+     "Health history basics",
+     "Current eating patterns",
+     "Goal clarification",
+     "Lifestyle & activity log",
+     "Follow-up plan template"
+    ],
+    "style": "notebook",
+    "why": "A ready-to-use checklist becomes a go-to resource that clients share with peers."
+   },
+   {
+    "title": "Seasonal Superfoods for Fall",
+    "hook": "Boost immunity with what’s fresh now",
+    "slides": [
+     "Pumpkin: vitamin A powerhouse",
+     "Brussels sprouts: fiber boost",
+     "Pomegranate: antioxidant burst",
+     "Sweet potatoes: complex carbs",
+     "Cranberries: gut-friendly polyphenols"
+    ],
+    "style": "photo",
+    "why": "Seasonal relevance encourages shares and positions you as timely and knowledgeable."
+   },
+   {
+    "title": "Before & After: 4-Week Meal Plan Success",
+    "hook": "See real results from a simple plan",
+    "slides": [
+     "Client baseline metrics",
+     "Week 1: Breakfast swap",
+     "Week 2: Lunch protein upgrade",
+     "Week 3: Snack smart choices",
+     "Week 4: Final outcomes"
+    ],
+    "style": "numbers",
+    "why": "Visual progress stories motivate prospects and generate leads."
+   },
+   {
+    "title": "Top 3 Mistakes in DIY Diet Apps",
+    "hook": "Avoid these pitfalls when tracking food",
+    "slides": [
+     "Ignoring portion size",
+     "Relying on inaccurate databases",
+     "Over-focus on calories alone"
+    ],
+    "style": "tweet",
+    "why": "Quick, actionable warnings are saved for future reference and shared widely."
+   },
+   {
+    "title": "Client Success Template: 30-Day Hydration Challenge",
+    "hook": "Copy this framework for your own clients",
+    "slides": [
+     "Goal setting & baseline",
+     "Daily water intake tracker",
+     "Weekly check-ins",
+     "Motivation hacks",
+     "Result summary sheet"
+    ],
+    "style": "notebook",
+    "why": "Templates empower peers, increasing saves and word-of-mouth referrals."
+   },
+   {
+    "title": "How to Read Nutrition Labels Like a Pro",
+    "hook": "Decode the fine print in seconds",
+    "slides": [
+     "Serving size first",
+     "Total vs. added sugars",
+     "Fiber and protein balance",
+     "Ingredient hierarchy clues",
+     "Hidden sodium alerts"
+    ],
+    "style": "magazine",
+    "why": "Practical label tips are evergreen, leading to repeated saves and shares."
+   },
+   {
+    "title": "Quick 5-Minute Breakfasts for Busy Clients",
+    "hook": "Healthy starts without the hassle",
+    "slides": [
+     "Overnight oats remix",
+     "Greek yogurt parfait",
+     "Avocado toast upgrade",
+     "Protein smoothie shortcut",
+     "Veggie-egg muffin cups"
+    ],
+    "style": "photo",
+    "why": "Time-pressed audiences love bite-size solutions they can bookmark."
+   },
+   {
+    "title": "Comparison: Plant-Based vs. Animal-Based Proteins",
+    "hook": "Which fits your client’s goals better?",
+    "slides": [
+     "Amino acid profile",
+     "Digestibility score",
+     "Environmental impact",
+     "Cost per serving",
+     "Best meal combos"
+    ],
+    "style": "numbers",
+    "why": "Side-by-side data helps decision-making, prompting saves for future client sessions."
+   },
+   {
+    "title": "FAQ: Your Top Nutrition Questions Answered",
+    "hook": "Swipe for evidence-based answers",
+    "slides": [
+     "Do carbs cause weight gain?",
+     "How much protein do I need daily?",
+     "Is intermittent fasting safe?",
+     "Can I eat dessert and still lose weight?",
+     "What’s the truth about ‘clean eating’?"
+    ],
+    "style": "magazine",
+    "why": "Addressing common doubts builds trust and encourages followers to ask more."
+   },
+   {
+    "title": "Behind the Scenes: Creating a Personalized Meal Plan",
+    "hook": "See the process from intake to final PDF",
+    "slides": [
+     "Client questionnaire review",
+     "Nutrient analysis tool",
+     "Recipe selection criteria",
+     "Formatting & branding",
+     "Delivery & follow-up schedule"
+    ],
+    "style": "photo",
+    "why": "Transparency demystifies your service, turning curiosity into client inquiries."
+   }
+  ],
+  "faq": [
+   {
+    "q": "How many slides should a nutrition carousel have?",
+    "a": "Aim for 6-8 slides total: one cover, 4-5 content slides, and a call-to-action. This length keeps attention while delivering enough value to be saved."
+   },
+   {
+    "q": "What visual style works best for diet-related data?",
+    "a": "Numbers and photo styles shine for stats, food visuals, and portion guides. Pair bold icons with clean fonts to make data easy to scan and share."
+   },
+   {
+    "q": "How often should I post carousel content?",
+    "a": "Consistent rhythm matters—post 1-2 carousels per week. Align them with client cycles (e.g., new client intake, seasonal topics) to stay relevant and maintain engagement."
+   }
+  ]
+ },
+ "gyms": {
+  "audience": "gyms and fitness studios",
+  "intro": [
+   "Gyms and fitness studios thrive on visual proof of progress, technique tips, and community vibe. Carousel posts that showcase workout breakdowns, member transformations, and quick-fire fitness myths grab attention because they promise immediate, actionable value that fits busy schedules.",
+   "Start by listing the most common questions your members ask—form checks, program tweaks, nutrition basics. Then match each to a carousel format that lets you pack a concise answer into five slides, using your brand’s imagery and tone."
+  ],
+  "ideas": [
+   {
+    "title": "5 Common Form Mistakes",
+    "hook": "Swipe to fix your technique instantly",
+    "slides": [
+     "Cover: 5 Common Form Mistakes",
+     "Mistake #1: Rounded back on deadlifts",
+     "Mistake #2: Elbows flaring on bench press",
+     "Mistake #3: Shallow squat depth",
+     "Mistake #4: Over-reaching on pull-ups",
+     "Mistake #5: Hunched shoulders on rows"
+    ],
+    "style": "photo",
+    "why": "Members save it as a quick reference for safe, effective lifts."
+   },
+   {
+    "title": "30-Second Warm-Up Routine",
+    "hook": "Get moving in half a minute",
+    "slides": [
+     "Cover: 30-Second Warm-Up",
+     "Jumping jacks – 10 sec",
+     "Body-weight squats – 10 sec",
+     "Arm circles – 5 sec each side",
+     "Hip swings – 5 sec each side",
+     "Deep breath & stretch – 5 sec"
+    ],
+    "style": "numbers",
+    "why": "Fast, repeatable routine encourages consistency and shares among busy clients."
+   },
+   {
+    "title": "Myth: More Cardio = Faster Fat Loss",
+    "hook": "Swipe to see why it’s wrong",
+    "slides": [
+     "Cover: Cardio Myth Busted",
+     "Myth statement",
+     "Why cardio alone stalls progress",
+     "Role of strength training",
+     "Balanced weekly split",
+     "Takeaway: Mix for results"
+    ],
+    "style": "magazine",
+    "why": "Debunking myths sparks conversation and positions you as an authority."
+   },
+   {
+    "title": "Client Success Template: 8-Week Challenge",
+    "hook": "Copy this framework for your next program",
+    "slides": [
+     "Cover: 8-Week Challenge Blueprint",
+     "Goal setting worksheet",
+     "Weekly workout split",
+     "Progress tracking chart",
+     "Nutrition basics checklist",
+     "Motivation tips",
+     "Community engagement ideas",
+     "Final results showcase"
+    ],
+    "style": "notebook",
+    "why": "Provides a ready-to-use plan that other trainers will download and share."
+   },
+   {
+    "title": "Before & After: Member Transformation",
+    "hook": "See the 12-week journey",
+    "slides": [
+     "Cover: 12-Week Transformation",
+     "Before photo & stats",
+     "Week 4 checkpoint",
+     "Week 8 progress",
+     "Week 12 results",
+     "Member quote & tip"
+    ],
+    "style": "photo",
+    "why": "Visual proof motivates prospects and encourages referrals."
+   },
+   {
+    "title": "Equipment Cheat Sheet: Which to Use When",
+    "hook": "Pick the right tool for every goal",
+    "slides": [
+     "Cover: Equipment Cheat Sheet",
+     "Dumbbells – strength & hypertrophy",
+     "Kettlebells – power & conditioning",
+     "Resistance bands – mobility & rehab",
+     "Cable machines – isolation",
+     "Bodyweight – endurance & core"
+    ],
+    "style": "numbers",
+    "why": "Clarifies choices, reduces intimidation, and drives equipment usage."
+   },
+   {
+    "title": "5 Quick Nutrition Hacks for Gym Goers",
+    "hook": "Boost energy without spending hours cooking",
+    "slides": [
+     "Cover: 5 Nutrition Hacks",
+     "Pre-workout carb timing",
+     "Protein snack ideas",
+     "Hydration reminders",
+     "Post-workout recovery foods",
+     "Meal prep shortcut"
+    ],
+    "style": "magazine",
+    "why": "Practical tips get saved for daily reference and shared among peers."
+   },
+   {
+    "title": "Step-by-Step: Perfect Push-Up",
+    "hook": "Master the push-up in 5 slides",
+    "slides": [
+     "Cover: Perfect Push-Up",
+     "Hand placement",
+     "Core engagement",
+     "Descent control",
+     "Press up mechanics",
+     "Common errors & fixes"
+    ],
+    "style": "photo",
+    "why": "Clear visual guide encourages correct form and reduces injury risk."
+   },
+   {
+    "title": "Seasonal Workout: Summer Shred Circuit",
+    "hook": "Get ready for beach-body season",
+    "slides": [
+     "Cover: Summer Shred Circuit",
+     "Warm-up blast",
+     "Circuit 1 – HIIT",
+     "Circuit 2 – Strength",
+     "Cool-down stretch",
+     "Weekly schedule tip"
+    ],
+    "style": "numbers",
+    "why": "Seasonal relevance drives timely engagement and sign-ups."
+   },
+   {
+    "title": "Checklist: Gym Clean-Up Routine",
+    "hook": "Keep the studio spotless, every day",
+    "slides": [
+     "Cover: Clean-Up Checklist",
+     "Equipment wipe-down",
+     "Floor sweep",
+     "Locker area tidy",
+     "Sanitize stations",
+     "End-of-day log"
+    ],
+    "style": "notebook",
+    "why": "Helps staff maintain standards; members appreciate professionalism and share it."
+   },
+   {
+    "title": "FAQ: How Often Should I Train?",
+    "hook": "Answers to the most asked schedule question",
+    "slides": [
+     "Cover: Training Frequency FAQ",
+     "Beginner – 3 days/week",
+     "Intermediate – 4-5 days/week",
+     "Advanced – 5-6 days/week",
+     "Recovery importance",
+     "Adjusting for life events"
+    ],
+    "style": "magazine",
+    "why": "Directly answers a common query, reducing DM traffic and boosting trust."
+   },
+   {
+    "title": "Behind the Scenes: Coach’s Day",
+    "hook": "See a trainer’s routine from sunrise to close",
+    "slides": [
+     "Cover: Coach’s Day",
+     "Morning prep & planning",
+     "First class flow",
+     "Client consultations",
+     "Personal workout",
+     "Evening wrap-up & notes"
+    ],
+    "style": "photo",
+    "why": "Humanizes staff, builds community connection, and encourages member loyalty."
+   }
+  ],
+  "faq": [
+   {
+    "q": "How many slides should a fitness carousel have?",
+    "a": "Aim for six to eight slides: one cover, five core points, and an optional call-to-action. This length keeps attention while delivering enough detail for saves and shares."
+   },
+   {
+    "q": "Should I use video clips or static images?",
+    "a": "Static images work best for step-by-step guides, while short looped clips add value for movement demos. Mix both to keep the carousel dynamic without overloading file size."
+   },
+   {
+    "q": "How often can I post carousel content?",
+    "a": "Post 2-3 carousels per week to stay visible without overwhelming followers. Align each with class schedules, promotions, or seasonal themes for maximum relevance."
+   }
+  ]
+ },
+ "real-estate-agents": {
+  "audience": "real estate agents",
+  "intro": [
+   "Real estate agents thrive on visual storytelling that showcases properties, market insights, and client success. Carousels let you combine striking photos with bite-size data, keeping prospects scrolling and remembering your expertise.",
+   "Pick ideas that match your current listings, local market trends, or client pain points. Adapt each hook to your branding voice and swap slide images for recent properties or recent sales to stay relevant."
+  ],
+  "ideas": [
+   {
+    "title": "5 Signs a Home Is Priced Right",
+    "hook": "Swipe to avoid overpaying or underselling.",
+    "slides": [
+     "Location demand",
+     "Days on market",
+     "Comparable sales",
+     "Price per square foot",
+     "Seller motivation"
+    ],
+    "style": "numbers",
+    "why": "Agents get saves when buyers use it as a quick pricing checklist."
+   },
+   {
+    "title": "Common First-Time Buyer Mistakes",
+    "hook": "Don’t let these slip through the cracks.",
+    "slides": [
+     "Skipping pre-approval",
+     "Ignoring inspection costs",
+     "Overlooking resale value",
+     "Underestimating closing fees",
+     "Rushing the offer"
+    ],
+    "style": "notebook",
+    "why": "Provides value to buyers, prompting them to reach out for guidance."
+   },
+   {
+    "title": "Before & After Staging Transformations",
+    "hook": "See how staging adds $30k value.",
+    "slides": [
+     "Empty living room",
+     "Staged living room",
+     "Empty kitchen",
+     "Staged kitchen",
+     "Resulting sale price"
+    ],
+    "style": "photo",
+    "why": "Visual contrast drives shares among sellers considering staging."
+   },
+   {
+    "title": "Weekly Market Snapshot: Your Neighborhood",
+    "hook": "Stay ahead with the latest stats.",
+    "slides": [
+     "New listings",
+     "Closed sales",
+     "Average days on market",
+     "Price trend",
+     "Buyer activity"
+    ],
+    "style": "magazine",
+    "why": "Local data positions you as the go-to market expert."
+   },
+   {
+    "title": "Client Testimonial Template",
+    "hook": "Copy-paste this for instant social proof.",
+    "slides": [
+     "Client challenge",
+     "Your solution",
+     "Result in numbers",
+     "Quote snippet",
+     "Call to action"
+    ],
+    "style": "tweet",
+    "why": "Easy to reuse, it generates leads through credible stories."
+   },
+   {
+    "title": "Myth vs. Reality: Home Appraisals",
+    "hook": "What appraisers really look for.",
+    "slides": [
+     "Myth: Size wins",
+     "Reality: Condition matters",
+     "Myth: Location only",
+     "Reality: Recent comps",
+     "How to prep your home"
+    ],
+    "style": "magazine",
+    "why": "Debunking myths encourages saves for future sellers."
+   },
+   {
+    "title": "Step-by-Step Closing Checklist",
+    "hook": "Never miss a deadline again.",
+    "slides": [
+     "Pre-approval",
+     "Offer acceptance",
+     "Inspection",
+     "Appraisal",
+     "Final walk-through"
+    ],
+    "style": "notebook",
+    "why": "Checklists are bookmarked repeatedly by both buyers and sellers."
+   },
+   {
+    "title": "Seasonal Selling Tips: Summer Edition",
+    "hook": "Boost curb appeal while it’s hot.",
+    "slides": [
+     "Landscaping",
+     "Outdoor lighting",
+     "Cool interior staging",
+     "Open house timing",
+     "Marketing angles"
+    ],
+    "style": "photo",
+    "why": "Seasonal relevance sparks shares among agents and homeowners."
+   },
+   {
+    "title": "Behind the Scenes: A Day in My Life",
+    "hook": "See how I close deals from sunrise to sunset.",
+    "slides": [
+     "Morning market scan",
+     "Client showings",
+     "Negotiation call",
+     "Paperwork sprint",
+     "Closing celebration"
+    ],
+    "style": "tweet",
+    "why": "Humanizes you, increasing follower trust and direct messages."
+   },
+   {
+    "title": "Rent vs. Buy: Quick Comparison",
+    "hook": "Which makes sense for you?",
+    "slides": [
+     "Monthly cost",
+     "Equity buildup",
+     "Tax benefits",
+     "Flexibility",
+     "Long-term wealth"
+    ],
+    "style": "numbers",
+    "why": "Clear side-by-side data prompts saves and referral conversations."
+   },
+   {
+    "title": "How to Read a Property Report",
+    "hook": "Turn jargon into actionable insight.",
+    "slides": [
+     "Property ID",
+     "Lot size",
+     "Zoning info",
+     "Tax assessment",
+     "Future development plans"
+    ],
+    "style": "magazine",
+    "why": "Educational content attracts serious buyers who will contact you."
+   },
+   {
+    "title": "FAQ: Moving Timeline for Sellers",
+    "hook": "Answer common timing questions in one swipe.",
+    "slides": [
+     "Pre-listing prep",
+     "Marketing phase",
+     "Offer review",
+     "Escrow period",
+     "Closing day"
+    ],
+    "style": "notebook",
+    "why": "Provides a ready reference that clients bookmark and share."
+   }
+  ],
+  "faq": [
+   {
+    "q": "How many slides should a real-estate carousel have?",
+    "a": "Aim for 6–8 slides total: a cover, 4–5 content slides, and a final call-to-action. This length keeps attention while delivering enough detail to be useful."
+   },
+   {
+    "q": "What image size works best for Instagram carousels?",
+    "a": "Use 1080 × 1080 px for square posts or 1080 × 1350 px for portrait. Keep text large enough to read on mobile and leave a margin for the Instagram overlay."
+   },
+   {
+    "q": "Should I include a call-to-action on every carousel?",
+    "a": "Include a clear CTA on the last slide—like “Message me for a free market analysis.” Occasionally add a soft CTA (e.g., “Save this guide”) on earlier slides to encourage engagement."
+   }
+  ]
+ },
+ "mortgage-brokers": {
+  "audience": "mortgage brokers",
+  "intro": [
+   "Mortgage brokers thrive on clear, actionable advice that helps home-buyers navigate rates, qualifying steps, and loan options. Carousel posts that break complex processes into bite-size visuals let brokers showcase expertise, answer common doubts, and stay top-of-mind during the busy buying season.",
+   "Start by listing the most frequent client questions you hear, then match each to a carousel format—myth busting, step-by-step, checklist, or behind-the-scenes. Adapt the headlines to reflect local market quirks and your brand voice, and keep each slide focused on one concrete tip."
+  ],
+  "ideas": [
+   {
+    "title": "5 Mortgage Myths Debunked",
+    "hook": "Stop believing these loan myths—swipe to see the truth.",
+    "slides": [
+     "Myth: You need 20% down",
+     "Myth: Bad credit blocks all loans",
+     "Myth: Fixed rates are always better",
+     "Myth: You can’t refinance later",
+     "The real facts you need"
+    ],
+    "style": "magazine",
+    "why": "Myths spark curiosity, prompting saves for future reference."
+   },
+   {
+    "title": "First-Time Buyer Checklist",
+    "hook": "Everything you need before you apply for a mortgage.",
+    "slides": [
+     "Gather income documents",
+     "Check credit score",
+     "Calculate debt-to-income ratio",
+     "Get pre-approval",
+     "Plan closing costs"
+    ],
+    "style": "notebook",
+    "why": "A clear checklist becomes a go-to resource that followers share with friends."
+   },
+   {
+    "title": "Step-by-Step: From Offer to Closing",
+    "hook": "Know exactly what happens after the offer is accepted.",
+    "slides": [
+     "Offer acceptance",
+     "Home appraisal",
+     "Loan underwriting",
+     "Final walkthrough",
+     "Closing day"
+    ],
+    "style": "numbers",
+    "why": "Step-by-step guides demystify the timeline, encouraging leads to reach out for help."
+   },
+   {
+    "title": "Rate Types Compared",
+    "hook": "Which mortgage rate fits your situation?",
+    "slides": [
+     "Fixed-rate pros & cons",
+     "Adjustable-rate pros & cons",
+     "Hybrid ARM overview",
+     "When to choose each",
+     "Quick decision matrix"
+    ],
+    "style": "magazine",
+    "why": "Comparisons simplify choices, leading to shares among undecided buyers."
+   },
+   {
+    "title": "Behind the Scenes: Loan Underwriting",
+    "hook": "See what underwriters look for before approving you.",
+    "slides": [
+     "Income verification",
+     "Asset analysis",
+     "Credit assessment",
+     "Property evaluation",
+     "Final approval checklist"
+    ],
+    "style": "photo",
+    "why": "Transparency builds trust and prompts inquiries from skeptical clients."
+   },
+   {
+    "title": "Common Mortgage Mistakes",
+    "hook": "Avoid these errors to keep your loan on track.",
+    "slides": [
+     "Skipping pre-approval",
+     "Changing jobs mid-process",
+     "Over-borrowing on credit cards",
+     "Ignoring closing cost estimates",
+     "Not reviewing loan terms"
+    ],
+    "style": "tweet",
+    "why": "Mistake lists are highly saved for future reference."
+   },
+   {
+    "title": "Seasonal Rate Trends 2024",
+    "hook": "When is the best time to lock your rate?",
+    "slides": [
+     "Winter dip analysis",
+     "Spring demand surge",
+     "Summer stability",
+     "Fall rate rise",
+     "Tips for timing your lock"
+    ],
+    "style": "numbers",
+    "why": "Timely data encourages shares and positions you as a market insider."
+   },
+   {
+    "title": "Client Success Template: Refinance Save",
+    "hook": "How a client saved $15k by refinancing—template inside.",
+    "slides": [
+     "Initial loan snapshot",
+     "New rate offer",
+     "Break-even calculation",
+     "Monthly payment reduction",
+     "Final savings recap"
+    ],
+    "style": "notebook",
+    "why": "Real-world templates prove value and attract referral traffic."
+   },
+   {
+    "title": "FAQ: Mortgage Qualification",
+    "hook": "Your top qualification questions answered.",
+    "slides": [
+     "What credit score is needed?",
+     "How much can I borrow?",
+     "Do I need a large down payment?",
+     "What documents are required?",
+     "How long does approval take?"
+    ],
+    "style": "tweet",
+    "why": "FAQ carousels answer quick queries, prompting saves for later."
+   },
+   {
+    "title": "Quick Calculator: Affordability",
+    "hook": "Swipe to estimate how much home you can afford.",
+    "slides": [
+     "Enter income",
+     "Add monthly debts",
+     "Select desired rate",
+     "See max loan amount",
+     "Next steps to get pre-approved"
+    ],
+    "style": "numbers",
+    "why": "Interactive calculators drive engagement and direct messages for personalized quotes."
+   },
+   {
+    "title": "Pre-Approval vs. Pre-Qualification",
+    "hook": "Know the difference before you start house hunting.",
+    "slides": [
+     "Definition of pre-qualification",
+     "Definition of pre-approval",
+     "Key documents needed",
+     "Impact on offer strength",
+     "Which one you need first"
+    ],
+    "style": "magazine",
+    "why": "Clarifying jargon reduces confusion, leading to more qualified leads."
+   },
+   {
+    "title": "Holiday Home-Buying Tips",
+    "hook": "Buy a house during the holidays without stress.",
+    "slides": [
+     "Leverage lower competition",
+     "Secure flexible closing dates",
+     "Watch for seasonal rate dips",
+     "Prepare documentation early",
+     "Celebrate with a smooth move"
+    ],
+    "style": "photo",
+    "why": "Seasonal advice is timely, encouraging shares among buyers planning ahead."
+   }
+  ],
+  "faq": [
+   {
+    "q": "How many slides should a mortgage carousel have?",
+    "a": "Aim for 6-8 slides total: a cover, 4-5 content slides, and a call-to-action. This length keeps attention while delivering enough detail for saves and shares."
+   },
+   {
+    "q": "What visual style works best for loan data?",
+    "a": "Use clean numbers or magazine layouts with bold headings and simple icons. Clear typography makes figures easy to read and increases the likelihood of followers saving the post for reference."
+   },
+   {
+    "q": "When is the optimal time to post carousel content?",
+    "a": "Post during weekday evenings (7-9 pm) or Saturday mornings (9-11 am) when home-buyers are browsing. Test a few slots, then stick to the times that generate the most saves and comments."
+   }
+  ]
+ },
+ "financial-advisors": {
+  "audience": "financial advisors",
+  "intro": [
+   "Financial advisors thrive on clear, data-driven storytelling, so carousel posts that break complex concepts into bite-size visual steps perform best. Slides that combine quick calculations, client scenarios, and actionable tips keep prospects scrolling and encourage saves for future reference.",
+   "Start by listing the most common client questions you hear, then match each to a carousel format—myths, checklists, step-by-step guides, or before/after case studies. Adapt the language to your brand voice and use real-world numbers (never fabricated) to keep the content credible."
+  ],
+  "ideas": [
+   {
+    "title": "5 Myths About Retirement Savings",
+    "hook": "Swipe to see which myths could cost you thousands",
+    "slides": [
+     "Myth 1: You need 25× your income",
+     "Myth 2: Only stocks grow wealth",
+     "Myth 3: You can’t start late",
+     "Myth 4: Social Security covers everything",
+     "The truth behind each myth"
+    ],
+    "style": "magazine",
+    "why": "Myth debunkers spark shares because they correct common misconceptions."
+   },
+   {
+    "title": "Step-by-Step: Building an Emergency Fund",
+    "hook": "A simple formula anyone can follow",
+    "slides": [
+     "Why an emergency fund matters",
+     "Calculate 3-month expenses",
+     "Set a monthly saving target",
+     "Automate transfers",
+     "Track progress and adjust"
+    ],
+    "style": "numbers",
+    "why": "Clear steps make the content bookmarkable for clients planning finances."
+   },
+   {
+    "title": "Client Story: From Debt to Investment",
+    "hook": "See the exact timeline we used",
+    "slides": [
+     "Client background",
+     "Debt reduction plan",
+     "Savings milestones",
+     "First investment move",
+     "Result after 12 months"
+    ],
+    "style": "photo",
+    "why": "Real stories act as templates, prompting leads who see themselves in the journey."
+   },
+   {
+    "title": "Checklist: Year-End Tax Planning",
+    "hook": "Don’t miss these 5 critical moves",
+    "slides": [
+     "Review deductions",
+     "Max out retirement contributions",
+     "Harvest tax losses",
+     "Adjust withholding",
+     "Schedule a strategy call"
+    ],
+    "style": "notebook",
+    "why": "Checklists are saved for later, driving repeat traffic during tax season."
+   },
+   {
+    "title": "Before & After: Portfolio Rebalancing",
+    "hook": "Watch the risk profile shift in 5 slides",
+    "slides": [
+     "Original allocation",
+     "Why it drifted",
+     "Rebalancing goals",
+     "New allocation",
+     "Projected impact"
+    ],
+    "style": "photo",
+    "why": "Visual before/after comparisons illustrate value, encouraging shares among peers."
+   },
+   {
+    "title": "Comparing 401(k) vs. IRA",
+    "hook": "Which account fits your client best?",
+    "slides": [
+     "Contribution limits",
+     "Tax treatment",
+     "Withdrawal rules",
+     "Employer match",
+     "Ideal client profile"
+    ],
+    "style": "numbers",
+    "why": "Side-by-side comparisons answer frequent questions, increasing saves for reference."
+   },
+   {
+    "title": "Mistakes New Investors Make",
+    "hook": "Avoid these 5 costly errors",
+    "slides": [
+     "Chasing trends",
+     "Ignoring fees",
+     "Lack of diversification",
+     "Timing the market",
+     "Not having a plan"
+    ],
+    "style": "magazine",
+    "why": "Highlighting mistakes triggers engagement as readers tag friends who need to see it."
+   },
+   {
+    "title": "Seasonal Advice: Summer Financial Check-In",
+    "hook": "Quick tasks to keep your plan on track",
+    "slides": [
+     "Review budget after vacations",
+     "Reassess emergency fund",
+     "Update insurance needs",
+     "Check investment performance",
+     "Schedule a mid-year review"
+    ],
+    "style": "notebook",
+    "why": "Seasonal posts feel timely, prompting immediate action and appointments."
+   },
+   {
+    "title": "FAQ Carousel: Common Advisor Questions",
+    "hook": "Swipe for concise answers to top queries",
+    "slides": [
+     "How do fees work?",
+     "What’s a fiduciary?",
+     "How often should I meet my advisor?",
+     "Can I invest ethically?",
+     "What’s the best retirement age?"
+    ],
+    "style": "tweet",
+    "why": "FAQs address search intent, leading to shares and direct inquiries."
+   },
+   {
+    "title": "Template: 3-Month Financial Review",
+    "hook": "Copy this layout for your next client meeting",
+    "slides": [
+     "Income & expense snapshot",
+     "Goal progress bar",
+     "Risk tolerance check",
+     "Action items list",
+     "Next steps timeline"
+    ],
+    "style": "notebook",
+    "why": "Templates are highly shareable among peers, expanding your reach."
+   },
+   {
+    "title": "Behind the Scenes: Preparing a Client Plan",
+    "hook": "See the exact process we follow",
+    "slides": [
+     "Gathering data",
+     "Running scenario models",
+     "Choosing asset mix",
+     "Drafting the report",
+     "Client presentation"
+    ],
+    "style": "photo",
+    "why": "Transparency builds trust and encourages prospects to reach out for similar service."
+   },
+   {
+    "title": "Numbers Spotlight: Impact of Compounding",
+    "hook": "Visualize growth over 20 years",
+    "slides": [
+     "$5k at 5% vs. 7%",
+     "Effect of adding $100/month",
+     "Result of starting at 30 vs. 40",
+     "Comparing tax-advantaged accounts",
+     "Final balance snapshot"
+    ],
+    "style": "numbers",
+    "why": "Concrete numbers are saved for future planning, driving organic reach."
+   }
+  ],
+  "faq": [
+   {
+    "q": "How many slides should a financial carousel have?",
+    "a": "Aim for 6-8 slides total, including the cover. This length keeps the story concise while allowing enough detail for each point, and it fits well with Instagram’s carousel format."
+   },
+   {
+    "q": "What visual style works best for data-heavy topics?",
+    "a": "Use the numbers style—clean charts, simple icons, and bold headings. Pair them with a consistent color palette that matches your brand to make complex data easy to scan and share."
+   },
+   {
+    "q": "How often should I post carousel content?",
+    "a": "Posting 1-2 carousels per week balances visibility with quality. Align releases with market events, tax deadlines, or client milestones to stay relevant and encourage timely engagement."
+   }
+  ]
+ },
+ "personal-finance-creators": {
+  "audience": "personal finance creators",
+  "intro": [
+   "Personal finance creators thrive on carousel posts that break down complex money topics into bite-size, actionable steps, because their audience values clarity and quick wins. Visuals that pair simple icons with short copy let followers absorb budgeting tricks, tax tips, or investment basics without feeling overwhelmed.",
+   "Start by listing the most common questions you receive in comments or DMs, then match each to a carousel format that best showcases the answer—myths, checklists, before/after, or step-by-step. Adapt the ideas below by swapping examples for your niche (e.g., student loans vs. retirement) and using your brand colors for consistency."
+  ],
+  "ideas": [
+   {
+    "title": "5 Budget Mistakes to Stop Today",
+    "hook": "Are hidden leaks draining your paycheck?",
+    "slides": [
+     "Mistake #1: Ignoring variable expenses",
+     "Mistake #2: Skipping emergency fund",
+     "Mistake #3: Over-relying on credit cards",
+     "Mistake #4: Not tracking small purchases",
+     "Fix them with a simple 3-step audit"
+    ],
+    "style": "magazine",
+    "why": "Lists of common errors prompt saves for future reference and shares among peers."
+   },
+   {
+    "title": "Myth-Busting: Credit Scores Explained",
+    "hook": "What you think you know is wrong.",
+    "slides": [
+     "Myth #1: Checking your score hurts it",
+     "Myth #2: Closing old accounts boosts score",
+     "Myth #3: Only credit cards matter",
+     "Myth #4: Debt automatically lowers score",
+     "The real factors in plain language"
+    ],
+    "style": "notebook",
+    "why": "Myth formats generate curiosity, leading to high engagement and saves for reference."
+   },
+   {
+    "title": "Step-by-Step: Build a $1,000 Emergency Fund",
+    "hook": "You can start tonight, no extra income needed.",
+    "slides": [
+     "Step 1: Set a realistic timeline",
+     "Step 2: Identify tiny savings",
+     "Step 3: Automate a micro-deposit",
+     "Step 4: Use a high-yield account",
+     "Step 5: Celebrate milestones"
+    ],
+    "style": "numbers",
+    "why": "Clear processes attract followers who want actionable plans they can bookmark."
+   },
+   {
+    "title": "Before & After: Debt Snowball vs. Avalanche",
+    "hook": "Which method clears debt faster?",
+    "slides": [
+     "Before: $8,000 credit card balance",
+     "Snowball payoff timeline",
+     "Avalanche payoff timeline",
+     "Interest saved comparison",
+     "Choosing the right method for you"
+    ],
+    "style": "photo",
+    "why": "Side-by-side visuals simplify complex strategies, prompting shares among debt-paying communities."
+   },
+   {
+    "title": "Client Template: Monthly Money Tracker",
+    "hook": "Copy-paste this to see every dollar move.",
+    "slides": [
+     "Header: Income sources",
+     "Category: Fixed expenses",
+     "Category: Variable expenses",
+     "Savings & investments",
+     "Review & adjust tips"
+    ],
+    "style": "notebook",
+    "why": "Templates are highly save-worthy because users can reuse them instantly."
+   },
+   {
+    "title": "Checklist: Year-End Tax Prep for Freelancers",
+    "hook": "Don’t miss a deductible this season.",
+    "slides": [
+     "Gather 1099s and receipts",
+     "Calculate business expenses",
+     "Review quarterly payments",
+     "Maximize retirement contributions",
+     "File or schedule a pro review"
+    ],
+    "style": "magazine",
+    "why": "Checklists become go-to references during tax season, driving saves and shares."
+   },
+   {
+    "title": "Comparison: Roth IRA vs. Traditional IRA",
+    "hook": "Which account fits your future goals?",
+    "slides": [
+     "Tax treatment now",
+     "Tax treatment later",
+     "Contribution limits",
+     "Withdrawal rules",
+     "Best scenarios for each"
+    ],
+    "style": "numbers",
+    "why": "Side-by-side contrasts answer a frequent question, encouraging saves for later decision making."
+   },
+   {
+    "title": "Seasonal Savings: Holiday Spending Hacks",
+    "hook": "Enjoy the season without debt.",
+    "slides": [
+     "Set a gift budget early",
+     "Use cash-back apps wisely",
+     "DIY décor ideas under $20",
+     "Plan meals with leftovers",
+     "Track every holiday purchase"
+    ],
+    "style": "photo",
+    "why": "Seasonal relevance spikes shares as followers pass tips to friends."
+   },
+   {
+    "title": "Behind the Scenes: How I Create a Budget Spreadsheet",
+    "hook": "See the exact formulas I use.",
+    "slides": [
+     "Choosing the right software",
+     "Setting up income rows",
+     "Categorizing expenses",
+     "Adding conditional formatting",
+     "Automating monthly totals"
+    ],
+    "style": "tweet",
+    "why": "Transparency builds trust; viewers save the process for their own use."
+   },
+   {
+    "title": "FAQ: 3 Common Questions About Investing",
+    "hook": "Answers you can act on today.",
+    "slides": [
+     "Q1: How much should I invest monthly?",
+     "A1: 10-15% of net income, start low.",
+     "Q2: Do I need a broker?",
+     "A2: Low-cost robo-advisors work fine.",
+     "Q3: When to rebalance?"
+    ],
+    "style": "magazine",
+    "why": "FAQ carousels address direct audience concerns, leading to comments and shares."
+   },
+   {
+    "title": "Mini-Guide: Using Cash Envelopes Digitally",
+    "hook": "Get envelope control without paper.",
+    "slides": [
+     "Choose a budgeting app",
+     "Create virtual envelopes",
+     "Assign categories & limits",
+     "Track spending in real time",
+     "Review and adjust monthly"
+    ],
+    "style": "photo",
+    "why": "Practical guides that modernize old methods attract saves from tech-savvy followers."
+   }
+  ],
+  "faq": [
+   {
+    "q": "How many slides should a finance carousel have?",
+    "a": "Aim for 6–8 slides: a cover, 4–5 content slides, and a call-to-action. This length keeps attention while allowing enough detail for actionable tips."
+   },
+   {
+    "q": "What visual style works best for money topics?",
+    "a": "Simple icons, clean typography, and muted colors convey trust. Use a consistent style—numbers for data, notebook for templates, and photo for before/after—to match the carousel’s purpose."
+   },
+   {
+    "q": "How often should I post carousel content?",
+    "a": "Posting 2–3 carousels per week balances consistency with quality. Align them with audience peaks—pay-day tips, month-end reviews, or tax deadlines—to maximize relevance."
+   }
+  ]
+ },
+ "accountants": {
+  "audience": "accountants and bookkeepers",
+  "intro": [
+   "Carousels that break down tax deadlines, bookkeeping hacks, and client communication tips perform best for accountants because they turn dense regulations into bite-size visuals that busy professionals can swipe through during a coffee break.",
+   "Choose ideas that match the most frequent client questions you receive, then tweak the language to reflect your firm’s tone and the specific software you use."
+  ],
+  "ideas": [
+   {
+    "title": "5 Tax Deadlines You Can't Miss",
+    "hook": "Swipe to keep your calendar clear this year",
+    "slides": [
+     "Quarterly estimated payments",
+     "Form 1099 filing window",
+     "Year-end tax planning",
+     "Extended filing dates",
+     "State-specific cut-offs"
+    ],
+    "style": "magazine",
+    "why": "Clients save it to avoid penalties, and peers share it as a quick reference."
+   },
+   {
+    "title": "Common Bookkeeping Mistakes",
+    "hook": "Spot the errors before they cost you",
+    "slides": [
+     "Mixing personal and business expenses",
+     "Missing receipts",
+     "Incorrect expense categorization",
+     "Skipping reconciliations",
+     "Ignoring accruals"
+    ],
+    "style": "notebook",
+    "why": "Mistake checklists generate saves from anyone looking to audit their own process."
+   },
+   {
+    "title": "Step-by-Step: Setting Up QuickBooks Online",
+    "hook": "Your first 5 screens, explained",
+    "slides": [
+     "Create a company file",
+     "Connect bank feeds",
+     "Set up chart of accounts",
+     "Customize invoices",
+     "Run a trial balance"
+    ],
+    "style": "numbers",
+    "why": "New clients love a visual onboarding guide they can reference later."
+   },
+   {
+    "title": "Before & After: Cleaned-Up Financial Statements",
+    "hook": "See how a tidy ledger changes the story",
+    "slides": [
+     "Messy raw data",
+     "Reconciled entries",
+     "Adjusted trial balance",
+     "Formatted income statement",
+     "Polished balance sheet"
+    ],
+    "style": "photo",
+    "why": "Visual transformations demonstrate value and encourage prospects to book a review."
+   },
+   {
+    "title": "Client Communication Templates",
+    "hook": "Copy-paste emails that keep projects moving",
+    "slides": [
+     "Welcome & onboarding",
+     "Document request reminder",
+     "Quarterly update",
+     "Tax filing notice",
+     "Feedback request"
+    ],
+    "style": "tweet",
+    "why": "Templates are instantly reusable, prompting shares among peers."
+   },
+   {
+    "title": "Myth vs. Reality: Self-Employed Taxes",
+    "hook": "What you think isn’t always true",
+    "slides": [
+     "Myth: No taxes until April",
+     "Reality: Quarterly payments required",
+     "Myth: Home office deduction is automatic",
+     "Reality: Must meet strict criteria",
+     "Myth: All expenses are deductible"
+    ],
+    "style": "magazine",
+    "why": "Myths attract curiosity, and the correction drives saves for future reference."
+   },
+   {
+    "title": "Seasonal Checklist: Year-End Close",
+    "hook": "Don’t miss a single step before December",
+    "slides": [
+     "Review accruals",
+     "Reconcile all accounts",
+     "Verify depreciation schedules",
+     "Prepare 1099s",
+     "Generate final financial reports"
+    ],
+    "style": "numbers",
+    "why": "Checklists are bookmarked for repeat use, generating ongoing traffic."
+   },
+   {
+    "title": "How to Price Your Accounting Services",
+    "hook": "Find a rate that covers you and wins clients",
+    "slides": [
+     "Calculate hourly costs",
+     "Add profit margin",
+     "Consider value-based pricing",
+     "Package services",
+     "Test and adjust"
+    ],
+    "style": "notebook",
+    "why": "Pricing guidance is a frequent request, leading to high engagement and shares."
+   },
+   {
+    "title": "Behind the Scenes: A Day in a CPA Firm",
+    "hook": "See the real workflow behind the numbers",
+    "slides": [
+     "Morning inbox triage",
+     "Client data import",
+     "Team collaboration tools",
+     "Review & quality check",
+     "End-of-day wrap-up"
+    ],
+    "style": "photo",
+    "why": "Humanizing the profession builds trust and encourages followers to ask for services."
+   },
+   {
+    "title": "Quick Comparison: Cash vs. Accrual Accounting",
+    "hook": "Which method fits your business?",
+    "slides": [
+     "Revenue recognition timing",
+     "Expense tracking",
+     "Tax implications",
+     "Reporting complexity",
+     "Best-fit industries"
+    ],
+    "style": "magazine",
+    "why": "Side-by-side comparisons help prospects decide, prompting saves for decision-making."
+   },
+   {
+    "title": "FAQ: Client Document Requests",
+    "hook": "Answer the top 5 things clients ask",
+    "slides": [
+     "What documents are needed for tax prep?",
+     "How often should I send receipts?",
+     "Do I need to provide bank statements?",
+     "What format is preferred for invoices?",
+     "When will I get my financial reports?"
+    ],
+    "style": "tweet",
+    "why": "FAQs reduce back-and-forth emails, making the carousel a go-to reference."
+   },
+   {
+    "title": "Template: Monthly Financial Dashboard",
+    "hook": "Copy this layout for instant insights",
+    "slides": [
+     "Revenue vs. budget",
+     "Expense breakdown",
+     "Cash flow snapshot",
+     "Key ratios",
+     "Action items"
+    ],
+    "style": "numbers",
+    "why": "Dashboards are highly shareable among small-business owners looking for visual reporting tools."
+   }
+  ],
+  "faq": [
+   {
+    "q": "How many slides should a carousel have for accountants?",
+    "a": "Aim for 6–8 slides: one cover, 4–5 content slides, and a call-to-action. This length fits the typical attention span of busy professionals while still delivering enough detail to be useful."
+   },
+   {
+    "q": "What visual style works best for financial data?",
+    "a": "Use clean, grid-based designs like numbers or magazine layouts. Bold headings, simple icons, and consistent colors help viewers scan figures quickly without feeling overwhelmed."
+   },
+   {
+    "q": "How often should I post carousel content?",
+    "a": "Posting 1–2 carousels per week keeps you top-of-mind without flooding feeds. Align topics with tax seasons, month-end closes, or new software updates for maximum relevance."
+   }
+  ]
+ },
+ "lawyers": {
+  "audience": "lawyers and law firms",
+  "intro": [
+   "Lawyers often struggle to explain complex legal concepts without sounding intimidating. Visual carousels break down dense topics into digestible steps, building trust with prospective clients who feel overwhelmed by the legal system. This format positions your firm as an accessible expert rather than just another option.",
+   "Select topics from common client inquiries or frequent billing disputes. Adapt the provided templates to match your specific practice area, replacing generic legal terms with plain language that your ideal client actually understands and uses daily."
+  ],
+  "ideas": [
+   {
+    "title": "Five Myths About Domestic Violence Protective Orders",
+    "hook": "Stop telling your client what everyone else says they need.",
+    "slides": [
+     "Myth: You need police involvement first.",
+     "Fact: Civil courts handle most petitions.",
+     "Myth: Orders last forever automatically.",
+     "Fact: Renewals require specific proof.",
+     "When to seek immediate legal counsel."
+    ],
+    "style": "magazine",
+    "why": "Corrects widespread misinformation that delays client action, positioning your firm as the clarifying authority they need."
+   },
+   {
+    "title": "What Your Estate Plan Missing Now",
+    "hook": "These three gaps cause family disputes after death.",
+    "slides": [
+     "Gap 1: No designated digital asset holder.",
+     "Gap 2: Ambiguous guardianship clauses.",
+     "Gap 3: Outdated beneficiary designations.",
+     "Why Will vs. Trust matters here.",
+     "Checklist: Audit your documents today."
+    ],
+    "style": "notebook",
+    "why": "Creates urgency around document maintenance, prompting high-intent leads who realize their current plans are insufficient."
+   },
+   {
+    "title": "Step By Step: Filing For Bankruptcy",
+    "hook": "The exact timeline from consultation to discharge.",
+    "slides": [
+     "Step 1: Credit counseling requirement.",
+     "Step 2: Choosing Chapter 7 vs. 13.",
+     "Step 3: Filing fees and paperwork.",
+     "Step 4: The 341 meeting process.",
+     "Step 5: Discharge and fresh start."
+    ],
+    "style": "numbers",
+    "why": "Demystifies a frightening process, reducing anxiety for potential clients who are hesitant to make the initial contact."
+   },
+   {
+    "title": "Before And After: Commercial Lease Review",
+    "hook": "See how we saved a tenant $40k.",
+    "slides": [
+     "Original clause: Unlimited rent increases.",
+     "Negotiated clause: Capped at 3% annually.",
+     "Original clause: Landlord controls repairs.",
+     "Negotiated clause: Tenant approval required.",
+     "Result: Predictable costs for five years."
+    ],
+    "style": "photo",
+    "why": "Demonstrates tangible financial impact of legal review, proving value beyond hourly billing rates to business owners."
+   },
+   {
+    "title": "Behind The Scenes: Merging Two Firms",
+    "hook": "What happens during the first 30 days.",
+    "slides": [
+     "Day 1: Shared document management setup.",
+     "Day 5: Client notification protocols.",
+     "Day 15: Conflict of interest screening.",
+     "Day 25: Unified billing system integration.",
+     "Day 30: Team introduction and culture."
+    ],
+    "style": "photo",
+    "why": "Builds internal trust for associates and reassures clients that their interests remain protected during structural changes."
+   },
+   {
+    "title": "Three Mistakes In Injury Claims",
+    "hook": "Why your compensation offer might be low.",
+    "slides": [
+     "Mistake 1: Accepting the first offer.",
+     "Mistake 2: Posting on social media.",
+     "Mistake 3: Missing medical documentation.",
+     "How to document pain and suffering.",
+     "When a lowball offer is a tactic."
+    ],
+    "style": "tweet",
+    "why": "Empowers clients to protect their own interests, increasing their reliance on your firm for strategic negotiation support."
+   },
+   {
+    "title": "FAQ: How Long Does Divorce Take?",
+    "hook": "Realistic timelines for contested and uncontested cases.",
+    "slides": [
+     "Uncontested: 30 to 60 days typically.",
+     "Contested: 6 to 18 months range.",
+     "Factor 1: Asset complexity level.",
+     "Factor 2: Custody dispute severity.",
+     "Factor 3: Court backlog in your county."
+    ],
+    "style": "notebook",
+    "why": "Answers the most common logistical question, setting accurate expectations and reducing client frustration during long processes."
+   },
+   {
+    "title": "Comparison: Will Vs. Living Trust",
+    "hook": "Which one fits your specific situation?",
+    "slides": [
+     "Cost: Will is cheaper upfront.",
+     "Privacy: Trusts avoid public probate.",
+     "Speed: Trusts distribute faster.",
+     "Control: Trusts manage incapacity.",
+     "Decision: Choose based on asset type."
+    ],
+    "style": "magazine",
+    "why": "Simplifies a complex financial decision, helping clients self-qualify for the right estate planning service without pressure."
+   },
+   {
+    "title": "Checklist: Before Signing A Contract",
+    "hook": "Five red flags to watch for immediately.",
+    "slides": [
+     "1. Ambiguous termination clauses.",
+     "2. Unlimited liability exposure.",
+     "3. Automatic renewal terms.",
+     "4. Exclusive dealing restrictions.",
+     "5. Governing law location."
+    ],
+    "style": "notebook",
+    "why": "Provides immediate utility for business owners, encouraging them to save the post for future contract negotiations."
+   },
+   {
+    "title": "Client Story: The Silent Partnership",
+    "hook": "How we uncovered hidden ownership stakes.",
+    "slides": [
+     "Situation: Founder felt excluded from decisions.",
+     "Investigation: Reviewed old partnership agreements.",
+     "Finding: Ghost partners with voting rights.",
+     "Resolution: Buyout agreement drafted.",
+     "Lesson: Regular document audits matter."
+    ],
+    "style": "photo",
+    "why": "Illustrates investigative capability and problem-solving skills, attracting clients with complex, unresolved business disputes."
+   },
+   {
+    "title": "Seasonal: Year End Tax Planning",
+    "hook": "Four legal moves before December 31st.",
+    "slides": [
+     "Move 1: Review entity structure.",
+     "Move 2: Maximize deductible expenses.",
+     "Move 3: Restructure inheritance plans.",
+     "Move 4: Resolve pending disputes.",
+     "Deadline: Consult now, not in January."
+    ],
+    "style": "numbers",
+    "why": "Capitalizes on seasonal urgency, driving immediate consultations from clients worried about upcoming tax obligations."
+   },
+   {
+    "title": "Myth: Pro Se Litigation Is Easier",
+    "hook": "Why representing yourself often costs more.",
+    "slides": [
+     "Myth: You know the facts best.",
+     "Reality: Procedure matters more than facts.",
+     "Myth: Judges favor self-represented parties.",
+     "Reality: Strict procedural standards apply.",
+     "Myth: It saves money overall."
+    ],
+    "style": "tweet",
+    "why": "Addresses the primary objection to hiring an attorney, highlighting the hidden costs of DIY legal efforts."
+   }
+  ],
+  "faq": [
+   {
+    "q": "How many slides should a legal carousel have?",
+    "a": "Keep it between seven and ten slides total. Start with a strong hook, provide three to five core points, and end with a clear call to action. Shorter carousels maintain attention better. Avoid cramming too much text. If a point is complex, split it across two slides. This structure respects the reader's time and respects the complexity of the law."
+   },
+   {
+    "q": "Can I share client success stories publicly?",
+    "a": "Only with explicit, written permission and strict anonymization. Remove all identifying details like names, locations, and specific dates. Focus on the legal issue and the outcome, not the personal drama. Ensure the client understands that sharing may waive certain confidentiality protections. When in doubt, use hypothetical scenarios based on common patterns you see in practice."
+   },
+   {
+    "q": "What visual style works best for law firms?",
+    "a": "Clean, professional, and minimal. Use high-contrast text on solid backgrounds for readability. Avoid cluttered stock photos of gavels or gavels, which feel dated. Use simple icons or clean typography to highlight key points. Your branding colors should be consistent. The goal is clarity and trust, not visual shock. Let the content do the heavy lifting."
+   }
+  ]
+ },
+ "therapists": {
+  "audience": "therapists and counselors",
+  "intro": [
+   "Therapists and counselors thrive on trust and insight, so carousel posts that break down mental-health concepts, share client-friendly tools, or demystify common concerns perform best. Visual, bite-size slides let followers absorb complex ideas without feeling overwhelmed, encouraging saves for later reference.",
+   "Start by listing the questions you hear most in sessions or the resources you already use. Match each carousel idea to a specific client need or professional tip, then adjust tone and graphics to fit your brand’s calm, supportive aesthetic."
+  ],
+  "ideas": [
+   {
+    "title": "5 Signs of Burnout",
+    "hook": "Spot burnout before it spikes.",
+    "slides": [
+     "What burnout looks like",
+     "Physical symptoms",
+     "Emotional cues",
+     "Behavioral red flags",
+     "Quick self-check steps"
+    ],
+    "style": "magazine",
+    "why": "Clients save it as a quick reference during stressful periods."
+   },
+   {
+    "title": "Myth-Busting Therapy Myths",
+    "hook": "Separate fact from fiction in 5 slides.",
+    "slides": [
+     "Myth: Therapy is only for crises",
+     "Myth: You must talk nonstop",
+     "Myth: Therapists give advice",
+     "Myth: Progress is linear",
+     "Reality check summary"
+    ],
+    "style": "notebook",
+    "why": "Clears misconceptions, prompting shares among hesitant seekers."
+   },
+   {
+    "title": "Step-by-Step Grounding Exercise",
+    "hook": "Calm anxiety in under a minute.",
+    "slides": [
+     "Find a safe spot",
+     "5 senses count",
+     "Deep breath pattern",
+     "Anchor phrase",
+     "When to repeat"
+    ],
+    "style": "photo",
+    "why": "Provides an actionable tool that followers can bookmark and use instantly."
+   },
+   {
+    "title": "Before & After: Journaling Benefits",
+    "hook": "See how daily writing transforms mood.",
+    "slides": [
+     "Day 1: No journaling",
+     "Day 7: First entry",
+     "Day 14: Noticing patterns",
+     "Day 30: Mood shift",
+     "Takeaway tips"
+    ],
+    "style": "numbers",
+    "why": "Visual progress encourages followers to try the habit themselves."
+   },
+   {
+    "title": "Client Intake Checklist (Template)",
+    "hook": "Gather essential info without the hassle.",
+    "slides": [
+     "Contact basics",
+     "Presenting issue",
+     "History overview",
+     "Goals for therapy",
+     "Consent & logistics"
+    ],
+    "style": "notebook",
+    "why": "Therapists save it for their own practice, boosting professional credibility."
+   },
+   {
+    "title": "Seasonal Self-Care Planner",
+    "hook": "Tailor wellness to spring, summer, fall, winter.",
+    "slides": [
+     "Spring refresh ideas",
+     "Summer energy boosters",
+     "Fall grounding practices",
+     "Winter calming rituals",
+     "How to rotate each season"
+    ],
+    "style": "magazine",
+    "why": "Seasonal relevance drives shares among both clients and peers."
+   },
+   {
+    "title": "Common CBT Distortions",
+    "hook": "Identify and challenge these thoughts.",
+    "slides": [
+     "All-or-nothing",
+     "Catastrophizing",
+     "Overgeneralizing",
+     "Mind reading",
+     "Reframe with questions"
+    ],
+    "style": "photo",
+    "why": "Educational content that clients bookmark for future therapy homework."
+   },
+   {
+    "title": "Therapist Self-Supervision Tips",
+    "hook": "Maintain your own mental health.",
+    "slides": [
+     "Weekly debrief habit",
+     "Peer consultation",
+     "Boundaries checklist",
+     "Reflective journaling",
+     "Recharge activities"
+    ],
+    "style": "notebook",
+    "why": "Peers save it as a professional wellness resource."
+   },
+   {
+    "title": "FAQ: How Long Does Therapy Take?",
+    "hook": "Answers to the most asked timeline question.",
+    "slides": [
+     "Short-term vs long-term",
+     "Factors that affect length",
+     "Typical session count",
+     "When to revisit goals",
+     "What to expect next"
+    ],
+    "style": "magazine",
+    "why": "Directly addresses a frequent client query, encouraging shares."
+   },
+   {
+    "title": "Comparison: In-Person vs Telehealth",
+    "hook": "Which format fits your needs?",
+    "slides": [
+     "Environment control",
+     "Technical requirements",
+     "Therapeutic alliance",
+     "Scheduling flexibility",
+     "Best-fit scenarios"
+    ],
+    "style": "numbers",
+    "why": "Helps clients decide, prompting saves for future reference."
+   },
+   {
+    "title": "5 Quick Stress-Relief Techniques",
+    "hook": "Use any of these in under 30 seconds.",
+    "slides": [
+     "Box breathing",
+     "Progressive muscle release",
+     "Mini-visualization",
+     "Grounding with objects",
+     "Micro-movement stretch"
+    ],
+    "style": "photo",
+    "why": "Highly shareable list that offers immediate value."
+   },
+   {
+    "title": "Behind the Scenes: A Therapy Session Setup",
+    "hook": "See what makes a safe space.",
+    "slides": [
+     "Room lighting",
+     "Seating arrangement",
+     "Tools on the table",
+     "Sound considerations",
+     "Your role as a client"
+    ],
+    "style": "photo",
+    "why": "Demystifies the process, reducing client anxiety and encouraging bookings."
+   }
+  ],
+  "faq": [
+   {
+    "q": "How many slides should a therapy carousel have?",
+    "a": "Aim for 6-8 slides total—cover, 4-5 content slides, and a call-to-action. This length keeps attention while delivering enough depth for the topic."
+   },
+   {
+    "q": "Can I share client stories without breaking confidentiality?",
+    "a": "Yes, use anonymized case studies or composite examples. Change details like age, gender, and specifics, and always obtain written permission if any identifying information could be inferred."
+   },
+   {
+    "q": "What visual style works best for mental-health content?",
+    "a": "Soft, calming colors with clean typography and relatable photography tend to resonate. Mix in handwritten-style notes for a personal touch, and keep text concise to respect viewers’ cognitive load."
+   }
+  ]
+ },
+ "life-coaches": {
+  "audience": "life coaches",
+  "intro": [
+   "Life coaches thrive on relatable, bite-size guidance that feels personal and actionable. Carousel posts that break down mindset shifts, habit hacks, or client breakthroughs work because they let coaches showcase expertise while giving followers quick wins they can apply today.",
+   "Start by listing the top questions your clients ask or the biggest roadblocks you see in sessions. Then match each to a carousel format—myth-busting, step-by-step, checklist, or behind-the-scenes—and tweak the language to sound like a coaching conversation."
+  ],
+  "ideas": [
+   {
+    "title": "5 Common Mindset Myths Debunked",
+    "hook": "Swipe to free yourself from limiting beliefs",
+    "slides": [
+     "Myth 1: Success Is All Talent",
+     "Myth 2: Motivation Is Constant",
+     "Myth 3: Positive Thinking Guarantees Results",
+     "Myth 4: You Must Be Perfect",
+     "Myth 5: Change Happens Overnight"
+    ],
+    "style": "magazine",
+    "why": "Myths spark curiosity and prompt saves for future reference."
+   },
+   {
+    "title": "Morning Routine Blueprint for Coaches",
+    "hook": "Build a day that fuels client success",
+    "slides": [
+     "Wake-up mindset cue",
+     "Quick body activation",
+     "Focused journaling prompt",
+     "Top 3 priority list",
+     "Evening reflection tip"
+    ],
+    "style": "notebook",
+    "why": "Step-by-step routines are saved as daily cheat sheets."
+   },
+   {
+    "title": "Client Onboarding Checklist",
+    "hook": "Never miss a key step with new clients",
+    "slides": [
+     "Pre-call questionnaire",
+     "Welcome packet essentials",
+     "Goal-setting framework",
+     "First-session agenda",
+     "Follow-up automation"
+    ],
+    "style": "numbers",
+    "why": "Checklists provide immediate operational value, encouraging shares."
+   },
+   {
+    "title": "Before & After: Coaching Impact",
+    "hook": "See the transformation in 5 slides",
+    "slides": [
+     "Client’s starting point",
+     "First breakthrough moment",
+     "Mid-program shift",
+     "Final outcome metrics",
+     "Client testimonial snippet"
+    ],
+    "style": "photo",
+    "why": "Visual progress stories build credibility and attract leads."
+   },
+   {
+    "title": "3 Mistakes New Coaches Make",
+    "hook": "Avoid these early pitfalls",
+    "slides": [
+     "Over-promising results",
+     "Neglecting niche clarity",
+     "Skipping self-care",
+     "How to correct each",
+     "Quick habit fix"
+    ],
+    "style": "magazine",
+    "why": "Mistake posts generate saves as reference guides."
+   },
+   {
+    "title": "Coaching Session Flow Template",
+    "hook": "Plug-and-play structure for any client",
+    "slides": [
+     "Opening check-in",
+     "Goal recap",
+     "Deep-dive exercise",
+     "Action steps",
+     "Closing reflection"
+    ],
+    "style": "notebook",
+    "why": "Templates are reusable assets that followers love to bookmark."
+   },
+   {
+    "title": "Seasonal Goal-Setting: Q4 Edition",
+    "hook": "Align your year-end targets with purpose",
+    "slides": [
+     "Review past quarter wins",
+     "Identify gaps",
+     "Set SMART Q4 goals",
+     "Create habit stack",
+     "Accountability plan"
+    ],
+    "style": "numbers",
+    "why": "Seasonal relevance drives shares among coaches planning ahead."
+   },
+   {
+    "title": "FAQ: Coaching Pricing Explained",
+    "hook": "Answers to the top pricing questions",
+    "slides": [
+     "How to price packages",
+     "Value-based vs hourly",
+     "Handling objections",
+     "Discount policies",
+     "Communicating confidence"
+    ],
+    "style": "tweet",
+    "why": "Clear answers reduce hesitation and attract paying clients."
+   },
+   {
+    "title": "5 Quick Confidence Boosters",
+    "hook": "Use these anytime you feel stuck",
+    "slides": [
+     "Power pose",
+     "Micro-win list",
+     "Affirmation rewrite",
+     "Breathing reset",
+     "Mini-visualization"
+    ],
+    "style": "photo",
+    "why": "Actionable tips are saved for instant use during low-energy moments."
+   },
+   {
+    "title": "Behind the Scenes: My Coaching Workspace",
+    "hook": "Peek at the tools that keep me organized",
+    "slides": [
+     "Desk layout",
+     "Digital calendar view",
+     "Resource library",
+     "Client portal screenshot",
+     "Daily inspiration board"
+    ],
+    "style": "photo",
+    "why": "Authentic BTS content builds connection and encourages follows."
+   },
+   {
+    "title": "Coaching Niche Comparison Chart",
+    "hook": "Find the focus that fits you best",
+    "slides": [
+     "Career transition",
+     "Health & wellness",
+     "Leadership",
+     "Relationship",
+     "Life purpose"
+    ],
+    "style": "numbers",
+    "why": "Comparisons help coaches decide their niche, prompting saves and discussions."
+   },
+   {
+    "title": "Client Success Story Template",
+    "hook": "Turn outcomes into compelling case studies",
+    "slides": [
+     "Client background",
+     "Challenge statement",
+     "Coaching approach",
+     "Result metrics",
+     "Quote & CTA"
+    ],
+    "style": "magazine",
+    "why": "Templates make it easy to showcase results, driving social proof and leads."
+   }
+  ],
+  "faq": [
+   {
+    "q": "How many slides should a coaching carousel have?",
+    "a": "Aim for 6-8 slides total—cover plus 5 concise points. This length keeps attention, fits Instagram’s scroll speed, and gives enough space for depth without overwhelming viewers."
+   },
+   {
+    "q": "Should I use personal photos or graphics?",
+    "a": "Mix both. Personal photos humanize you, while clean graphics clarify frameworks. Alternate styles across posts to keep the feed visually fresh and cater to different learning preferences."
+   },
+   {
+    "q": "How often can I post carousels without feeling spammy?",
+    "a": "One to two carousels per week works well for most coaches. Pair them with single-image tips or reels on off days to maintain visibility while giving your audience varied content."
+   }
+  ]
+ },
+ "business-coaches": {
+  "audience": "business coaches",
+  "intro": [
+   "Business coaches thrive on actionable insight, so carousel posts that break down frameworks, client wins, and common pitfalls perform best. Visual step-by-step or checklist formats let followers absorb a method in seconds and bookmark it for later coaching sessions.",
+   "Start by listing the most frequent questions you hear from clients, then match each to a carousel type below. Adapt the language to your brand voice and sprinkle real client outcomes for credibility."
+  ],
+  "ideas": [
+   {
+    "title": "3 Coaching Frameworks That Deliver Results",
+    "hook": "Swipe to see the exact steps you can apply today",
+    "slides": [
+     "Why frameworks matter",
+     "Framework A: Discover",
+     "Framework B: Design",
+     "Framework C: Deploy",
+     "Choosing the right one for your client"
+    ],
+    "style": "notebook",
+    "why": "Coaches love reusable structures that generate quick wins and get saved for future sessions."
+   },
+   {
+    "title": "Common Coaching Myths Debunked",
+    "hook": "Stop believing these 5 false ideas",
+    "slides": [
+     "Myth 1: One-size-fits-all",
+     "Myth 2: Motivation alone works",
+     "Myth 3: More sessions = better results",
+     "Myth 4: Coaching is only for executives",
+     "Myth 5: Success is linear"
+    ],
+    "style": "magazine",
+    "why": "Myths trigger curiosity, prompting shares among peers who want to correct misconceptions."
+   },
+   {
+    "title": "Client Onboarding Checklist",
+    "hook": "Never miss a step with this template",
+    "slides": [
+     "Pre-call research",
+     "Discovery questionnaire",
+     "Goal-setting worksheet",
+     "Contract & payment setup",
+     "First-session agenda"
+    ],
+    "style": "numbers",
+    "why": "A clear checklist saves time and is bookmarked repeatedly by coaches building new programs."
+   },
+   {
+    "title": "Before & After: Goal-Setting Sprint",
+    "hook": "See the transformation in 5 slides",
+    "slides": [
+     "Client’s initial goal",
+     "Initial obstacles",
+     "Sprint plan",
+     "Mid-point progress",
+     "Final outcome"
+    ],
+    "style": "photo",
+    "why": "Visual progress stories inspire confidence and attract prospects seeking similar results."
+   },
+   {
+    "title": "5 Mistakes New Coaches Make",
+    "hook": "Avoid these pitfalls from day one",
+    "slides": [
+     "Over-promising outcomes",
+     "Neglecting niche",
+     "Skipping contracts",
+     "Underpricing services",
+     "Ignoring feedback loops"
+    ],
+    "style": "tweet",
+    "why": "Mistake lists are highly shareable and position you as a trusted mentor."
+   },
+   {
+    "title": "Weekly Content Planner for Coaches",
+    "hook": "Fill in the blanks to stay consistent",
+    "slides": [
+     "Monday: Thought-leadership post",
+     "Wednesday: Client case study",
+     "Friday: Live Q&A prompt",
+     "Saturday: Resource roundup",
+     "Sunday: Reflection & planning"
+    ],
+    "style": "notebook",
+    "why": "A ready-to-use planner drives saves and keeps your audience engaged week after week."
+   },
+   {
+    "title": "How to Price a Coaching Package",
+    "hook": "Simple formula to set profitable rates",
+    "slides": [
+     "Assess client ROI",
+     "Calculate hour value",
+     "Add support components",
+     "Apply tiered pricing",
+     "Test and adjust"
+    ],
+    "style": "numbers",
+    "why": "Pricing is a hot topic; clear steps generate leads from coaches ready to invest in guidance."
+   },
+   {
+    "title": "Seasonal Goal-Setting Templates",
+    "hook": "Use these for Q1, Q2, Q3, Q4",
+    "slides": [
+     "Quarterly vision board",
+     "Key performance indicators",
+     "Action items",
+     "Check-in dates",
+     "Review & celebrate"
+    ],
+    "style": "magazine",
+    "why": "Seasonal relevance boosts shares as coaches plan their year ahead."
+   },
+   {
+    "title": "Behind the Scenes: Running a Live Coaching Call",
+    "hook": "Peek at my exact setup",
+    "slides": [
+     "Tech checklist",
+     "Pre-call warm-up",
+     "Structure of the call",
+     "Engagement tricks",
+     "Post-call follow-up"
+    ],
+    "style": "photo",
+    "why": "Transparency builds trust and encourages other coaches to adopt proven practices."
+   },
+   {
+    "title": "Client Success Story Template",
+    "hook": "Turn results into a repeatable case study",
+    "slides": [
+     "Client background",
+     "Challenge faced",
+     "Coaching process",
+     "Results achieved",
+     "Quote & next steps"
+    ],
+    "style": "notebook",
+    "why": "Templates make it easy to showcase wins, driving social proof and referrals."
+   },
+   {
+    "title": "FAQ: Coaching Session Logistics",
+    "hook": "Answers to the 5 most asked questions",
+    "slides": [
+     "How long is a session?",
+     "What platform do you use?",
+     "How to prepare?",
+     "What if I miss?",
+     "How is homework assigned?"
+    ],
+    "style": "tweet",
+    "why": "FAQs reduce friction for prospects and are saved for future reference."
+   },
+   {
+    "title": "Comparison: Group vs. One-on-One Coaching",
+    "hook": "Which model fits your business?",
+    "slides": [
+     "Pricing differences",
+     "Scalability",
+     "Personalization",
+     "Community impact",
+     "Best use cases"
+    ],
+    "style": "magazine",
+    "why": "Side-by-side comparisons help coaches decide and often spark conversations in comments."
+   }
+  ],
+  "faq": [
+   {
+    "q": "How many slides should a coaching carousel have?",
+    "a": "Aim for 6–8 slides total—including the cover—so each point stays concise and the viewer can finish without losing interest. This length balances depth with scroll fatigue."
+   },
+   {
+    "q": "Should I use my own client photos or generic images?",
+    "a": "If you have permission, real client photos add authenticity. When unavailable, use high-quality stock images that match the scenario; pair them with quoted results to keep the post credible."
+   },
+   {
+    "q": "How often can I post carousel content without overwhelming my audience?",
+    "a": "One carousel every 4–5 days works well for most coaches. It gives followers time to digest, save, and apply the information before the next detailed piece arrives."
+   }
+  ]
+ },
+ "career-coaches": {
+  "audience": "career coaches",
+  "intro": [
+   "Career coaches thrive on actionable insights that guide job seekers through transitions, skill gaps, and interview prep. Carousel posts that break complex strategies into bite-size steps or showcase real client outcomes get saved because they become ready-to-use reference tools for both coaches and their clients.",
+   "Start by listing the most frequent questions you hear—resume tweaks, networking tactics, interview nerves. Match each to a carousel format (myth-busting, checklist, before/after) and tweak the language to reflect your coaching voice, keeping visuals simple and text-heavy for quick swipes."
+  ],
+  "ideas": [
+   {
+    "title": "5 Resume Mistakes That Kill Your Chances",
+    "hook": "Spot the errors hiring managers hate most",
+    "slides": [
+     "Mistake #1: Generic Objective",
+     "Mistake #2: Overused Buzzwords",
+     "Mistake #3: Unquantified Achievements",
+     "Mistake #4: Poor Formatting",
+     "Fix All 5 in One Template"
+    ],
+    "style": "magazine",
+    "why": "Coaches can hand this to clients as a quick audit, driving saves and referrals."
+   },
+   {
+    "title": "Networking Blueprint for Quiet Professionals",
+    "hook": "Turn small talk into strategic connections",
+    "slides": [
+     "Identify Your Target Circle",
+     "Craft a 30-Second Value Pitch",
+     "Leverage LinkedIn Groups",
+     "Follow-Up Email Template",
+     "Track Results in a Simple Spreadsheet"
+    ],
+    "style": "notebook",
+    "why": "Provides a step-by-step plan that clients can implement immediately, encouraging shares."
+   },
+   {
+    "title": "Myth vs. Reality: Career Change Timeline",
+    "hook": "What really happens when you switch fields",
+    "slides": [
+     "Myth: It Takes 6-Months",
+     "Reality: 3-12 Months Varies",
+     "Key Milestone #1: Skill Gap Audit",
+     "Key Milestone #2: Portfolio Build",
+     "Key Milestone #3: Targeted Outreach"
+    ],
+    "style": "photo",
+    "why": "Clarifies expectations, prompting saves for future reference."
+   },
+   {
+    "title": "Interview Anxiety Checklist",
+    "hook": "Calm nerves before the big call",
+    "slides": [
+     "Prep: Research Company Culture",
+     "Practice: 3 STAR Stories",
+     "Body Language: Power Pose",
+     "Tech Check: Camera & Mic",
+     "Post-Interview: Thank-You Template"
+    ],
+    "style": "numbers",
+    "why": "A handy cheat-sheet that coaches can give clients, boosting lead generation."
+   },
+   {
+    "title": "Client Success Story: From Freelancer to Manager",
+    "hook": "See the exact steps we used",
+    "slides": [
+     "Starting Point: 0-Team Lead",
+     "Skill Upgrade Path",
+     "Personal Brand Refresh",
+     "Interview Role-Play Sessions",
+     "Outcome: 30% Salary Increase"
+    ],
+    "style": "tweet",
+    "why": "Real-world proof that attracts new coaching prospects."
+   },
+   {
+    "title": "Weekly Career Coaching Planner",
+    "hook": "Structure your client sessions like a pro",
+    "slides": [
+     "Monday: Goal Review",
+     "Tuesday: Skill Gap Assignment",
+     "Wednesday: Mock Interview",
+     "Thursday: Feedback Loop",
+     "Friday: Progress Dashboard"
+    ],
+    "style": "notebook",
+    "why": "Coaches adopt it for their own workflow, leading to recurring engagement."
+   },
+   {
+    "title": "Salary Negotiation Script Templates",
+    "hook": "Ask for more without sounding pushy",
+    "slides": [
+     "Opening: Express Enthusiasm",
+     "Value Recap: Highlight Impact",
+     "Market Research Figure",
+     "Counter-Offer Phrase",
+     "Closing: Mutual Benefit"
+    ],
+    "style": "magazine",
+    "why": "Templates are saved repeatedly, positioning you as a go-to resource."
+   },
+   {
+    "title": "Before & After: LinkedIn Profile Revamp",
+    "hook": "Turn a bland page into a recruiter magnet",
+    "slides": [
+     "Before: Weak Headline",
+     "After: Power Headline",
+     "Before: Vague Summary",
+     "After: Story-Driven Summary",
+     "Result: 2× Profile Views"
+    ],
+    "style": "photo",
+    "why": "Visual transformation drives shares among job seekers."
+   },
+   {
+    "title": "Top 3 Career Assessment Tools Compared",
+    "hook": "Find the one that fits your coaching style",
+    "slides": [
+     "Tool A: Strengths Focus",
+     "Tool B: Values Alignment",
+     "Tool C: Skill Gap Mapping",
+     "Pricing & Access",
+     "Best Use Cases"
+    ],
+    "style": "numbers",
+    "why": "Comparison helps coaches decide quickly, encouraging saves for future reference."
+   },
+   {
+    "title": "Seasonal Job-Search Calendar",
+    "hook": "Know when to launch your applications",
+    "slides": [
+     "Q1: Recruiter Hiring Peaks",
+     "Q2: Internship Rounds",
+     "Q3: Corporate Budget Reviews",
+     "Q4: End-Year Bonuses",
+     "Action Steps for Each Quarter"
+    ],
+    "style": "magazine",
+    "why": "Timely content that clients revisit each year, extending the carousel’s lifespan."
+   },
+   {
+    "title": "5 Common Coaching Mistakes & Fixes",
+    "hook": "Avoid the pitfalls that stall client progress",
+    "slides": [
+     "Mistake: One-Size-Fit Advice",
+     "Fix: Personalize Goals",
+     "Mistake: Overloading Homework",
+     "Fix: Bite-Size Tasks",
+     "Mistake: Ignoring Soft Skills"
+    ],
+    "style": "tweet",
+    "why": "Peers share it to improve their practice, widening your reach."
+   },
+   {
+    "title": "Quick Reference: Transferable Skills List",
+    "hook": "Match any background to a new role instantly",
+    "slides": [
+     "Communication → Project Management",
+     "Data Analysis → Business Intelligence",
+     "Customer Service → Account Management",
+     "Teaching → Training & Development",
+     "Leadership → Operations Management"
+    ],
+    "style": "numbers",
+    "why": "A concise list that coaches hand out, prompting saves and repeated use."
+   }
+  ],
+  "faq": [
+   {
+    "q": "How many slides should a career-coach carousel have?",
+    "a": "Aim for 6-8 slides total—one cover, 4-5 content slides, and an optional call-to-action. This keeps the story tight and encourages viewers to swipe through without losing interest."
+   },
+   {
+    "q": "Should I use my own branding colors or keep it neutral?",
+    "a": "Use your brand palette lightly for consistency, but prioritize readability. Neutral backgrounds with a pop of your signature color on headings work well for professional audiences."
+   },
+   {
+    "q": "How often can I post carousel content without overwhelming followers?",
+    "a": "One to two carousels per week is optimal for career coaches. Space them between shorter posts or stories to maintain visibility while giving each carousel enough time to be saved and shared."
+   }
+  ]
+ },
+ "recruiters": {
+  "audience": "recruiters",
+  "intro": [
+   "Recruiters thrive on quick, data-driven insights and real-world hiring stories, so carousel posts that showcase step-by-step sourcing tactics, myth-busting stats, and candidate journey templates perform best. Visuals that mimic a candidate pipeline or a hiring dashboard make complex processes easy to swipe through and save for later reference.",
+   "Start by listing the most common recruiter pain points—sourcing passive talent, reducing time-to-fill, and improving candidate experience. Match each carousel idea to a specific challenge, then tweak the language and visuals to reflect your brand colors and the platforms (LinkedIn, Instagram) where your audience scrolls."
+  ],
+  "ideas": [
+   {
+    "title": "5 Proven Ways to Source Passive Talent",
+    "hook": "Stop chasing ghosts—these tactics bring candidates to you.",
+    "slides": [
+     "Identify hidden talent pools",
+     "Leverage niche community groups",
+     "Craft magnetic outreach messages",
+     "Use advanced Boolean strings",
+     "Track outreach metrics for continuous improvement"
+    ],
+    "style": "notebook",
+    "why": "Provides actionable steps recruiters can copy, leading to saves and immediate implementation."
+   },
+   {
+    "title": "Recruiter Myths That Slow You Down",
+    "hook": "Busting the lies that keep you stuck.",
+    "slides": [
+     "Myth: More interviews = better hires",
+     "Myth: Only LinkedIn works for sourcing",
+     "Myth: Salary is the biggest deal-breaker",
+     "Myth: Passive candidates never respond",
+     "Reality: Focus on fit, multi-channel outreach, and clear value"
+    ],
+    "style": "magazine",
+    "why": "Myth-busting content sparks shares and conversation among peers."
+   },
+   {
+    "title": "The Candidate Journey Checklist",
+    "hook": "Ensure every touchpoint feels personal.",
+    "slides": [
+     "Pre-screen: tailored job brief",
+     "First contact: video intro",
+     "Interview scheduling: flexible slots",
+     "Feedback loop: rapid, constructive notes",
+     "Offer stage: clear next steps"
+    ],
+    "style": "numbers",
+    "why": "Checklists are bookmarked for future hiring cycles, driving repeat traffic."
+   },
+   {
+    "title": "Before & After: Optimizing Job Descriptions",
+    "hook": "See how wording changes boost applications.",
+    "slides": [
+     "Before: Generic responsibilities",
+     "After: Impact-focused bullet points",
+     "Before: Long, dense paragraphs",
+     "After: Scannable sections with emojis",
+     "Result: 30% increase in qualified applicants"
+    ],
+    "style": "photo",
+    "why": "Visual transformations illustrate clear ROI, prompting shares."
+   },
+   {
+    "title": "Step-by-Step: Building an Employer Brand Dashboard",
+    "hook": "Turn data into a hiring magnet.",
+    "slides": [
+     "Select key metrics (NPS, time-to-fill)",
+     "Gather data from ATS and surveys",
+     "Create visual widgets",
+     "Set weekly review cadence",
+     "Iterate based on insights"
+    ],
+    "style": "numbers",
+    "why": "Data-driven templates attract leads from analytics-focused recruiters."
+   },
+   {
+    "title": "Client Success Template: From Cold Outreach to Hire",
+    "hook": "Copy this exact flow for your next placement.",
+    "slides": [
+     "Identify target company and role",
+     "Craft personalized outreach email",
+     "Schedule discovery call",
+     "Present curated candidate shortlist",
+     "Close with offer negotiation notes"
+    ],
+    "style": "notebook",
+    "why": "Template format encourages saves and direct application in daily workflow."
+   },
+   {
+    "title": "Hiring Seasonal Checklist: Q4 Rush",
+    "hook": "Never miss a top candidate during holiday hiring spikes.",
+    "slides": [
+     "Plan headcount forecast early",
+     "Boost employer brand with holiday themes",
+     "Accelerate interview pipelines",
+     "Offer flexible start dates",
+     "Review and adjust compensation bundles"
+    ],
+    "style": "magazine",
+    "why": "Seasonal relevance drives timely shares and practical implementation."
+   },
+   {
+    "title": "Top 3 Recruiting Mistakes on Remote Hiring",
+    "hook": "Avoid these pitfalls and keep talent engaged.",
+    "slides": [
+     "Mistake: Ignoring time-zone differences",
+     "Mistake: Overlooking virtual onboarding",
+     "Mistake: Relying solely on video interviews",
+     "Fix: Structured async assessments",
+     "Fix: Dedicated remote onboarding buddy"
+    ],
+    "style": "tweet",
+    "why": "Mistake-fix format resonates with recruiters seeking quick fixes."
+   },
+   {
+    "title": "Comparison: ATS vs. CRM for Talent Pools",
+    "hook": "Which tool really fuels your pipeline?",
+    "slides": [
+     "Feature: Candidate tracking",
+     "Feature: Relationship nurturing",
+     "Pricing: Subscription models",
+     "Integration: HRIS compatibility",
+     "Best use case: High-volume vs. niche recruiting"
+    ],
+    "style": "magazine",
+    "why": "Side-by-side comparisons help decision-makers share with colleagues."
+   },
+   {
+    "title": "FAQ: How to Reduce Time-to-Fill by 20%",
+    "hook": "Answering the most asked speed-up questions.",
+    "slides": [
+     "Q1: Which stage stalls most?",
+     "A1: Interview scheduling gaps",
+     "Q2: How to streamline approvals?",
+     "A2: Pre-approved compensation bands",
+     "Q3: What tech accelerates offers?",
+     "A3: E-signature platforms"
+    ],
+    "style": "notebook",
+    "why": "FAQs address common concerns, prompting saves for future reference."
+   },
+   {
+    "title": "Behind the Scenes: A Day in a Recruiter’s Life",
+    "hook": "See the real hustle behind every hire.",
+    "slides": [
+     "Morning: Candidate sourcing sprint",
+     "Midday: Client strategy call",
+     "Afternoon: Interview debriefs",
+     "Evening: Offer drafting",
+     "Wrap-up: Metrics review"
+    ],
+    "style": "photo",
+    "why": "Humanizing content builds trust and encourages shares among peers."
+   },
+   {
+    "title": "Template: Candidate Feedback Form",
+    "hook": "Collect actionable insights without extra work.",
+    "slides": [
+     "Section 1: Interview experience rating",
+     "Section 2: Communication clarity",
+     "Section 3: Role fit perception",
+     "Section 4: Suggestions for improvement",
+     "Section 5: Permission for follow-up"
+    ],
+    "style": "numbers",
+    "why": "Ready-to-use templates are bookmarked and circulated, driving organic reach."
+   }
+  ],
+  "faq": [
+   {
+    "q": "How often should I post carousel content as a recruiter?",
+    "a": "Aim for 2–3 carousels per week. Consistency keeps your pipeline top-of-mind, while spacing them allows each post to be absorbed, saved, and shared before the next one appears."
+   },
+   {
+    "q": "What visual style works best for recruitment data?",
+    "a": "Numbers or magazine styles highlight metrics cleanly, while notebook visuals feel personal for templates and checklists. Match the style to the content: data → numbers, process → notebook, brand story → magazine."
+   },
+   {
+    "q": "How can I turn carousel saves into actual candidate leads?",
+    "a": "Include a clear call-to-action on the final slide—invite viewers to download a free sourcing guide, join a webinar, or book a short strategy call. Track link clicks with UTM parameters to convert saved interest into qualified leads."
+   }
+  ]
+ },
+ "saas-startups": {
+  "audience": "SaaS startups",
+  "intro": [
+   "SaaS founders and product teams thrive on quick, data-driven insights, so carousel posts that break complex features, pricing models, or user onboarding steps into bite-size visuals perform best. They let busy prospects scan, save, and share actionable takeaways without leaving the feed.",
+   "Start by listing the biggest friction points your users mention, then match each to a carousel format—myths, step-by-step, or checklist. Adapt the headlines to your product’s tone and sprinkle real screenshots or UI mockups for credibility."
+  ],
+  "ideas": [
+   {
+    "title": "5 Common SaaS Pricing Myths",
+    "hook": "Swipe to see which myth is costing you sales",
+    "slides": [
+     "Myth 1: Lower price wins every time",
+     "Myth 2: One-size-fits-all plans work",
+     "Myth 3: Free trials always convert",
+     "Myth 4: Discounts boost loyalty",
+     "Myth 5: Complex pricing = premium perception"
+    ],
+    "style": "magazine",
+    "why": "Myths spark debate, prompting saves and shares among founders refining pricing."
+   },
+   {
+    "title": "Onboarding Flow Checklist",
+    "hook": "Make every new user hit the ‘aha’ moment",
+    "slides": [
+     "Welcome email timing",
+     "First-login tutorial design",
+     "Key feature highlight",
+     "Progress bar implementation",
+     "Feedback loop setup"
+    ],
+    "style": "notebook",
+    "why": "Checklists are instantly reusable, driving saves for product managers."
+   },
+   {
+    "title": "Step-by-Step: Building a Referral Program",
+    "hook": "Turn happy users into growth engines",
+    "slides": [
+     "Define incentive tiers",
+     "Create shareable links",
+     "Integrate tracking API",
+     "Automate reward delivery",
+     "Measure ROI each month"
+    ],
+    "style": "numbers",
+    "why": "Step guides attract leads looking for concrete growth tactics."
+   },
+   {
+    "title": "Before & After: UI Redesign Impact",
+    "hook": "See how a fresh UI boosted activation by 32%",
+    "slides": [
+     "Old dashboard layout",
+     "User confusion points",
+     "Redesign mockup",
+     "New user flow map",
+     "Activation metrics post-launch"
+    ],
+    "style": "photo",
+    "why": "Visual transformations are shareable proof of product improvement."
+   },
+   {
+    "title": "Top 3 SaaS Support Mistakes",
+    "hook": "Avoid these traps that hurt churn rates",
+    "slides": [
+     "Ignoring in-app chat",
+     "Delayed ticket response",
+     "No self-service knowledge base",
+     "Over-automation pitfalls",
+     "How to fix each issue"
+    ],
+    "style": "magazine",
+    "why": "Mistake posts trigger saves as teams build better support processes."
+   },
+   {
+    "title": "Client Success Story: 6-Month Retention Blueprint",
+    "hook": "A template you can copy for your own customers",
+    "slides": [
+     "Client background",
+     "Initial churn challenge",
+     "Implemented weekly health checks",
+     "Personalized onboarding upgrades",
+     "Result: 15% churn drop",
+     "Template download link"
+    ],
+    "style": "notebook",
+    "why": "Real case studies provide credibility and generate inbound inquiries."
+   },
+   {
+    "title": "Feature Prioritization Matrix",
+    "hook": "Pick the next build that truly moves the needle",
+    "slides": [
+     "Impact vs effort grid",
+     "Customer demand scoring",
+     "Technical risk assessment",
+     "Revenue potential estimate",
+     "Final priority list"
+    ],
+    "style": "numbers",
+    "why": "Matrices are practical tools that audiences bookmark for roadmap planning."
+   },
+   {
+    "title": "Seasonal SaaS Marketing Calendar",
+    "hook": "Never miss a growth window again",
+    "slides": [
+     "Q1: New Year onboarding push",
+     "Q2: Mid-year feature showcase",
+     "Q3: Summer trial extensions",
+     "Q4: Holiday upsell bundles",
+     "Tips for each quarter"
+    ],
+    "style": "magazine",
+    "why": "Seasonal guides get shared among marketing teams looking for planning shortcuts."
+   },
+   {
+    "title": "FAQ: Pricing Page SEO",
+    "hook": "Answer the questions that bring organic traffic",
+    "slides": [
+     "Keyword research basics",
+     "Schema markup for pricing tables",
+     "Optimizing meta tags",
+     "Internal linking strategy",
+     "Measuring ranking impact"
+    ],
+    "style": "tweet",
+    "why": "SEO FAQs attract saves from founders seeking quick, actionable advice."
+   },
+   {
+    "title": "Comparison: In-App vs Email Nurture",
+    "hook": "Which channel drives higher activation?",
+    "slides": [
+     "Reach and open rates",
+     "Personalization depth",
+     "Automation complexity",
+     "Cost per acquisition",
+     "Best-practice mix"
+    ],
+    "style": "magazine",
+    "why": "Comparisons help decision-makers choose tactics, prompting shares among growth hackers."
+   },
+   {
+    "title": "Behind the Scenes: Sprint Retrospective",
+    "hook": "See how we turn feedback into product upgrades",
+    "slides": [
+     "Sprint goal recap",
+     "User testing highlights",
+     "What didn’t work",
+     "Action items created",
+     "Next sprint focus"
+    ],
+    "style": "photo",
+    "why": "Transparency builds trust and inspires other startups to adopt similar processes."
+   }
+  ],
+  "faq": [
+   {
+    "q": "How many slides should a SaaS carousel have for maximum engagement?",
+    "a": "Aim for 6-8 slides total—one cover plus 5-7 concise points. This length fits the platform’s scroll speed while giving enough depth to deliver value without overwhelming viewers."
+   },
+   {
+    "q": "Should I use product screenshots or illustrations?",
+    "a": "Mix both. Screenshots prove authenticity, while simple illustrations highlight concepts without clutter. Keep each slide visually focused: one main visual element paired with a short headline."
+   },
+   {
+    "q": "How often can I post carousel content without spamming my audience?",
+    "a": "One to two carousels per week is a safe cadence for SaaS audiences. Space them between blog posts or feature releases to keep the feed fresh and aligned with your overall content rhythm."
+   }
+  ]
+ },
+ "software-developers": {
+  "audience": "software developers",
+  "intro": [
+   "Developers trust practical, low-friction value over hype. Carousels that break down complex logic, debugging tricks, or architectural patterns visually perform best. They signal competence and respect for the reader's time, turning casual scrollers into potential hires or clients who value clear communication.",
+   "Select topics based on recurring questions in your team's standups or online forums. Adapt technical concepts into simple visual steps. Focus on one clear takeaway per carousel. Keep text minimal and diagrams clean to ensure high save rates among busy engineers."
+  ],
+  "ideas": [
+   {
+    "title": "Stop Hardcoding Your Secrets",
+    "hook": "Hardcoded secrets will eventually leak. Here is the safer alternative.",
+    "slides": [
+     "Why environment variables fail in production",
+     "The secure secret manager approach",
+     "Rotating keys without downtime",
+     "Auditing access logs for leaks",
+     "Checklist: Secure your app today"
+    ],
+    "style": "notebook",
+    "why": "Security is a universal pain point that drives high saves and shares among peers."
+   },
+   {
+    "title": "5 Git Commands You Were Wrong About",
+    "hook": "Most developers misuse these five common Git commands daily.",
+    "slides": [
+     "Reset versus Rebase: When to use which",
+     "Cherry-picking without creating duplicates",
+     "Fixing a bad merge commit",
+     "Stashing work across branches safely",
+     "Quick reference card for your terminal"
+    ],
+    "style": "numbers",
+    "why": "Correcting common misconceptions positions you as an expert and encourages peer sharing."
+   },
+   {
+    "title": "Designing APIs That Scale",
+    "hook": "Your API breaks at high traffic. Fix it before launch.",
+    "slides": [
+     "Rate limiting strategies that actually work",
+     "Pagination patterns for large datasets",
+     "Caching layers that prevent database overload",
+     "Logging errors without crashing the service",
+     "Template: Simple REST endpoint structure"
+    ],
+    "style": "photo",
+    "why": "Scalability is a top hiring criterion, making this content highly valuable for job seekers."
+   },
+   {
+    "title": "Debugging Memory Leaks in Practice",
+    "hook": "Find the memory leak in ten minutes, not hours.",
+    "slides": [
+     "Identifying symptoms in production logs",
+     "Using heap snapshots effectively",
+     "Common culprits: closures and event listeners",
+     "Automating leak detection in CI",
+     "Step-by-step profiling workflow"
+    ],
+    "style": "notebook",
+    "why": "Concrete debugging workflows solve immediate problems, leading to high engagement and saves."
+   },
+   {
+    "title": "Monolith Versus Microservices",
+    "hook": "Stop adopting microservices just because they are trendy.",
+    "slides": [
+     "When a monolith is the right choice",
+     "Signs your monolith is becoming unmanageable",
+     "The cost of distributed systems complexity",
+     "Strangling the monolith pattern explained",
+     "Decision matrix for your next project"
+    ],
+    "style": "magazine",
+    "why": "Architecture debates are evergreen and highly shareable within technical communities."
+   },
+   {
+    "title": "Writing Tests That Do Not Break",
+    "hook": "Flaky tests waste your time and erode trust.",
+    "slides": [
+     "Why your tests fail randomly",
+     "Isolating external dependencies properly",
+     "Using deterministic data in tests",
+     "Mocking time and network calls",
+     "Checklist for stable test suites"
+    ],
+    "style": "tweet",
+    "why": "Test reliability is a daily frustration for developers, making this advice instantly practical."
+   },
+   {
+    "title": "Code Review Etiquette Guide",
+    "hook": "Code reviews should build trust, not create conflict.",
+    "slides": [
+     "Giving feedback that lands well",
+     "Receiving criticism without taking it personally",
+     "Focusing on the code, not the coder",
+     "Setting clear review time limits",
+     "Template for constructive review comments"
+    ],
+    "style": "notebook",
+    "why": "Soft skills are often overlooked, making this content stand out and appeal to new managers."
+   },
+   {
+    "title": "Cloud Cost Optimization Basics",
+    "hook": "Your cloud bill is likely higher than it needs to be.",
+    "slides": [
+     "Identifying wasted compute resources",
+     "Right-sizing instances for your workload",
+     "Using spot instances for batch jobs",
+     "Monitoring storage growth and cleanup",
+     "Monthly cost audit checklist"
+    ],
+    "style": "numbers",
+    "why": "Cost savings are a direct business benefit, attracting technical decision-makers and leads."
+   },
+   {
+    "title": "Refactoring Legacy Code Safely",
+    "hook": "Refactoring old code without breaking production is possible.",
+    "slides": [
+     "Assessing risk before changing code",
+     "Adding tests before refactoring",
+     "Small, incremental changes over big bangs",
+     "Using linters to enforce new standards",
+     "Step-by-step refactoring workflow"
+    ],
+    "style": "photo",
+    "why": "Legacy code maintenance is a universal challenge, making this highly relevant to most jobs."
+   },
+   {
+    "title": "Choosing the Right Database",
+    "hook": "Stop using SQL for everything. Pick the right tool.",
+    "slides": [
+     "Relational databases for structured data",
+     "Document stores for flexible schemas",
+     "Key-value stores for high-speed lookups",
+     "Graph databases for complex relationships",
+     "Decision tree for your use case"
+    ],
+    "style": "magazine",
+    "why": "Technology selection is a major career and project decision, driving high save rates."
+   },
+   {
+    "title": "Automating Your Dev Environment",
+    "hook": "Stop wasting hours setting up new dev machines.",
+    "slides": [
+     "Containerizing your development tools",
+     "Scripting environment variable setup",
+     "Automating database seeding",
+     "Standardizing code formatting tools",
+     "Template: One-command setup script"
+    ],
+    "style": "notebook",
+    "why": "Onboarding pain is universal, making this a highly shareable resource for teams."
+   },
+   {
+    "title": "Handling Production Incidents",
+    "hook": "Your incident response plan is likely incomplete.",
+    "slides": [
+     "Defining clear incident severity levels",
+     "Assigning roles during outages",
+     "Communicating status to stakeholders",
+     "Writing effective post-mortem documents",
+     "Checklist for next time something breaks"
+    ],
+    "style": "tweet",
+    "why": "Incident management is a critical skill, making this content valuable for senior developers."
+   }
+  ],
+  "faq": [
+   {
+    "q": "How long should a developer-focused carousel be?",
+    "a": "Keep it between five and eight slides. Developers scan content quickly. Each slide should deliver one clear point or step. Avoid dense paragraphs. Use short bullets and simple diagrams. If a concept requires more space, split it into two separate carousels. Respect their time and attention span."
+   },
+   {
+    "q": "What visual style works best for technical content?",
+    "a": "Use clean, high-contrast designs with monospaced fonts for code snippets. Avoid cluttered backgrounds. Simple line diagrams explain architecture better than complex screenshots. Ensure text is large enough to read on mobile. Consistent branding helps recognition. Clarity beats aesthetics in technical contexts."
+   },
+   {
+    "q": "How do I measure the success of these posts?",
+    "a": "Track saves and shares, not just likes. Saves indicate practical value. Shares indicate peer endorsement. Monitor profile visits from specific posts to gauge interest in your work. Use these metrics to refine future topics. Focus on long-term follower growth over viral moments. Consistency builds trust in the technical community."
+   }
+  ]
+ },
+ "ux-designers": {
+  "audience": "UX and product designers",
+  "intro": [
+   "Carousel posts that break down design processes, showcase real user feedback, and compare toolsets resonate with UX and product designers because they get quick, actionable insights they can apply to their next sprint. Visual steps and real-world examples help them save time and justify decisions to stakeholders.",
+   "Start by listing the most common hurdles your audience faces—like handoff friction, research synthesis, or design system adoption—and match each to a carousel format that lets you illustrate the problem and solution in bite-size slides."
+  ],
+  "ideas": [
+   {
+    "title": "5 Steps to Turn Research Into Design",
+    "hook": "From raw insights to wireframes—swipe the workflow.",
+    "slides": [
+     "Collect raw data",
+     "Identify patterns",
+     "Create personas",
+     "Sketch solutions",
+     "Validate with users"
+    ],
+    "style": "notebook",
+    "why": "Designers love clear processes they can reference during busy cycles."
+   },
+   {
+    "title": "Common Handoff Mistakes & Fixes",
+    "hook": "Avoid the top 5 bugs that stall dev.",
+    "slides": [
+     "Missing specs",
+     "Unclear interactions",
+     "Inconsistent naming",
+     "Outdated assets",
+     "No version control"
+    ],
+    "style": "magazine",
+    "why": "Saving dev time translates directly into project credibility."
+   },
+   {
+    "title": "Design System vs. UI Kit: When to Use Each",
+    "hook": "Pick the right toolkit for your next project.",
+    "slides": [
+     "Definition",
+     "Scope",
+     "Flexibility",
+     "Maintenance",
+     "Decision tree"
+    ],
+    "style": "numbers",
+    "why": "Clarifies a frequent confusion, prompting shares among teams."
+   },
+   {
+    "title": "Before & After: Redesigning a Checkout Flow",
+    "hook": "See how tiny tweaks boost conversion.",
+    "slides": [
+     "Original layout",
+     "Problem spots",
+     "Design changes",
+     "User test results",
+     "Final metrics"
+    ],
+    "style": "photo",
+    "why": "Visual contrast demonstrates impact, encouraging saves for future reference."
+   },
+   {
+    "title": "Myth-Busting: UX Research Myths",
+    "hook": "Debunk the 4 myths that waste weeks.",
+    "slides": [
+     "You need hundreds of users",
+     "Only qualitative data matters",
+     "Research is separate from design",
+     "Prototypes replace testing"
+    ],
+    "style": "tweet",
+    "why": "Myths spark discussion and get reshared across design communities."
+   },
+   {
+    "title": "Template: Usability Test Script",
+    "hook": "Plug-and-play script for any product.",
+    "slides": [
+     "Intro & consent",
+     "Task 1 description",
+     "Follow-up probes",
+     "Closing questions",
+     "Scoring rubric"
+    ],
+    "style": "notebook",
+    "why": "Practical templates drive saves and direct leads for consulting services."
+   },
+   {
+    "title": "Seasonal Checklist: Designing Holiday Promotions",
+    "hook": "Don’t miss these 5 UI tweaks for Q4 sales.",
+    "slides": [
+     "Color palette",
+     "Copy tone",
+     "Loading states",
+     "Accessibility checks",
+     "A/B test plan"
+    ],
+    "style": "magazine",
+    "why": "Timely checklists get bookmarked for upcoming campaigns."
+   },
+   {
+    "title": "Step-by-Step: Building a Design Sprint Canvas",
+    "hook": "Create a sprint board in 5 slides.",
+    "slides": [
+     "Define challenge",
+     "Map journey",
+     "Sketch solutions",
+     "Decide priorities",
+     "Test plan"
+    ],
+    "style": "numbers",
+    "why": "Frameworks are repeatedly referenced, increasing post longevity."
+   },
+   {
+    "title": "Client Story: From Sketch to Live Product",
+    "hook": "How we turned 2-hour sketches into a launched feature.",
+    "slides": [
+     "Brief & constraints",
+     "Wireframe iteration",
+     "High-fidelity mockup",
+     "Developer handoff",
+     "Launch metrics"
+    ],
+    "style": "photo",
+    "why": "Storytelling with concrete results inspires peers and generates inquiries."
+   },
+   {
+    "title": "FAQ: Design System Governance",
+    "hook": "Answers to the 4 most asked questions.",
+    "slides": [
+     "Who owns updates?",
+     "How to propose changes?",
+     "Versioning strategy",
+     "Onboarding new designers",
+     "Measuring adoption"
+    ],
+    "style": "tweet",
+    "why": "FAQs solve immediate pain points, prompting shares among design ops teams."
+   },
+   {
+    "title": "Comparison: Low-Fi vs. High-Fi Prototypes",
+    "hook": "When to use each for maximum feedback.",
+    "slides": [
+     "Speed",
+     "Detail level",
+     "Testing goals",
+     "Stakeholder buy-in",
+     "Cost"
+    ],
+    "style": "numbers",
+    "why": "Clear comparisons help teams decide quickly, increasing the post’s utility."
+   },
+   {
+    "title": "Behind the Scenes: My Daily Design Review Routine",
+    "hook": "See the exact checklist I use every morning.",
+    "slides": [
+     "Inbox triage",
+     "Design critique prep",
+     "Component audit",
+     "User feedback scan",
+     "Sprint board update"
+    ],
+    "style": "notebook",
+    "why": "Personal workflows feel authentic and often get saved for inspiration."
+   }
+  ],
+  "faq": [
+   {
+    "q": "How many slides should a design carousel have?",
+    "a": "Aim for 6-8 slides total, including the cover. This length gives enough depth for a concept while staying quick enough for busy designers to swipe through without losing focus."
+   },
+   {
+    "q": "Should I use real user data in my carousels?",
+    "a": "Yes, anonymized snippets, screenshots, or aggregate numbers add credibility. Just ensure privacy compliance and avoid revealing sensitive details that could identify participants."
+   },
+   {
+    "q": "What visual style works best for design-focused audiences?",
+    "a": "Mix clean mockup images with handwritten notes or numbered lists. Designers appreciate clear hierarchy, consistent typography, and a hint of hand-drawn elements that feel like a sketchbook."
+   }
+  ]
+ },
+ "graphic-designers": {
+  "audience": "graphic designers",
+  "intro": [
+   "Graphic designers thrive on visual storytelling, so carousel posts that showcase step-by-step design processes, before-and-after makeovers, and quick tip cheat-sheets resonate. These formats let designers demonstrate skill, inspire peers, and attract clients who need clear proof of expertise.",
+   "Pick ideas that match the projects you work on daily—branding, UI, illustration, or print. Adapt the headlines to your own tools and client briefs, and keep each slide concise so viewers can grasp the value in seconds."
+  ],
+  "ideas": [
+   {
+    "title": "Brand Identity in 5 Steps",
+    "hook": "Watch a brand come alive slide by slide",
+    "slides": [
+     "Define the purpose",
+     "Choose color psychology",
+     "Select typography",
+     "Create a mood board",
+     "Mockup the logo"
+    ],
+    "style": "magazine",
+    "why": "Shows a complete workflow, prompting saves for future reference."
+   },
+   {
+    "title": "Common UI Mistakes",
+    "hook": "Stop making these 5 UI errors today",
+    "slides": [
+     "Too many fonts",
+     "Low contrast buttons",
+     "Inconsistent spacing",
+     "Unclear hierarchy",
+     "Missing feedback"
+    ],
+    "style": "numbers",
+    "why": "Identifies pain points, encouraging shares among design teams."
+   },
+   {
+    "title": "Print Design Checklist",
+    "hook": "Never miss a detail on a print job",
+    "slides": [
+     "Bleed & margin",
+     "CMYK vs RGB",
+     "Resolution check",
+     "Font embedding",
+     "Proofread copy"
+    ],
+    "style": "notebook",
+    "why": "A practical list that designers bookmark for every client."
+   },
+   {
+    "title": "Logo Redesign: Before & After",
+    "hook": "See how a logo transforms in 5 slides",
+    "slides": [
+     "Original brief",
+     "Problem analysis",
+     "Concept sketches",
+     "Refined vector",
+     "Final brand mockup"
+    ],
+    "style": "photo",
+    "why": "Visual proof of skill, driving leads from potential clients."
+   },
+   {
+    "title": "Typography Pairing Guide",
+    "hook": "Match fonts like a pro in 5 moves",
+    "slides": [
+     "Identify hierarchy",
+     "Choose contrast level",
+     "Pair serif with sans",
+     "Test readability",
+     "Apply to a layout"
+    ],
+    "style": "magazine",
+    "why": "Provides quick reference, leading to saves and shares."
+   },
+   {
+    "title": "Client Brief Template",
+    "hook": "Gather every detail you need with this template",
+    "slides": [
+     "Project goals",
+     "Target audience",
+     "Brand assets",
+     "Timeline",
+     "Budget constraints"
+    ],
+    "style": "notebook",
+    "why": "Helps designers close deals faster, making it highly shareable."
+   },
+   {
+    "title": "Design Sprint Timeline",
+    "hook": "Fit a full sprint into two weeks",
+    "slides": [
+     "Day 1: Research",
+     "Day 3: Ideation",
+     "Day 5: Wireframes",
+     "Day 8: Prototypes",
+     "Day 12: Test & Refine"
+    ],
+    "style": "numbers",
+    "why": "Offers a clear schedule that agencies love to circulate."
+   },
+   {
+    "title": "Color Theory Myths",
+    "hook": "Debunk 5 color myths designers believe",
+    "slides": [
+     "Myth: Warm colors always energize",
+     "Myth: Complementary always works",
+     "Myth: More colors = more impact",
+     "Myth: Black is neutral",
+     "Myth: Hex codes are final"
+    ],
+    "style": "tweet",
+    "why": "Challenges assumptions, sparking comments and shares."
+   },
+   {
+    "title": "Freelance Rate Calculator",
+    "hook": "Set your price with this 5-step formula",
+    "slides": [
+     "Hourly cost",
+     "Project scope",
+     "Revision count",
+     "Software fees",
+     "Final quote"
+    ],
+    "style": "numbers",
+    "why": "Directly helps freelancers, leading to saves and inbound inquiries."
+   },
+   {
+    "title": "Behind the Scenes: Mood Board Creation",
+    "hook": "See how a mood board shapes a campaign",
+    "slides": [
+     "Gather inspiration",
+     "Select color swatches",
+     "Add typography samples",
+     "Arrange layout",
+     "Present to client"
+    ],
+    "style": "photo",
+    "why": "Humanizes the process, encouraging engagement and client trust."
+   },
+   {
+    "title": "Seasonal Campaign Ideas",
+    "hook": "5 design concepts for upcoming holidays",
+    "slides": [
+     "Winter sale palette",
+     "Valentine’s icon set",
+     "Spring floral patterns",
+     "Summer bold gradients",
+     "Autumn textured backgrounds"
+    ],
+    "style": "magazine",
+    "why": "Timely content that gets shared as designers plan their calendars."
+   },
+   {
+    "title": "Design Feedback Checklist",
+    "hook": "Turn critiques into actionable fixes",
+    "slides": [
+     "Clarify objectives",
+     "Prioritize issues",
+     "Suggest alternatives",
+     "Validate changes",
+     "Document decisions"
+    ],
+    "style": "notebook",
+    "why": "Provides a reusable tool, making it a go-to resource for teams."
+   }
+  ],
+  "faq": [
+   {
+    "q": "How many slides should a design carousel have?",
+    "a": "Aim for 6–8 slides total, including the cover. This length keeps attention high, allows enough detail, and fits Instagram’s optimal scroll speed without overwhelming viewers."
+   },
+   {
+    "q": "Should I use real client work or mock projects?",
+    "a": "Both work, but mix them. Real projects build credibility, while mock projects let you showcase ideal processes without confidentiality concerns. Label each clearly to maintain trust."
+   },
+   {
+    "q": "What visual style makes my carousel stand out?",
+    "a": "Use a consistent grid and a limited color palette that matches your brand. Combine high-resolution photos with clean vector icons, and keep text readable by using large, bold type on contrasting backgrounds."
+   }
+  ]
+ },
+ "photographers": {
+  "audience": "photographers",
+  "intro": [
+   "Photographers thrive on visual storytelling, so carousel posts that showcase before-and-after edits, gear walk-throughs, or client-session breakdowns attract attention and keep followers swiping. These formats let you demonstrate skill, share tips, and inspire aspiring shooters, turning casual viewers into loyal fans.",
+   "Pick ideas that match your niche—weddings, product, portrait, or adventure—and adapt the slide count to the depth of each tip. Use your own images, short captions, and consistent branding so each carousel feels personal yet instantly recognizable."
+  ],
+  "ideas": [
+   {
+    "title": "5 Steps to Perfect Outdoor Portraits",
+    "hook": "Swipe to master lighting in any natural setting.",
+    "slides": [
+     "Scout the location early",
+     "Choose the right time of day",
+     "Set up reflectors and diffusers",
+     "Adjust camera settings for golden light",
+     "Post-process tips for natural skin tones"
+    ],
+    "style": "magazine",
+    "why": "Step-by-step guides earn saves because photographers reference them for each shoot."
+   },
+   {
+    "title": "Common Wedding Photo Mistakes",
+    "hook": "Avoid these pitfalls for flawless ceremony shots.",
+    "slides": [
+     "Missing the first kiss",
+     "Ignoring ambient light",
+     "Over-relying on flash",
+     "Skipping backup gear",
+     "Neglecting candid moments"
+    ],
+    "style": "notebook",
+    "why": "Highlighting errors sparks shares as peers warn each other."
+   },
+   {
+    "title": "Gear Checklist for a Day-Long Shoot",
+    "hook": "Never forget a crucial piece again.",
+    "slides": [
+     "Camera bodies & batteries",
+     "Lenses for versatility",
+     "Memory cards & backups",
+     "Lighting accessories",
+     "Cleaning kit & tools"
+    ],
+    "style": "numbers",
+    "why": "Checklists are saved for future trips, driving repeat traffic."
+   },
+   {
+    "title": "Before & After: Color Grading Secrets",
+    "hook": "See how a few tweaks transform a photo.",
+    "slides": [
+     "Original RAW preview",
+     "Basic exposure adjustments",
+     "Color balance & tone curves",
+     "Creative LUT application",
+     "Final polished image"
+    ],
+    "style": "photo",
+    "why": "Visual transformations inspire shares and direct inquiries for editing services."
+   },
+   {
+    "title": "Client Story: From Concept to Print",
+    "hook": "Follow a real project from idea to gallery.",
+    "slides": [
+     "Client brief & mood board",
+     "Location scouting photos",
+     "On-set behind-the-scenes",
+     "Editing workflow snapshot",
+     "Delivered print & client reaction"
+    ],
+    "style": "magazine",
+    "why": "Storytelling showcases value, prompting leads from prospective clients."
+   },
+   {
+    "title": "My Top 3 Portrait Lenses Compared",
+    "hook": "Which lens fits your style best?",
+    "slides": [
+     "Lens A: focal length & bokeh",
+     "Lens B: sharpness & low-light",
+     "Lens C: versatility & price",
+     "Best use-case for each",
+     "Final recommendation"
+    ],
+    "style": "numbers",
+    "why": "Comparisons help photographers make purchase decisions, encouraging saves and comments."
+   },
+   {
+    "title": "Seasonal Shooting: Spring Bloom Tips",
+    "hook": "Capture flowers without harsh shadows.",
+    "slides": [
+     "Timing: early morning light",
+     "Choosing background colors",
+     "Lens selection for depth",
+     "Using polarizers effectively",
+     "Post-process color boost"
+    ],
+    "style": "photo",
+    "why": "Seasonal guides attract timely traffic and get bookmarked for future shoots."
+   },
+   {
+    "title": "FAQ: How to Price a Photography Package",
+    "hook": "Answers to the most common pricing doubts.",
+    "slides": [
+     "Understanding costs vs. value",
+     "Tiered package structure",
+     "Add-on pricing basics",
+     "Negotiation tips",
+     "When to raise rates"
+    ],
+    "style": "notebook",
+    "why": "Practical FAQs are saved for reference and shared among peers."
+   },
+   {
+    "title": "Behind the Scenes: Editing a Wedding Album",
+    "hook": "Peek at my workflow from start to finish.",
+    "slides": [
+     "Import & culling process",
+     "Batch editing presets",
+     "Selective retouching steps",
+     "Layout design choices",
+     "Export & delivery format"
+    ],
+    "style": "tweet",
+    "why": "Transparency builds trust and invites direct service inquiries."
+   },
+   {
+    "title": "My 5 Favorite Free Photo Apps",
+    "hook": "Boost your workflow without spending a dime.",
+    "slides": [
+     "Raw editor for mobile",
+     "Color grading preset library",
+     "Cloud backup solution",
+     "Client proofing portal",
+     "Social media scheduler"
+    ],
+    "style": "numbers",
+    "why": "Resource lists are bookmarked often, increasing profile visibility."
+   },
+   {
+    "title": "Myths About Shooting in Low Light",
+    "hook": "Debunked: What really works after dark.",
+    "slides": [
+     "Myth: High ISO always ruins image",
+     "Myth: You need expensive lenses",
+     "Myth: Flash is the only solution",
+     "Fact: Light painting possibilities",
+     "Fact: Stabilization tricks"
+    ],
+    "style": "notebook",
+    "why": "Myth-busting content sparks conversation and shares."
+   },
+   {
+    "title": "Quick Checklist: Pre-Shoot Gear Test",
+    "hook": "Run through this before any client session.",
+    "slides": [
+     "Battery level check",
+     "Memory card format",
+     "Lens cleaning",
+     "Firmware updates",
+     "Backup gear ready"
+    ],
+    "style": "numbers",
+    "why": "A concise checklist is saved repeatedly, reinforcing the creator’s authority."
+   }
+  ],
+  "faq": [
+   {
+    "q": "How many slides should a photography carousel have?",
+    "a": "Aim for 6–8 slides: a compelling cover, 4–5 content slides, and a call-to-action. This length keeps viewers engaged without overwhelming them, and Instagram’s algorithm favors complete swipes."
+   },
+   {
+    "q": "Should I use the same caption for every carousel?",
+    "a": "No. Tailor each caption to the carousel’s topic, include a clear question or prompt, and add relevant hashtags. Consistency in tone is fine, but fresh copy boosts discoverability."
+   },
+   {
+    "q": "How often can I post carousel content without spamming?",
+    "a": "Posting 2–3 carousels per week works well for most photographers. Space them between single-image posts and stories to maintain variety while keeping your feed active."
+   }
+  ]
+ },
+ "wedding-planners": {
+  "audience": "wedding planners",
+  "intro": [
+   "Wedding planners thrive on visual storytelling that showcases design details, timelines, and client experiences. Carousel posts let them condense venue tours, budget hacks, and vendor spotlights into bite-size, swipe-able slides that attract engaged couples and industry peers.",
+   "Start by listing the most common questions couples ask you, then match each to a carousel format below. Adapt the headlines to your brand voice and swap photos for real client moments to keep the content authentic."
+  ],
+  "ideas": [
+   {
+    "title": "5 Must-Know Wedding Timeline Milestones",
+    "hook": "Swipe to keep your big day on track",
+    "slides": [
+     "12-Month Planning Checklist",
+     "6-Month Vendor Lock-In",
+     "3-Month Guest List Finalization",
+     "1-Month Dress & Suit Fittings",
+     "Week-Of Emergency Kit"
+    ],
+    "style": "numbers",
+    "why": "Couples love clear timelines they can save and reference."
+   },
+   {
+    "title": "Budget Myths That Drain Your Funds",
+    "hook": "Stop wasting money on these 5 myths",
+    "slides": [
+     "Myth 1: All Flowers Are Expensive",
+     "Myth 2: Venue Fees Are Fixed",
+     "Myth 3: DIY Saves Money",
+     "Myth 4: Guest Count Equals Cost",
+     "Myth 5: Late-Night Snacks Are Optional"
+    ],
+    "style": "magazine",
+    "why": "Debunking myths sparks shares and positions you as a trusted advisor."
+   },
+   {
+    "title": "Behind the Scenes: Setting Up a Rustic Barn Wedding",
+    "hook": "See how we transform a barn in 3 days",
+    "slides": [
+     "Day 1: Layout & Lighting",
+     "Day 1: Floral Installations",
+     "Day 2: Seating & Décor",
+     "Day 2: Audio & Visual",
+     "Day 3: Final Touches & Walk-Through"
+    ],
+    "style": "photo",
+    "why": "Visual process reveals expertise, encouraging inquiries."
+   },
+   {
+    "title": "Client Story: From Stress to ‘I Do’ in 8 Weeks",
+    "hook": "A real couple’s fast-track wedding journey",
+    "slides": [
+     "The Challenge: Time Crunch",
+     "Step 1: Priority Planning",
+     "Step 2: Vendor Sprint",
+     "Step 3: Streamlined Timeline",
+     "Result: Stress-Free Celebration"
+    ],
+    "style": "notebook",
+    "why": "Storytelling with a template invites couples to picture themselves with you."
+   },
+   {
+    "title": "Top 5 Seasonal Flower Alternatives",
+    "hook": "Save money without sacrificing style",
+    "slides": [
+     "Winter: Evergreen Branches",
+     "Spring: Wildflower Mixes",
+     "Summer: Succulents",
+     "Fall: Dried Grasses",
+     "All Seasons: Silk Blooms"
+    ],
+    "style": "photo",
+    "why": "Seasonal tips are highly saveable for budget-conscious couples."
+   },
+   {
+    "title": "Checklist: Must-Ask Questions for Every Vendor",
+    "hook": "Never forget a critical question again",
+    "slides": [
+     "Venue: Cancellation Policy",
+     "Caterer: Dietary Flexibility",
+     "Photographer: Backup Equipment",
+     "Florist: Seasonal Options",
+     "DJ: Music Licensing"
+    ],
+    "style": "numbers",
+    "why": "A practical checklist drives saves and direct messages for clarification."
+   },
+   {
+    "title": "Comparison: Full-Service vs. Partial Planning",
+    "hook": "Which package fits your vision?",
+    "slides": [
+     "Scope of Work",
+     "Cost Breakdown",
+     "Time Commitment",
+     "Control Level",
+     "Ideal Couple Profile"
+    ],
+    "style": "magazine",
+    "why": "Clear comparisons help prospects self-qualify and reach out."
+   },
+   {
+    "title": "5 Common Wedding Day Mistakes & Fixes",
+    "hook": "Avoid these pitfalls on your big day",
+    "slides": [
+     "Mistake 1: No Timeline Buffer",
+     "Fix: Add 30-Minute Gaps",
+     "Mistake 2: Over-Scheduling",
+     "Fix: Prioritize Key Moments",
+     "Mistake 3: Ignoring Weather",
+     "Fix: Backup Plans"
+    ],
+    "style": "tweet",
+    "why": "Quick fixes are shareable and position you as problem-solver."
+   },
+   {
+    "title": "DIY Décor Kit: What to Include",
+    "hook": "Create a kit that wows and saves",
+    "slides": [
+     "Core Elements: Candles & Lanterns",
+     "Signature Piece: Personalized Signage",
+     "Reusable Items: Fabric Drapes",
+     "Packing Tips: Labeling",
+     "Cost Estimate: Under $500"
+    ],
+    "style": "notebook",
+    "why": "DIY guides attract hands-on couples and generate leads for kit rentals."
+   },
+   {
+    "title": "Venue Spotlight: 3 Hidden Gems in Your City",
+    "hook": "Discover venues couples rarely see",
+    "slides": [
+     "Gem 1: Urban Rooftop",
+     "Gem 2: Historic Library",
+     "Gem 3: Garden Conservatory",
+     "Pricing Snapshot",
+     "Ideal Wedding Style"
+    ],
+    "style": "photo",
+    "why": "Exclusive venue lists drive saves and referral inquiries."
+   },
+   {
+    "title": "FAQ: Your Top Wedding Planning Questions Answered",
+    "hook": "Swipe for concise answers you need now",
+    "slides": [
+     "When to book a venue?",
+     "How to set a realistic budget?",
+     "What’s the timeline for dress fittings?",
+     "How many vendors should I meet?",
+     "When to send invitations?"
+    ],
+    "style": "magazine",
+    "why": "FAQs address immediate concerns, prompting DM conversations."
+   }
+  ],
+  "faq": [
+   {
+    "q": "How many slides should a wedding planner carousel have?",
+    "a": "Aim for 6-8 slides total—including cover and conclusion. This length keeps viewers engaged, fits Instagram’s sweet spot, and allows you to deliver a complete tip or story without overwhelming the audience."
+   },
+   {
+    "q": "What visual style works best for venue tours?",
+    "a": "High-resolution photos with minimal text overlay work best. Pair each slide with a short headline that highlights a specific feature (lighting, layout, décor) so viewers can swipe quickly and retain the visual impact."
+   },
+   {
+    "q": "Should I use hashtags on each carousel slide?",
+    "a": "Place hashtags only in the caption, not on individual slides. This keeps the design clean, prevents distraction, and lets the algorithm index your post while your visuals stay professional."
+   }
+  ]
+ },
+ "florists": {
+  "audience": "florists",
+  "intro": [
+   "Florists thrive on visual storytelling; carousel posts that showcase seasonal bouquets, arrangement tips, and behind-the-scenes prep let customers see the craft and inspire purchases, driving both saves and direct orders.",
+   "Choose ideas that match your workflow—use what you already photograph, turn client requests into templates, and adapt each hook to highlight a specific flower, holiday, or profit-boosting tip."
+  ],
+  "ideas": [
+   {
+    "title": "Seasonal Bouquet Blueprint",
+    "hook": "Swipe to build this month’s bestseller in 5 steps",
+    "slides": [
+     "Pick the star flower",
+     "Add supporting colors",
+     "Create texture layers",
+     "Arrange for stability",
+     "Finish with a signature touch"
+    ],
+    "style": "magazine",
+    "why": "Shows practical design, prompting saves for future orders."
+   },
+   {
+    "title": "5 Common Flower Arrangement Mistakes",
+    "hook": "Avoid these errors and keep stems fresh longer",
+    "slides": [
+     "Over-watering",
+     "Wrong vase size",
+     "Mixing incompatible scents",
+     "Improper cutting angles",
+     "Neglecting conditioning"
+    ],
+    "style": "notebook",
+    "why": "Addresses frequent client questions, encouraging shares among peers."
+   },
+   {
+    "title": "Behind the Scenes: Wedding Prep",
+    "hook": "See how a wedding day look comes together",
+    "slides": [
+     "Client consultation",
+     "Design mock-up",
+     "Flower sourcing",
+     "Assembly timeline",
+     "Final delivery"
+    ],
+    "style": "photo",
+    "why": "Gives transparency, building trust and attracting high-value bookings."
+   },
+   {
+    "title": "DIY Mini-Bouquet Checklist",
+    "hook": "Create a gift-ready bunch in under 10 minutes",
+    "slides": [
+     "Gather materials",
+     "Trim stems",
+     "Arrange focal flower",
+     "Add filler",
+     "Wrap and finish"
+    ],
+    "style": "numbers",
+    "why": "Quick, actionable list that followers save for personal projects."
+   },
+   {
+    "title": "Mythbusting: ‘Fresh Flowers Last Weeks’",
+    "hook": "What really determines vase life?",
+    "slides": [
+     "Myth: All flowers equal",
+     "Fact: Species matters",
+     "Myth: More water helps",
+     "Fact: Proper temperature",
+     "Pro tip: Use preservative"
+    ],
+    "style": "tweet",
+    "why": "Corrects misinformation, positioning you as an authority."
+   },
+   {
+    "title": "Client Story: Corporate Lobby Revamp",
+    "hook": "Turn a bland reception into a blooming brand statement",
+    "slides": [
+     "Brief & goals",
+     "Concept sketches",
+     "Flower selection",
+     "Installation day",
+     "Result & feedback"
+    ],
+    "style": "photo",
+    "why": "Shows ROI for B2B clients, generating leads."
+   },
+   {
+    "title": "Before & After: Seasonal Switch",
+    "hook": "Watch a spring display transform into summer vibes",
+    "slides": [
+     "Spring layout",
+     "Key summer swaps",
+     "Color shift",
+     "Texture upgrade",
+     "Final summer look"
+    ],
+    "style": "magazine",
+    "why": "Visually compelling transformation encourages shares."
+   },
+   {
+    "title": "Top 3 Budget-Friendly Flowers",
+    "hook": "Create luxe looks without breaking the bank",
+    "slides": [
+     "Carnations",
+     "Alstroemeria",
+     "Statice",
+     "Design ideas",
+     "Pricing breakdown"
+    ],
+    "style": "numbers",
+    "why": "Appeals to price-sensitive shoppers, prompting saves for budgeting."
+   },
+   {
+    "title": "Holiday Gift Guide: Flowers + Extras",
+    "hook": "Bundle ideas that boost average order value",
+    "slides": [
+     "Valentine’s combos",
+     "Mother’s Day add-ons",
+     "Easter treats",
+     "Thank-you packages",
+     "Custom note tips"
+    ],
+    "style": "magazine",
+    "why": "Offers upsell ideas, driving higher sales during peak seasons."
+   },
+   {
+    "title": "Step-by-Step: Preserving Cut Flowers",
+    "hook": "Make bouquets last twice as long",
+    "slides": [
+     "Trim correctly",
+     "Use clean water",
+     "Add preservative",
+     "Cool environment",
+     "Refresh water routine"
+    ],
+    "style": "notebook",
+    "why": "Practical care guide that followers bookmark for future use."
+   },
+   {
+    "title": "Comparison: Fresh vs. Silk Arrangements",
+    "hook": "Which is right for your event?",
+    "slides": [
+     "Cost",
+     "Longevity",
+     "Setup time",
+     "Aesthetic",
+     "Best use cases"
+    ],
+    "style": "numbers",
+    "why": "Helps clients decide, leading to qualified inquiries."
+   },
+   {
+    "title": "FAQ Carousel: Ordering Process",
+    "hook": "All you need to know before you place an order",
+    "slides": [
+     "How to request a quote",
+     "Payment options",
+     "Delivery timelines",
+     "Customization limits",
+     "Cancellation policy"
+    ],
+    "style": "tweet",
+    "why": "Reduces friction, turning browsers into buyers."
+   }
+  ],
+  "faq": [
+   {
+    "q": "How many slides should a florist carousel have?",
+    "a": "Aim for 6-8 slides total—cover, 4-5 content slides, and a call-to-action. This length keeps attention while giving enough detail to be useful and shareable."
+   },
+   {
+    "q": "What photo style works best for flower carousels?",
+    "a": "Bright, natural light with a shallow depth of field highlights texture. Use a consistent background color palette across slides so the carousel feels cohesive and professional."
+   },
+   {
+    "q": "When is the best time to post carousel content?",
+    "a": "Post during mid-morning (9-11 am) or early evening (5-7 pm) when hobbyists and event planners are scrolling. Align seasonal themes with holidays for extra reach."
+   }
+  ]
+ },
+ "bakeries": {
+  "audience": "bakeries",
+  "intro": [
+   "Carousel posts let bakeries showcase mouth-watering visuals, quick recipes, and behind-the-scenes stories that attract local customers and fellow food lovers. The mix of product shots and process snippets encourages saves and shares, driving foot traffic and online orders.",
+   "Start by listing the everyday questions your customers ask—like ingredient swaps, storage tips, or seasonal treats. Match each to a carousel format below, then tweak the headlines and images to reflect your shop’s style and current promotions."
+  ],
+  "ideas": [
+   {
+    "title": "5 Easy Holiday Cookie Variations",
+    "hook": "Swap one ingredient, get a brand-new festive cookie.",
+    "slides": [
+     "Classic Sugar Cookie Base",
+     "Add Citrus Zest",
+     "Mix in Spices",
+     "Fold in Dried Fruit",
+     "Finish with Glaze"
+    ],
+    "style": "numbers",
+    "why": "Step-by-step recipes get saved for future baking sessions."
+   },
+   {
+    "title": "Behind the Oven: A Day in Our Bakery",
+    "hook": "See what really happens before the first loaf leaves the oven.",
+    "slides": [
+     "Morning Prep",
+     "Mixing the Dough",
+     "Proofing Secrets",
+     "Baking Times",
+     "Cooling & Packaging"
+    ],
+    "style": "photo",
+    "why": "Behind-the-scenes builds trust and invites repeat visits."
+   },
+   {
+    "title": "Common Bread Myths Debunked",
+    "hook": "Stop believing these 5 baking falsehoods.",
+    "slides": [
+     "Myth: More Flour = Better Bread",
+     "Myth: Knead for Hours",
+     "Myty: Only High-Heat Baking",
+     "Myth: Fresh Yeast Is Essential",
+     "Myth: Bread Must Cool Overnight"
+    ],
+    "style": "magazine",
+    "why": "Myth-busting content sparks shares and comments."
+   },
+   {
+    "title": "Quick Gluten-Free Muffin Hacks",
+    "hook": "Turn any muffin into a gluten-free delight in 3 steps.",
+    "slides": [
+     "Choose the Right Flour Blend",
+     "Add Binding Agents",
+     "Adjust Baking Time",
+     "Flavor Boosters",
+     "Storage Tips"
+    ],
+    "style": "notebook",
+    "why": "Practical tips attract health-focused customers and generate leads."
+   },
+   {
+    "title": "Seasonal Fruit Tart Checklist",
+    "hook": "Never forget a single step for perfect tarts.",
+    "slides": [
+     "Select Fresh Fruit",
+     "Prep Crust",
+     "Make Pastry Cream",
+     "Assemble Tart",
+     "Glaze & Serve"
+    ],
+    "style": "notebook",
+    "why": "Checklists are saved for future reference and shared among bakers."
+   },
+   {
+    "title": "Before & After: From Batter to Cake",
+    "hook": "Watch the transformation in 5 slides.",
+    "slides": [
+     "Raw Batter",
+     "First Rise",
+     "Baked Dome",
+     "Cooling Phase",
+     "Finished Frosted Cake"
+    ],
+    "style": "photo",
+    "why": "Visual transformations generate high engagement and inspire orders."
+   },
+   {
+    "title": "Customer Story: Custom Wedding Cake Template",
+    "hook": "How we turned a brief into a show-stopping cake.",
+    "slides": [
+     "Initial Consultation",
+     "Flavor Selection",
+     "Design Sketch",
+     "Build Process",
+     "Final Reveal"
+    ],
+    "style": "magazine",
+    "why": "Client stories act as social proof, prompting inquiries."
+   },
+   {
+    "title": "Top 5 Mistakes New Home Bakers Make",
+    "hook": "Avoid these pitfalls and bake like a pro.",
+    "slides": [
+     "Over-mixing",
+     "Wrong Oven Temp",
+     "Skipping Rest",
+     "Using Cold Butter",
+     "Ignoring Humidity"
+    ],
+    "style": "tweet",
+    "why": "Mistake lists are highly shareable and position you as an expert."
+   },
+   {
+    "title": "How to Price Artisan Bread for Cafés",
+    "hook": "Simple formula to keep profit sweet.",
+    "slides": [
+     "Calculate Ingredient Cost",
+     "Add Labor Hours",
+     "Factor Overhead",
+     "Set Desired Margin",
+     "Round for Menu"
+    ],
+    "style": "numbers",
+    "why": "Business-focused tips attract B2B clients and repeat customers."
+   },
+   {
+    "title": "Ingredient Spotlight: Sourdough Starter Care",
+    "hook": "Keep your starter alive for years.",
+    "slides": [
+     "Feeding Schedule",
+     "Temperature Tips",
+     "Troubleshooting",
+     "Storing Long-Term",
+     "Reviving Dormant Starter"
+    ],
+    "style": "notebook",
+    "why": "Educational content gets saved for reference and shared among enthusiasts."
+   },
+   {
+    "title": "Weekly Promo Planner for Bakers",
+    "hook": "Never run out of ideas—plan your deals ahead.",
+    "slides": [
+     "Monday: Free Sample",
+     "Wednesday: Mid-Week Discount",
+     "Friday: New Flavor Launch",
+     "Weekend Bundle",
+     "Sunday: Loyalty Reward"
+    ],
+    "style": "notebook",
+    "why": "Planning templates are saved by fellow bakery owners, expanding your reach."
+   },
+   {
+    "title": "Comparing Sweeteners: Sugar vs. Honey",
+    "hook": "Which works best for your pastries?",
+    "slides": [
+     "Flavor Profile",
+     "Moisture Impact",
+     "Browning Level",
+     "Shelf Life",
+     "Cost Considerations"
+    ],
+    "style": "magazine",
+    "why": "Comparisons answer common questions and encourage saves."
+   }
+  ],
+  "faq": [
+   {
+    "q": "How many slides should a bakery carousel have?",
+    "a": "Aim for 6–8 slides: a cover, 4–5 content slides, and a call-to-action. This length holds attention while giving enough detail for saves and shares."
+   },
+   {
+    "q": "What image quality works best for food carousels?",
+    "a": "Use natural light, shoot at 1080 × 1080 px, and keep backgrounds simple. Clear, close-up shots of texture make viewers pause and swipe."
+   },
+   {
+    "q": "How often should I post carousel content?",
+    "a": "Post 1–2 carousels per week. Consistency keeps your audience engaged and gives Instagram’s algorithm fresh material to promote."
+   }
+  ]
+ },
+ "restaurants": {
+  "audience": "restaurants",
+  "intro": [
+   "Restaurant owners and managers thrive on visual storytelling that showcases dishes, ambience, and behind-the-scenes moments. Carousel posts let you pack multiple flavors—recipe tips, staff profiles, and guest reviews—into one swipeable experience, driving engagement from food lovers and local diners.",
+   "Start by listing the most common questions your guests ask (menu choices, dietary options, reservation process) and match each to a carousel format. Adapt the ideas below to your brand voice, using your own photos and menu language for authenticity."
+  ],
+  "ideas": [
+   {
+    "title": "5 Signature Dishes Explained",
+    "hook": "Swipe to discover what makes each plate unforgettable",
+    "slides": [
+     "Cover: 5 Signature Dishes",
+     "Dish 1: Ingredients & story",
+     "Dish 2: Cooking technique",
+     "Dish 3: Flavor profile",
+     "How to order it right"
+    ],
+    "style": "photo",
+    "why": "Shows expertise, sparks cravings, and encourages reservations."
+   },
+   {
+    "title": "Weekly Specials Cheat Sheet",
+    "hook": "Never miss this week’s limited-time flavors",
+    "slides": [
+     "Cover: This Week’s Specials",
+     "Special 1: What it is",
+     "Special 2: Pairing suggestion",
+     "Special 3: Price & availability",
+     "How to pre-order"
+    ],
+    "style": "magazine",
+    "why": "Creates urgency and drives immediate foot traffic."
+   },
+   {
+    "title": "Common Dining Myths Busted",
+    "hook": "Swipe to separate fact from fiction at our table",
+    "slides": [
+     "Cover: Dining Myths",
+     "Myth 1: “All sauces are heavy”",
+     "Myth 2: “Gluten-free means boring”",
+     "Myth 3: “Reservations are optional”",
+     "Our truth & how we address it"
+    ],
+    "style": "notebook",
+    "why": "Answers guest concerns, builds trust, and reduces reservation friction."
+   },
+   {
+    "title": "Step-by-Step: Our Pasta From Dough to Plate",
+    "hook": "Watch the magic happen in five quick steps",
+    "slides": [
+     "Cover: Pasta Journey",
+     "Step 1: Mixing the dough",
+     "Step 2: Shaping the noodles",
+     "Step 3: Cooking technique",
+     "Step 4: Plating & garnish"
+    ],
+    "style": "photo",
+    "why": "Educational content that encourages shares among food enthusiasts."
+   },
+   {
+    "title": "Before & After: Table Turnover Secrets",
+    "hook": "See how we transform a busy night into smooth service",
+    "slides": [
+     "Cover: Table Turnover",
+     "Before: Peak rush snapshot",
+     "After: Streamlined layout",
+     "Key change 1: Seating plan",
+     "Key change 2: Order flow"
+    ],
+    "style": "numbers",
+    "why": "Provides actionable insights for fellow restaurateurs, increasing saves."
+   },
+   {
+    "title": "Meet the Team: Front-of-House Heroes",
+    "hook": "Swipe to meet the faces that greet you",
+    "slides": [
+     "Cover: Front-of-House Team",
+     "Host: Role & favorite dish",
+     "Server: Service tip",
+     "Bartender: Signature cocktail",
+     "Why we love our guests"
+    ],
+    "style": "photo",
+    "why": "Humanizes the brand, fostering loyalty and repeat visits."
+   },
+   {
+    "title": "Customer Review Templates You Can Use",
+    "hook": "Turn happy diners into brand advocates",
+    "slides": [
+     "Cover: Review Templates",
+     "Template 1: Quick text",
+     "Template 2: Photo prompt",
+     "Template 3: Video shout-out",
+     "How to request reviews politely"
+    ],
+    "style": "notebook",
+    "why": "Equips staff with tools to generate user-generated content and referrals."
+   },
+   {
+    "title": "Seasonal Ingredient Checklist",
+    "hook": "Swipe to see what’s fresh this month",
+    "slides": [
+     "Cover: Seasonal Checklist",
+     "Produce: Top 3 veggies",
+     "Protein: Fresh catches",
+     "Herbs & spices",
+     "Dish ideas using each"
+    ],
+    "style": "numbers",
+    "why": "Positions the restaurant as locally-sourced, attracting eco-conscious diners."
+   },
+   {
+    "title": "Allergy-Friendly Menu Guide",
+    "hook": "Swipe for safe, tasty options",
+    "slides": [
+     "Cover: Allergy-Friendly Guide",
+     "Gluten-free choices",
+     "Dairy-free dishes",
+     "Nut-free recommendations",
+     "How we prevent cross-contamination"
+    ],
+    "style": "magazine",
+    "why": "Addresses a high-traffic concern, reducing hesitation to book."
+   },
+   {
+    "title": "Behind the Scenes: Night Prep Routine",
+    "hook": "See how we get ready for your dinner",
+    "slides": [
+     "Cover: Night Prep",
+     "Cleaning & sanitizing",
+     "Ingredient prep",
+     "Station setup",
+     "Final walk-through"
+    ],
+    "style": "photo",
+    "why": "Transparency builds confidence and encourages word-of-mouth referrals."
+   },
+   {
+    "title": "Menu Comparison: Classic vs. Modern Twist",
+    "hook": "Which version wins your palate?",
+    "slides": [
+     "Cover: Classic vs. Modern",
+     "Classic dish description",
+     "Modern reinterpretation",
+     "Taste profile contrast",
+     "Guest poll results"
+    ],
+    "style": "magazine",
+    "why": "Engages followers with interactive content, prompting comments and shares."
+   },
+   {
+    "title": "FAQ Carousel: Your Top 5 Questions Answered",
+    "hook": "Swipe for quick answers before you call",
+    "slides": [
+     "Cover: FAQ",
+     "Q1: Reservation policy",
+     "Q2: Dress code",
+     "Q3: Parking options",
+     "Q4: Kids’ menu",
+     "Q5: Private events"
+    ],
+    "style": "notebook",
+    "why": "Reduces friction in the booking process and cuts down repetitive inquiries."
+   }
+  ],
+  "faq": [
+   {
+    "q": "How many slides should a restaurant carousel have?",
+    "a": "Aim for 5–7 slides total—cover, 3–4 core points, and a call-to-action. This length keeps attention high while delivering enough detail to be valuable."
+   },
+   {
+    "q": "Do I need professional photos for every slide?",
+    "a": "High-quality images boost credibility, but you can mix in well-lit phone shots, handwritten notes, or simple graphics. Consistency in lighting and branding is more important than perfection."
+   },
+   {
+    "q": "When is the best time to post carousel content?",
+    "a": "Post during peak browsing hours for your local audience—typically lunch (11 am–1 pm) and early evening (5 pm–7 pm). Test a few days and watch engagement metrics to fine-tune timing."
+   }
+  ]
+ },
+ "cafes": {
+  "audience": "coffee shops and cafes",
+  "intro": [
+   "Carousel posts let coffee shops showcase drinks, ambience, and staff stories in bite-size visual steps, turning casual browsers into regulars. They work because café customers love quick inspiration and practical tips they can try on their next visit.",
+   "Pick ideas that match your daily routine—like new menu launches, brewing tips, or behind-the-counter moments—and adapt the tone to your brand voice. Use real photos, keep text short, and end each carousel with a clear call-to-action."
+  ],
+  "ideas": [
+   {
+    "title": "3 Signature Drinks to Try This Week",
+    "hook": "Swipe to discover our limited-time creations!",
+    "slides": [
+     "Cover: 3 Signature Drinks",
+     "Drink 1: Flavor profile & ingredients",
+     "Drink 2: Brewing method",
+     "Drink 3: Perfect food pairing",
+     "How to order & limited-time note"
+    ],
+    "style": "photo",
+    "why": "Shows fresh menu items, prompting immediate visits and shares among coffee lovers."
+   },
+   {
+    "title": "Barista Secrets: Perfect Espresso Shot",
+    "hook": "Learn the 5 steps baristas use daily.",
+    "slides": [
+     "Cover: Barista Secrets",
+     "Step 1: Bean selection",
+     "Step 2: Grind size",
+     "Step 3: Tamping pressure",
+     "Step 4: Extraction time",
+     "Step 5: Milk frothing tip"
+    ],
+    "style": "notebook",
+    "why": "Educational content earns saves as a reference guide for enthusiasts."
+   },
+   {
+    "title": "Myth-Busting: Coffee & Health",
+    "hook": "Swipe to separate fact from fiction.",
+    "slides": [
+     "Cover: Coffee Myths",
+     "Myth 1: Coffee dehydrates",
+     "Myth 2: Dark roast = stronger caffeine",
+     "Myth 3: Instant coffee is low-quality",
+     "Fact recap & source link"
+    ],
+    "style": "magazine",
+    "why": "Addresses common questions, encouraging shares among health-curious customers."
+   },
+   {
+    "title": "Seasonal Menu Preview: Autumn Flavors",
+    "hook": "Get a sneak peek at October’s specials.",
+    "slides": [
+     "Cover: Autumn Menu Preview",
+     "Pumpkin Spice Latte",
+     "Maple Walnut Cold Brew",
+     "Cinnamon Apple Tart",
+     "Limited-time availability & pre-order link"
+    ],
+    "style": "photo",
+    "why": "Creates anticipation, driving pre-orders and repeat visits."
+   },
+   {
+    "title": "Behind the Counter: A Day in the Life",
+    "hook": "See what keeps our coffee flowing.",
+    "slides": [
+     "Cover: Behind the Counter",
+     "Morning prep routine",
+     "Mid-day rush handling",
+     "Specialty drink creation",
+     "Closing clean-up",
+     "Team shout-out & invite to visit"
+    ],
+    "style": "photo",
+    "why": "Humanizes the brand, fostering loyalty and word-of-mouth referrals."
+   },
+   {
+    "title": "Customer Spotlight: Their Favorite Order",
+    "hook": "Meet Jane and her go-to drink.",
+    "slides": [
+     "Cover: Customer Spotlight",
+     "Who is Jane?",
+     "Her favorite drink",
+     "Why she loves it",
+     "Her tip for first-timers",
+     "Tag us with your story"
+    ],
+    "style": "tweet",
+    "why": "User-generated content encourages community interaction and shares."
+   },
+   {
+    "title": "Step-by-Step: Brew Cold Brew at Home",
+    "hook": "Make café-quality cold brew in 5 steps.",
+    "slides": [
+     "Cover: DIY Cold Brew",
+     "Step 1: Choose beans",
+     "Step 2: Coarse grind",
+     "Step 3: Water ratio",
+     "Step 4: Steep time",
+     "Step 5: Strain & serve"
+    ],
+    "style": "numbers",
+    "why": "Practical tutorial drives saves and positions the café as an authority."
+   },
+   {
+    "title": "Checklist: Opening the Café for a Busy Morning",
+    "hook": "Never miss a crucial task again.",
+    "slides": [
+     "Cover: Morning Opening Checklist",
+     "Check 1: Equipment warm-up",
+     "Check 2: Stock fresh pastries",
+     "Check 3: Prepare espresso shots",
+     "Check 4: Clean counters",
+     "Check 5: Team brief"
+    ],
+    "style": "notebook",
+    "why": "Provides a reusable tool, encouraging saves and repeat views."
+   },
+   {
+    "title": "Before & After: Renovation Reveal",
+    "hook": "See how we transformed our space.",
+    "slides": [
+     "Cover: Renovation Reveal",
+     "Before: Old layout",
+     "Before: Lighting issues",
+     "After: New seating",
+     "After: Ambient lighting",
+     "Invite to experience the change"
+    ],
+    "style": "photo",
+    "why": "Visual transformation sparks curiosity and foot traffic."
+   },
+   {
+    "title": "Comparison: Drip vs. French Press",
+    "hook": "Which method suits your taste?",
+    "slides": [
+     "Cover: Drip vs. French Press",
+     "Flavor intensity",
+     "Body & mouthfeel",
+     "Prep time",
+     "Equipment needed",
+     "Best for…"
+    ],
+    "style": "magazine",
+    "why": "Helps customers make informed choices, prompting comments and shares."
+   },
+   {
+    "title": "FAQ: Your Top Coffee Questions Answered",
+    "hook": "Swipe for quick answers.",
+    "slides": [
+     "Cover: Coffee FAQ",
+     "Q1: How to store beans?",
+     "Q2: What grind for espresso?",
+     "Q3: Milk alternatives impact taste",
+     "Q4: How to taste coffee like a pro",
+     "Encourage more questions in comments"
+    ],
+    "style": "tweet",
+    "why": "Directly addresses audience queries, increasing engagement and trust."
+   },
+   {
+    "title": "Holiday Gift Guide: Coffee Lovers Edition",
+    "hook": "Find the perfect present for any caffeine fan.",
+    "slides": [
+     "Cover: Holiday Gift Guide",
+     "Gift 1: Bean sampler pack",
+     "Gift 2: Reusable mug",
+     "Gift 3: Home brewing kit",
+     "Gift 4: Gift card",
+     "Shop now link"
+    ],
+    "style": "photo",
+    "why": "Seasonal relevance drives sales and shares among gift-seeking followers."
+   }
+  ],
+  "faq": [
+   {
+    "q": "How many slides should a carousel have for a coffee shop?",
+    "a": "Aim for 6-8 slides: one cover, 4-5 content slides, and a final call-to-action. This length keeps attention while delivering enough detail to be valuable."
+   },
+   {
+    "q": "Should I use professional photos or phone images?",
+    "a": "High-quality phone images work if they’re well-lit and focused. For drink close-ups or ambience, a simple tripod and natural light often beats costly studio shots."
+   },
+   {
+    "q": "How often can I post carousel content without overwhelming followers?",
+    "a": "Posting 1-2 carousels per week balances consistency and freshness. Pair them with single-image posts or stories to keep your feed varied and engaging."
+   }
+  ]
+ },
+ "food-bloggers": {
+  "audience": "food bloggers",
+  "intro": [
+   "Food bloggers thrive on carousel posts that showcase vivid recipes, ingredient breakdowns, and behind-the-scenes kitchen moments. Visual step-by-step guides and quick tip lists get saved because readers can return to them while cooking, and they encourage shares among fellow home cooks.",
+   "Pick ideas that match the dishes you post most often and the questions your audience asks, then tailor the language and visuals to your brand’s voice. Test one format each week, note engagement, and iterate based on what gets the most saves or comments."
+  ],
+  "ideas": [
+   {
+    "title": "5-Ingredient Weeknight Dinners",
+    "hook": "Simple meals you can whip up in under 30 minutes.",
+    "slides": [
+     "Why 5 ingredients work",
+     "Pan-seared chicken with herbs",
+     "One-pot pasta primavera",
+     "Quick veggie stir-fry",
+     "5-minute dessert tip"
+    ],
+    "style": "numbers",
+    "why": "Busy readers love concise, actionable lists they can bookmark for future meals."
+   },
+   {
+    "title": "Ingredient Spotlight: Sweet Potatoes",
+    "hook": "Transform sweet potatoes into three unforgettable dishes.",
+    "slides": [
+     "Nutritional boost in a bite",
+     "Savory roasted wedges",
+     "Creamy sweet potato soup",
+     "Sweet potato brownies",
+     "Storage & reuse hacks"
+    ],
+    "style": "photo",
+    "why": "Deep dives on single ingredients answer common cooking queries and inspire experimentation."
+   },
+   {
+    "title": "Myth-Busting: Gluten-Free Baking",
+    "hook": "Stop believing these 4 gluten-free myths.",
+    "slides": [
+     "Myth 1: It can’t rise",
+     "Myth 2: It’s always dense",
+     "Myth 3: It tastes bland",
+     "Myth 4: It’s expensive",
+     "Pro tip: How to get fluffy results"
+    ],
+    "style": "magazine",
+    "why": "Myth posts generate shares as readers correct misconceptions for their own kitchens."
+   },
+   {
+    "title": "Step-by-Step: Homemade Pasta",
+    "hook": "Learn to roll perfect pasta in 5 slides.",
+    "slides": [
+     "Choosing flour and eggs",
+     "Mixing and resting dough",
+     "Rolling techniques",
+     "Cutting shapes",
+     "Cooking & serving"
+    ],
+    "style": "notebook",
+    "why": "Detailed processes become reference guides that followers save and revisit."
+   },
+   {
+    "title": "Before & After: Food Styling",
+    "hook": "See how a simple tweak makes dishes Instagram-ready.",
+    "slides": [
+     "Raw plate photo",
+     "Add contrast with garnish",
+     "Use natural light",
+     "Adjust angle for depth",
+     "Final polished shot"
+    ],
+    "style": "photo",
+    "why": "Visual transformations teach readers quick upgrades, prompting shares among aspiring creators."
+   },
+   {
+    "title": "Client Story: From Blog to Cookbook",
+    "hook": "How a reader turned recipes into a published book.",
+    "slides": [
+     "Initial blog stats",
+     "Pitching the proposal",
+     "Manuscript milestones",
+     "Design & photography",
+     "Launch results"
+    ],
+    "style": "magazine",
+    "why": "Success templates motivate other bloggers to pursue similar projects, driving leads for coaching services."
+   },
+   {
+    "title": "Seasonal Checklist: Spring Farmers’ Market",
+    "hook": "Pick the freshest produce with this quick checklist.",
+    "slides": [
+     "Look for vibrant colors",
+     "Smell for aroma",
+     "Tap for firmness",
+     "Check for local labels",
+     "Plan a market-to-table recipe"
+    ],
+    "style": "numbers",
+    "why": "Checklists are easy to save and reference, especially when planning weekly meals."
+   },
+   {
+    "title": "Comparison: Air Fryer vs. Oven Roasting",
+    "hook": "Which method gives crispier veggies?",
+    "slides": [
+     "Texture differences",
+     "Cooking time breakdown",
+     "Energy use",
+     "Flavor retention",
+     "Best-use recommendations"
+    ],
+    "style": "magazine",
+    "why": "Side-by-side comparisons answer frequent equipment questions, prompting saves for future cooking decisions."
+   },
+   {
+    "title": "FAQ: How to Photograph Food in Low Light",
+    "hook": "Answering the top 5 lighting questions.",
+    "slides": [
+     "Why natural light matters",
+     "Using a simple diffuser",
+     "Adjusting ISO without grain",
+     "White-balance tricks",
+     "Post-edit quick fixes"
+    ],
+    "style": "tweet",
+    "why": "Practical FAQs solve immediate problems, encouraging followers to share with peers."
+   },
+   {
+    "title": "Behind the Scenes: Recipe Development",
+    "hook": "See the trial-and-error that leads to a final dish.",
+    "slides": [
+     "Idea brainstorming",
+     "First test batch",
+     "Adjusting seasoning",
+     "Final tasting notes",
+     "Plating for the blog"
+    ],
+    "style": "notebook",
+    "why": "Transparent processes build trust and give aspiring cooks a realistic view of recipe creation."
+   },
+   {
+    "title": "Mistake-Proof: Avoid Over-Salting",
+    "hook": "One simple fix saves a salty disaster.",
+    "slides": [
+     "Why over-salting happens",
+     "Taste early, adjust often",
+     "Use broth instead of salt",
+     "Rescue a salty dish",
+     "Prevent future slip-ups"
+    ],
+    "style": "tweet",
+    "why": "Quick problem-solving tips get saved as kitchen cheat-sheets and are highly shareable."
+   },
+   {
+    "title": "Holiday Treats: 3 Easy Desserts",
+    "hook": "Festive sweets you can make in under an hour.",
+    "slides": [
+     "Spiced apple crumble",
+     "Chocolate peppermint truffles",
+     "Cranberry orange shortbread",
+     "Prep timeline",
+     "Gift-wrap presentation"
+    ],
+    "style": "photo",
+    "why": "Seasonal content spikes interest; concise dessert guides become go-to references for holiday hosts."
+   }
+  ],
+  "faq": [
+   {
+    "q": "How many slides should a food carousel have?",
+    "a": "Aim for 6–8 slides total, including the cover. This length keeps the story clear, lets you fit a recipe step or tip per slide, and maintains viewer interest without overwhelming them."
+   },
+   {
+    "q": "Should I use text on images or keep them clean?",
+    "a": "Use brief, punchy text overlays for key points—like ingredient amounts or step titles—while keeping the food photo prominent. Clean visuals with minimal text are easier to read on mobile and encourage saves."
+   },
+   {
+    "q": "How often can I post carousel recipes without annoying followers?",
+    "a": "Posting 2–3 carousels per week works well for most food bloggers. Mix them with single-image posts and reels to vary the feed, and watch engagement metrics to fine-tune frequency."
+   }
+  ]
+ }
+}

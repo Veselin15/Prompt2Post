@@ -26,6 +26,13 @@ alter table users add column if not exists instagram_token_expires_at timestampt
 alter table users add column if not exists instagram_username         text;
 -- Brand Kit: the user's saved design defaults, applied to every new post
 alter table users add column if not exists brand_kit jsonb;
+-- Referrals: invite link code, who invited this user, and bonus posts earned.
+-- Bonus posts never reset; they are spent only after the monthly quota runs out.
+alter table users add column if not exists referral_code        text unique;
+alter table users add column if not exists referred_by          text references users(id) on delete set null;
+alter table users add column if not exists referral_rewarded_at timestamptz;
+alter table users add column if not exists bonus_posts          integer not null default 0;
+create index if not exists users_referred_by_idx on users(referred_by);
 
 create table if not exists posts (
   id          uuid primary key default gen_random_uuid(),

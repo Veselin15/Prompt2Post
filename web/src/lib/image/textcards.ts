@@ -198,15 +198,16 @@ function numbersCard(c: CardCtx): string {
 
   // Number: the slide's step (cover slide shows the count instead)
   const EB = getFont("extrabold");
-  const numText = isCover ? String(Math.max(1, c.total - 1)) : String(c.index).padStart(2, "0");
+  // The cover is the title card: no step number, just a bigger headline
+  const numText = isCover ? "" : String(c.index).padStart(2, "0");
   const numSize = Math.round(Math.min(H * 0.3, 300 * S));
-  const numH = Math.round(capHeight(EB, numSize) * 1.02);
+  const numH = numText ? Math.round(capHeight(EB, numSize) * 1.02) : 0;
   const gapNum = Math.round(40 * S);
   const avail = H - Math.round(H * 0.2) - numH - gapNum;
   const stack = fitStack(head, body, maxW, avail, (isCover ? 92 : 72) * S, 36 * S, gapBody);
 
   let y = Math.round((H - (numH + gapNum + stack.height)) / 2);
-  svg += linePath(EB, numText, pad - Math.round(6 * S), y + numH, numSize, accent);
+  if (numText) svg += linePath(EB, numText, pad - Math.round(6 * S), y + numH, numSize, accent);
   y += numH + gapNum;
   svg += `<rect x="${pad}" y="${y - Math.round(gapNum / 2)}" width="${Math.round(90 * S)}" height="${Math.max(3, Math.round(6 * S))}" rx="${Math.round(3 * S)}" fill="#ffffff" opacity="0.85"/>`;
   const h = drawLines(stack.h, pad, y + Math.round(6 * S), "#ffffff");

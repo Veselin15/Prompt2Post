@@ -11,6 +11,10 @@ import {
   incrementUserPostCount,
   decrementUserPostCount,
   updatePostSlides,
+  consumeBonusPost,
+  refundBonusPost,
+  attachReferral,
+  rewardReferral,
 } from "@/lib/db";
 import { ensureDbUser } from "@/lib/ensure-user";
 import {
@@ -75,6 +79,9 @@ export async function POST(req: NextRequest) {
   let createdPost: { id: string } | null = null;
   let allSlides: SlideData[] = [];
   let composedSlides: SlideData[] = [];
+  // Which credit this run spent: the monthly quota or a referral bonus post.
+  let spent: "monthly" | "bonus" | null = null;
+  const refCode = req.cookies.get("p2p_ref")?.value ?? "";
 
   (async () => {
     try {
@@ -87,10 +94,15 @@ export async function POST(req: NextRequest) {
       }
 
       const limits = PLAN_LIMITS[dbUser.plan];
-      if (dbUser.posts_this_month >= limits.posts_per_month) {
+      // Invited via a friend's link: record it before their first post.
+      if (refCode && /^[a-z0-9]{6,12}$/i.test(refCode) && !dbUser.referred_by) {
+        await attachReferral(userId, refCode).catch(() => false);
+      }
+      const overMonthly = dbUser.posts_this_month >= limits.posts_per_month;
+      if (overMonthly && !(dbUser.bonus_posts && dbUser.bonus_posts > 0)) {
         await send({
           type: "error",
-          error: `You've reached your ${limits.posts_per_month} posts/month limit on the ${limits.label} plan. Upgrade to continue.`,
+          error: `You've reached your ${limits.posts_per_month} posts/month limit on the ${limits.label} plan. Upgrade, or invite a friend to earn bonus posts.`,
         });
         return;
       }
@@ -246,7 +258,13 @@ export async function POST(req: NextRequest) {
       createdPost = post;
       allSlides = rawSlides;
 
-      await incrementUserPostCount(userId);
+      if (overMonthly) {
+        if (!(await consumeBonusPost(userId))) throw new Error("No posts left this month.");
+        spent = "bonus";
+      } else {
+        await incrementUserPostCount(userId);
+        spent = "monthly";
+      }
 
       // ── 5. Generate + compose slides ──────────────────────────────────────
       const total = rawSlides.length;
@@ -373,6 +391,9 @@ export async function POST(req: NextRequest) {
       // ── 7. Persist final state ─────────────────────────────────────────────
       await updatePostSlides(post.id, composedSlides, zipUrl);
 
+      // First post by an invited user: both sides get their bonus. Best-effort.
+      await rewardReferral(userId).catch((e) => console.error("Referral reward failed:", e));
+
       await send({
         type: "done",
         progress: 100,
@@ -392,7 +413,8 @@ export async function POST(req: NextRequest) {
           if (finished.length === 0) {
             await deletePost(createdPost.id, userId);
             await deletePostFiles(createdPost.id).catch(() => {});
-            await decrementUserPostCount(userId);
+            if (spent === "bonus") await refundBonusPost(userId);
+            else await decrementUserPostCount(userId);
             refunded = true;
           } else {
             // Persist whatever completed, keeping slide order intact.

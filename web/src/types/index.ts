@@ -219,6 +219,11 @@ export interface User {
   posts_reset_at: string;
   created_at: string;
   brand_kit: BrandKit | null;
+  // Referrals
+  referral_code?: string | null;
+  referred_by?: string | null;
+  referral_rewarded_at?: string | null;
+  bonus_posts?: number;
   // Instagram integration
   instagram_user_id: string | null;
   instagram_access_token: string | null;

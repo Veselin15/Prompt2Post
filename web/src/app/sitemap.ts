@@ -3,6 +3,7 @@ import { SITE_URL } from "@/lib/seo";
 import { NICHES } from "@/lib/marketing/niches";
 import { ARTICLES } from "@/lib/marketing/articles";
 import { TOOLS } from "@/lib/marketing/tools";
+import { IDEA_NICHES } from "@/lib/marketing/ideas";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
@@ -44,5 +45,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...core, ...tools, ...niches, ...articles];
+  const ideas: MetadataRoute.Sitemap = [
+    { url: `${SITE_URL}/ideas`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    ...IDEA_NICHES.map((n) => ({
+      url: `${SITE_URL}/ideas/${n.slug}`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
+  ];
+
+  return [...core, ...tools, ...niches, ...ideas, ...articles];
 }

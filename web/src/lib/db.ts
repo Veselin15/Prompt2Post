@@ -39,7 +39,7 @@ async function relinkUserByEmail(newId: string, email: string): Promise<void> {
         `select to_jsonb(u) as j from users u where u.id = $1 for update`, [oldId]
       );
       await client.query(
-        `update users set email = email || '#moving', stripe_customer_id = null where id = $1`,
+        `update users set email = email || '#moving', stripe_customer_id = null, referral_code = null where id = $1`,
         [oldId]
       );
       await client.query(
@@ -153,6 +153,128 @@ export async function decrementUserPostCount(userId: string): Promise<void> {
     `update users set posts_this_month = greatest(posts_this_month - 1, 0) where id = $1`,
     [userId]
   );
+}
+
+/**
+ * Spends one bonus post (earned through referrals) when the monthly quota is
+ * used up. Atomic: returns false if the user has none left.
+ */
+export async function consumeBonusPost(userId: string): Promise<boolean> {
+  const { rowCount } = await getPool().query(
+    `update users set bonus_posts = bonus_posts - 1 where id = $1 and bonus_posts > 0`,
+    [userId]
+  );
+  return (rowCount ?? 0) > 0;
+}
+
+export async function refundBonusPost(userId: string): Promise<void> {
+  await getPool().query(`update users set bonus_posts = bonus_posts + 1 where id = $1`, [userId]);
+}
+
+// ── Referrals ──────────────────────────────────────────────────────────────────
+
+/** Bonus posts each side gets when a referred user makes their first post. */
+export const REFERRAL_BONUS = 3;
+/** Referrals a single user can be rewarded for. */
+export const REFERRAL_REWARD_CAP = 20;
+
+const CODE_ALPHABET = "abcdefghjkmnpqrstuvwxyz23456789";
+
+function newReferralCode(): string {
+  const bytes = crypto.getRandomValues(new Uint8Array(8));
+  return Array.from(bytes, (b) => CODE_ALPHABET[b % CODE_ALPHABET.length]).join("");
+}
+
+export async function getOrCreateReferralCode(userId: string): Promise<string> {
+  const pool = getPool();
+  const { rows } = await pool.query<{ referral_code: string | null }>(
+    `select referral_code from users where id = $1`,
+    [userId]
+  );
+  if (rows[0]?.referral_code) return rows[0].referral_code;
+  for (let i = 0; i < 5; i++) {
+    const code = newReferralCode();
+    try {
+      const res = await pool.query<{ referral_code: string }>(
+        `update users set referral_code = coalesce(referral_code, $2) where id = $1 returning referral_code`,
+        [userId, code]
+      );
+      if (res.rows[0]) return res.rows[0].referral_code;
+    } catch {
+      /* code collision: try another */
+    }
+  }
+  throw new Error("Could not create a referral code");
+}
+
+/**
+ * Records who invited a user. Only for accounts under 14 days old with no posts
+ * yet and no inviter, and never to themselves.
+ */
+export async function attachReferral(userId: string, code: string): Promise<boolean> {
+  const { rowCount } = await getPool().query(
+    `update users u set referred_by = r.id
+       from users r
+      where u.id = $1 and r.referral_code = $2 and r.id <> u.id
+        and u.referred_by is null
+        and u.created_at > now() - interval '14 days'
+        and not exists (select 1 from posts p where p.user_id = u.id)`,
+    [userId, code.toLowerCase()]
+  );
+  return (rowCount ?? 0) > 0;
+}
+
+/**
+ * After a referred user's first successful post: both get REFERRAL_BONUS bonus
+ * posts, once. The inviter's reward stops after REFERRAL_REWARD_CAP referrals.
+ */
+export async function rewardReferral(userId: string): Promise<boolean> {
+  const client = await getPool().connect();
+  try {
+    await client.query("begin");
+    const { rows } = await client.query<{ referred_by: string }>(
+      `update users set referral_rewarded_at = now(), bonus_posts = bonus_posts + $2
+        where id = $1 and referred_by is not null and referral_rewarded_at is null
+        returning referred_by`,
+      [userId, REFERRAL_BONUS]
+    );
+    const inviter = rows[0]?.referred_by;
+    if (!inviter) {
+      await client.query("rollback");
+      return false;
+    }
+    await client.query(
+      `update users set bonus_posts = bonus_posts + $2
+        where id = $1
+          and (select count(*) from users where referred_by = $1 and referral_rewarded_at is not null) <= $3`,
+      [inviter, REFERRAL_BONUS, REFERRAL_REWARD_CAP]
+    );
+    await client.query("commit");
+    return true;
+  } catch (err) {
+    await client.query("rollback");
+    throw err;
+  } finally {
+    client.release();
+  }
+}
+
+export async function getReferralStats(
+  userId: string
+): Promise<{ code: string; invited: number; rewarded: number; bonusPosts: number }> {
+  const code = await getOrCreateReferralCode(userId);
+  const { rows } = await getPool().query<{ invited: string; rewarded: string; bonus: number }>(
+    `select (select count(*) from users where referred_by = $1) as invited,
+            (select count(*) from users where referred_by = $1 and referral_rewarded_at is not null) as rewarded,
+            (select bonus_posts from users where id = $1) as bonus`,
+    [userId]
+  );
+  return {
+    code,
+    invited: Number(rows[0]?.invited ?? 0),
+    rewarded: Number(rows[0]?.rewarded ?? 0),
+    bonusPosts: Number(rows[0]?.bonus ?? 0),
+  };
 }
 
 // ── Brand Kit ──────────────────────────────────────────────────────────────────

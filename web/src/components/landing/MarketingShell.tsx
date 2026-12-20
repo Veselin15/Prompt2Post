@@ -6,6 +6,7 @@ import SiteFooter from "@/components/landing/SiteFooter";
 const LINKS = [
   { href: "/ai-instagram-carousel-generator", label: "Carousel generator" },
   { href: "/features", label: "Features" },
+  { href: "/ideas", label: "Ideas" },
   { href: "/pricing", label: "Pricing" },
   { href: "/blog", label: "Blog" },
 ];

@@ -20,6 +20,10 @@ const isPublicRoute = createRouteMatcher([
   // behind an auth wall — which would make it uncrawlable.
   ...TOOL_SLUGS.map((slug) => `/${slug}`),
   "/for/(.*)",
+  // Carousel idea pages (programmatic SEO) and invite links
+  "/ideas",
+  "/ideas/(.*)",
+  "/r/(.*)",
   // Social preview images — extension-less routes, so the matcher runs on them
   "/opengraph-image(.*)",
   "/twitter-image(.*)",
