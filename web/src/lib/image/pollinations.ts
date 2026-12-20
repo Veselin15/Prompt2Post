@@ -222,7 +222,7 @@ async function fetchCloudflare(prompt: string, opts: ImageOptions): Promise<Buff
   return null;
 }
 
-// ── Stock photo fallback (Pexels, free API) ─────────────────────────────────
+// ── Stock photo fallback (Pixabay, free API) ─────────────────────────────────
 
 const FRAMING = /^(an?\s+)?(extreme\s+)?(close[- ]?up|macro|wide|aerial|overhead|top[- ]down|low[- ]angle|high[- ]angle|medium|cinematic|dramatic|detailed|minimalist|flat[- ]lay)?\s*(shot|view|photo(graph)?|image|portrait|scene|still)?\s*(of\s+)?/i;
 const STOP = new Set(("a an the of on in at with and or for to from by into over under near its their his her " +
@@ -240,42 +240,45 @@ export function photoQuery(prompt: string): string {
   return words.slice(0, 5).join(" ");
 }
 
-async function pexelsSearch(query: string, orientation: string, key: string) {
-  const url = `https://api.pexels.com/v1/search?query=${encodeURIComponent(query)}&orientation=${orientation}&per_page=15`;
-  const res = await fetch(url, { headers: { Authorization: key }, signal: AbortSignal.timeout(15_000) });
+async function pixabaySearch(query: string, orientation: string, key: string): Promise<string[]> {
+  const url =
+    `https://pixabay.com/api/?key=${encodeURIComponent(key)}&q=${encodeURIComponent(query)}` +
+    `&image_type=photo&orientation=${orientation}&safesearch=true&per_page=20&min_width=1000`;
+  const res = await fetch(url, { signal: AbortSignal.timeout(15_000) });
   if (!res.ok) {
-    console.warn(`[pexels] HTTP ${res.status} for "${query}"`);
+    console.warn(`[stock] Pixabay HTTP ${res.status} for "${query}"`);
     return [];
   }
-  const data = (await res.json()) as { photos?: { src: { original: string } }[] };
-  return data.photos ?? [];
+  const data = (await res.json()) as { hits?: { largeImageURL: string }[] };
+  return (data.hits ?? []).map((h) => h.largeImageURL).filter(Boolean);
 }
 
 /**
- * Real stock photo matched to the slide's subject. Used when the AI image
- * services are out, so posts keep real pictures. Needs PEXELS_API_KEY.
+ * Real stock photo (Pixabay, free) matched to the slide's subject. Used when the
+ * AI image services are out, so posts keep real pictures. Needs PIXABAY_API_KEY.
+ * The compositor crops it to the post's aspect ratio.
  */
 async function fetchStockPhoto(prompt: string, opts: ImageOptions, seed: number): Promise<Buffer | null> {
-  const key = process.env.PEXELS_API_KEY;
+  const key = process.env.PIXABAY_API_KEY;
   if (!key) return null;
   const w = opts.width ?? 1080;
   const h = opts.height ?? 1080;
-  const orientation = h > w * 1.1 ? "portrait" : w > h * 1.1 ? "landscape" : "square";
+  // Pixabay has no "square" filter; "all" lets the crop handle it.
+  const orientation = h > w * 1.1 ? "vertical" : w > h * 1.1 ? "horizontal" : "all";
   try {
     const q = photoQuery(prompt);
-    // Full query first, then a broader one (first two words) if nothing matched.
-    let photos = q ? await pexelsSearch(q, orientation, key) : [];
-    if (!photos.length && q.includes(" ")) photos = await pexelsSearch(q.split(" ").slice(0, 2).join(" "), orientation, key);
-    if (!photos.length) return null;
+    // Full query first, then broader ones if nothing matched.
+    let urls = q ? await pixabaySearch(q, orientation, key) : [];
+    if (!urls.length && q.includes(" ")) urls = await pixabaySearch(q.split(" ").slice(0, 2).join(" "), orientation, key);
+    if (!urls.length && q) urls = await pixabaySearch(q.split(" ")[0], "all", key);
+    if (!urls.length) return null;
     // The seed varies per slide, so slides of one post pick different photos.
-    const pick = photos[Math.abs(seed) % photos.length];
-    const imgUrl = `${pick.src.original}?auto=compress&cs=tinysrgb&fit=crop&w=${w}&h=${h}`;
-    const res = await fetch(imgUrl, { signal: AbortSignal.timeout(20_000) });
+    const res = await fetch(urls[Math.abs(seed) % urls.length], { signal: AbortSignal.timeout(20_000) });
     if (!res.ok) return null;
     const buf = Buffer.from(await res.arrayBuffer());
     return buf.byteLength > 15_000 ? buf : null;
   } catch (err) {
-    console.warn(`[pexels] failed: ${err instanceof Error ? err.message : err}`);
+    console.warn(`[stock] failed: ${err instanceof Error ? err.message : err}`);
     return null;
   }
 }
