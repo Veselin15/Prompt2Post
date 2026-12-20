@@ -270,9 +270,15 @@ function renderOverlay(input: RenderInput): string {
       let x = align === "left" ? leftX : cx - lineWidth(HF, line, hSize) / 2;
       for (const w of words) {
         const ww = lineWidth(HF, w, hSize);
-        const fill = highlightWords.has(norm(w)) ? accent : "#ffffff";
         els.push(linePath(HF, w, x + headlineShadow, y + hCapH + headlineShadow, hSize, "#000", 0.45));
-        els.push(linePath(HF, w, x, y + hCapH, hSize, fill));
+        if (highlightWords.has(norm(w))) {
+          // Colour the word itself; trailing punctuation ("Silence,") stays white.
+          const m = w.match(/^(.*?)([.,!?;:…]*)$/) ?? [w, w, ""];
+          els.push(linePath(HF, m[1], x, y + hCapH, hSize, accent));
+          if (m[2]) els.push(linePath(HF, m[2], x + lineWidth(HF, m[1], hSize), y + hCapH, hSize, "#ffffff"));
+        } else {
+          els.push(linePath(HF, w, x, y + hCapH, hSize, "#ffffff"));
+        }
         x += ww + space;
       }
     }
