@@ -374,6 +374,8 @@ export interface GenerateEvent {
   slide?: SlideData & { index: number; total: number };
   post?: Post;
   error?: string;
+  /** Non-fatal notice shown with the finished post (e.g. photos unavailable). */
+  warning?: string;
 }
 
 // ── Plan limits ────────────────────────────────────────────────────────────────

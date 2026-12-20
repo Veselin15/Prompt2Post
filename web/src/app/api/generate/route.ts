@@ -308,6 +308,7 @@ export async function POST(req: NextRequest) {
       const progressBase = 34;
       const progressPerSlide = 56 / total;
       let slidesDone = 0;
+      let noPhotoSlides = 0;
 
       /** Process a single slide: fetch → composite → upload → emit SSE. */
       const processSlide = async (slide: SlideData, i: number) => {
@@ -330,6 +331,9 @@ export async function POST(req: NextRequest) {
         // Keep the raw background so the user can later re-edit this slide's
         // copy and re-composite without spending another image generation.
         if (rendered.background) await uploadSlideBackground(post.id, i + 1, rendered.background);
+
+        // Wanted a photo but every image service was unavailable → text design.
+        if (!textCard && !ownPhotos.length && !rendered.background) noPhotoSlides++;
 
         const finalBuf = rendered.image;
         const imageUrl = await uploadSlideImage(post.id, i + 1, finalBuf);
@@ -443,6 +447,14 @@ export async function POST(req: NextRequest) {
         type: "done",
         progress: 100,
         post: { ...post, slides: composedSlides, zip_url: zipUrl ?? null },
+        ...(noPhotoSlides > 0
+          ? {
+              warning:
+                noPhotoSlides >= total
+                  ? "The AI photo service is at its daily limit, so this post was designed without photos. Try \"New image\" on a slide later to add one."
+                  : `${noPhotoSlides} slide${noPhotoSlides > 1 ? "s" : ""} couldn't get an AI photo and ${noPhotoSlides > 1 ? "were" : "was"} designed as text. Use "New image" on ${noPhotoSlides > 1 ? "them" : "it"} to try again.`,
+            }
+          : {}),
       });
     } catch (err) {
       console.error("Generate pipeline error:", err);

@@ -162,8 +162,12 @@ export default function CreatePageClient({ planKey, limits, postsThisMonth, pref
         setIsGenerating(false);
         setProgress({ message: "Done!", value: 100 });
         setPostsUsed((n) => n + 1); // optimistic counter update
-        toast.success("Post generated successfully!");
-        fireConfetti();
+        if (event.warning) {
+          toast.warning(event.warning, { duration: 12000 });
+        } else {
+          toast.success("Post generated successfully!");
+          fireConfetti();
+        }
         break;
       case "error":
         toast.error(event.error ?? "Something went wrong");

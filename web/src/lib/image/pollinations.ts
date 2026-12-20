@@ -154,7 +154,15 @@ async function fetchPollinations(
  * with the "Workers AI" permission). Output is 1024x1024; the compositor
  * crops it to the post's aspect ratio.
  */
+// Free allowance resets at 00:00 UTC; once it's spent, stop calling until then.
+let cloudflareOutUntil = 0;
+function nextUtcMidnight(): number {
+  const d = new Date();
+  return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + 1);
+}
+
 async function fetchCloudflare(prompt: string, opts: ImageOptions): Promise<Buffer | null> {
+  if (Date.now() < cloudflareOutUntil) return null;
   const account = process.env.CLOUDFLARE_ACCOUNT_ID;
   const token = process.env.CLOUDFLARE_AI_TOKEN;
   if (!account || !token) return null;
@@ -173,7 +181,8 @@ async function fetchCloudflare(prompt: string, opts: ImageOptions): Promise<Buff
           headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
           // flux-1-schnell's schema accepts only prompt + steps (a "seed" field is a 400);
           // its output already varies per request.
-          body: JSON.stringify({ prompt: full, steps: 8 }),
+          // 4 = schnell's native step count; 8 cost ~70% more of the daily allowance for little gain.
+          body: JSON.stringify({ prompt: full, steps: 4 }),
           signal: controller.signal,
         }
       );
@@ -182,6 +191,10 @@ async function fetchCloudflare(prompt: string, opts: ImageOptions): Promise<Buff
         const text = (await res.text()).slice(0, 200);
         console.warn(`[cloudflare-ai] HTTP ${res.status}: ${text}`);
         // 429 = daily free allowance used up; 401/403 = bad token. Neither recovers on retry.
+        if (res.status === 429 && text.includes("daily free allocation")) {
+          cloudflareOutUntil = nextUtcMidnight();
+          console.warn("[cloudflare-ai] daily allowance used up; skipping until 00:00 UTC");
+        }
         if ([401, 403, 429].includes(res.status)) return null;
         // The safety filter has false positives (an octopus, "bold" lighting…).
         // Retry once with a plain, explicitly safe prompt instead of the same one.
