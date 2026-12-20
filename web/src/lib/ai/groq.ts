@@ -26,9 +26,20 @@ import {
   repurposeUserPrompt,
 } from "./prompts";
 
-/** Always-available, proven model — also the fallback if a fancier model errors. */
-const SAFE_MODEL = "qwen/qwen3.6-27b";
-/** Planner/structure model (cheap, fast). */
+/**
+ * Proven default. Groq retires models every few months (llama-3.3 in June,
+ * qwen3.6 in December 2026), so this is only the FIRST choice: when it is gone,
+ * createCompletion() asks Groq which models exist and picks the best live one
+ * from PREFERRED_MODELS — a retirement degrades quality at worst, never uptime.
+ */
+const SAFE_MODEL = "qwen/qwen3.8-27b";
+const PREFERRED_MODELS = [
+  "qwen/qwen3.8-27b",
+  "openai/gpt-oss-120b",
+  "moonshotai/kimi-k2-instruct",
+  "meta-llama/llama-4-maverick-17b-128e-instruct",
+  "openai/gpt-oss-20b",
+];
 const plannerModel = () => process.env.GROQ_MODEL ?? SAFE_MODEL;
 /**
  * Writer/brief model — the quality-critical calls. Defaults to the proven model
@@ -62,25 +73,55 @@ function isModelError(err: unknown): boolean {
 type CreateParams = Parameters<Groq["chat"]["completions"]["create"]>[0];
 
 /**
- * Single choke-point for chat completions. Transparently retries on SAFE_MODEL if
- * the requested model is unavailable, so opting into a stronger model can never
- * brick generation.
+ * Reasoning models must not "think" here: they can spend the whole token budget
+ * on a reasoning trace and return empty JSON. Qwen turns it off with "none";
+ * gpt-oss has no "none", so it gets the cheapest level.
+ */
+function withReasoningOff(params: CreateParams): CreateParams {
+  const model = String(params.model);
+  if (model.startsWith("qwen/")) return { ...params, reasoning_effort: "none" } as CreateParams;
+  if (model.startsWith("openai/gpt-oss")) return { ...params, reasoning_effort: "low" } as unknown as CreateParams;
+  return params;
+}
+
+let _liveModel: { id: string; at: number } | null = null;
+const LIVE_MODEL_TTL = 60 * 60 * 1000;
+
+/** Best model Groq still serves, from PREFERRED_MODELS (cached for an hour). */
+async function liveFallbackModel(exclude: string): Promise<string | null> {
+  if (_liveModel && Date.now() - _liveModel.at < LIVE_MODEL_TTL && _liveModel.id !== exclude) {
+    return _liveModel.id;
+  }
+  try {
+    const list = await getClient().models.list();
+    const ids = new Set((list.data ?? []).map((m: { id: string }) => m.id));
+    const pick = PREFERRED_MODELS.find((m) => ids.has(m) && m !== exclude) ?? null;
+    if (pick) _liveModel = { id: pick, at: Date.now() };
+    return pick;
+  } catch {
+    return null;
+  }
+}
+
+function contentOf(res: unknown): string {
+  return (res as { choices: { message: { content: string | null } }[] }).choices[0].message.content ?? "{}";
+}
+
+/**
+ * Single choke-point for chat completions. If the requested model is gone or
+ * unavailable, retries on the best live model, so neither an env override nor a
+ * Groq deprecation can brick generation.
  */
 async function createCompletion(params: CreateParams): Promise<string> {
   const groq = getClient();
-  // Thinking-mode models (e.g. qwen3.6) can burn the whole token budget on a
-  // reasoning trace and leave the JSON content empty — these calls need the
-  // final answer, not a reasoning transcript, so always disable it.
-  const withoutThinking = { ...params, reasoning_effort: "none" } as CreateParams;
   try {
-    const res = await groq.chat.completions.create(withoutThinking);
-    return (res as { choices: { message: { content: string | null } }[] }).choices[0].message.content ?? "{}";
+    return contentOf(await groq.chat.completions.create(withReasoningOff(params)));
   } catch (err) {
-    if (isModelError(err) && params.model !== SAFE_MODEL) {
-      const res = await groq.chat.completions.create({ ...withoutThinking, model: SAFE_MODEL });
-      return (res as { choices: { message: { content: string | null } }[] }).choices[0].message.content ?? "{}";
-    }
-    throw err;
+    if (!isModelError(err)) throw err;
+    const fallback = await liveFallbackModel(String(params.model));
+    if (!fallback) throw err;
+    console.warn(`[groq] model ${params.model} unavailable, falling back to ${fallback}`);
+    return contentOf(await groq.chat.completions.create(withReasoningOff({ ...params, model: fallback })));
   }
 }
 
