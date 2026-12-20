@@ -21,7 +21,7 @@ export const runtime = "nodejs";
 const TONES = ["", "inspirational", "educational", "funny", "dramatic", "professional", "promotional"];
 const STYLES = ["", "cinematic", "vibrant", "minimalist", "neon", "vintage", "dreamy", "flat", "bold"];
 const FORMATS = ["auto", "square", "portrait", "story", "wide"];
-const TEMPLATES = ["auto", "classic", "banner", "quote", "minimal"];
+const TEMPLATES = ["auto", "classic", "banner", "quote", "minimal", "tweet", "notebook", "numbers", "magazine"];
 
 function pick(value: unknown, allowed: string[], fallback: string): string {
   return typeof value === "string" && allowed.includes(value) ? value : fallback;

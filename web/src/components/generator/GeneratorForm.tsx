@@ -8,6 +8,10 @@ import {
   Bookmark,
   Loader2,
   Shuffle,
+  Link2,
+  Type,
+  ImagePlus,
+  X,
 } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { toast } from "sonner";
@@ -23,6 +27,7 @@ import {
   resolveAudience,
   resolveGoal,
   resolveEmoji,
+  isTextTemplate,
   type PostFormat,
   type OverlayTemplate,
   type TextAmount,
@@ -44,9 +49,35 @@ import {
 } from "./design-form-ui";
 import type { DesignState } from "./DesignPreview";
 
-const TEMPLATE_OPTIONS: ("auto" | OverlayTemplate)[] = ["auto", "classic", "banner", "quote", "minimal"];
+const TEMPLATE_OPTIONS: ("auto" | OverlayTemplate)[] = [
+  "auto", "classic", "banner", "quote", "minimal", "tweet", "notebook", "numbers", "magazine",
+];
 
-const MAX_TOPIC = 600;
+// Long enough for a pasted slide-by-slide outline
+const MAX_TOPIC = 1500;
+const MAX_PHOTOS = 10;
+
+/** Downscales an uploaded photo in the browser so the request stays small. */
+function shrinkPhoto(file: File, maxSide = 1600): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, maxSide / Math.max(img.width, img.height));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(img.width * k);
+      canvas.height = Math.round(img.height * k);
+      canvas.getContext("2d")!.drawImage(img, 0, 0, canvas.width, canvas.height);
+      URL.revokeObjectURL(url);
+      resolve(canvas.toDataURL("image/jpeg", 0.86));
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      reject(new Error(`Couldn't read ${file.name}`));
+    };
+    img.src = url;
+  });
+}
 const STARTERS = [
   "The surprising history of coffee",
   "5 productivity hacks for remote workers",
@@ -88,6 +119,12 @@ export interface GenerateOptions {
   audience: string;
   goal: string;
   emoji: string;
+  /** "Link → carousel": article to build the post from (topic = extra instructions). */
+  sourceUrl?: string;
+  /** Own photos as data URLs, used as slide backgrounds in order. */
+  photos?: string[];
+  /** Name on tweet-style cards. */
+  displayName?: string;
 }
 
 /** Initial form values — from the user's Brand Kit and/or an Idea Studio link. */
@@ -167,6 +204,11 @@ export default function GeneratorForm({
   const [goal, setGoal] = useState<Goal>(() => resolveGoal(prefill?.goal));
   const [emoji, setEmoji] = useState<EmojiLevel>(() => resolveEmoji(prefill?.emoji));
   const [showOptions, setShowOptions] = useState(true);
+  const [mode, setMode] = useState<"topic" | "link">("topic");
+  const [sourceUrl, setSourceUrl] = useState("");
+  const [photos, setPhotos] = useState<string[]>([]);
+  const [displayName, setDisplayName] = useState("");
+  const photoInput = useRef<HTMLInputElement>(null);
   const [savingStyle, setSavingStyle] = useState(false);
 
   // Resolved limits — fall back to creator (= no gates) when not provided
@@ -255,10 +297,34 @@ export default function GeneratorForm({
     textareaRef.current?.focus();
   }
 
+  const linkValid = /^https?:\/\/[^\s/$.?#].[^\s]*$/i.test(sourceUrl.trim());
+  const canSubmit = !isGenerating && (mode === "link" ? linkValid : !!topic.trim());
+
+  async function addPhotos(files: FileList | null) {
+    if (!files?.length) return;
+    const room = MAX_PHOTOS - photos.length;
+    const picked = Array.from(files).filter((f) => f.type.startsWith("image/")).slice(0, room);
+    if (!picked.length) {
+      toast.error(room ? "Pick JPG, PNG or WebP images" : `Up to ${MAX_PHOTOS} photos`);
+      return;
+    }
+    try {
+      const shrunk = await Promise.all(picked.map((f) => shrinkPhoto(f)));
+      setPhotos((p) => [...p, ...shrunk].slice(0, MAX_PHOTOS));
+      // Photos only show on photo layouts
+      if (isTextTemplate(template)) setTemplate("auto");
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Couldn't read that photo");
+    }
+  }
+
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!topic.trim() || isGenerating) return;
+    if (!canSubmit) return;
     onGenerate({
+      ...(mode === "link" ? { sourceUrl: sourceUrl.trim() } : {}),
+      ...(photos.length ? { photos } : {}),
+      ...(template === "tweet" && displayName.trim() ? { displayName: displayName.trim() } : {}),
       topic: topic.trim(),
       tone: tone === "auto" ? "" : tone,
       style: style === "auto" ? "" : style,
@@ -310,6 +376,39 @@ export default function GeneratorForm({
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
+      {/* ── Source: a topic, or an article link ── */}
+      <div className="flex gap-1 p-1 rounded-xl bg-white/[0.04] border border-white/10 w-fit">
+        {([
+          ["topic", "Topic or outline", Type],
+          ["link", "From a link", Link2],
+        ] as const).map(([m, label, Icon]) => (
+          <button
+            key={m}
+            type="button"
+            onClick={() => setMode(m)}
+            disabled={isGenerating}
+            className={clsx(
+              "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors",
+              mode === m ? "bg-brand-600 text-white" : "text-white/50 hover:text-white/80"
+            )}
+          >
+            <Icon className="w-3.5 h-3.5" />
+            {label}
+          </button>
+        ))}
+      </div>
+
+      {mode === "link" && (
+        <input
+          type="url"
+          value={sourceUrl}
+          onChange={(e) => setSourceUrl(e.target.value)}
+          placeholder="Paste a blog post or article URL, e.g. https://example.com/my-post"
+          disabled={isGenerating}
+          className="w-full bg-white/5 border border-white/10 rounded-2xl px-4 py-3 text-white placeholder-white/25 text-sm outline-none focus:border-brand-500/60"
+        />
+      )}
+
       {/* ── Topic ── */}
       <div className="relative">
         <textarea
@@ -317,8 +416,12 @@ export default function GeneratorForm({
           value={topic}
           onChange={(e) => setTopic(e.target.value.slice(0, MAX_TOPIC))}
           maxLength={MAX_TOPIC}
-          placeholder={`Describe your topic in detail — the more context you give, the better the result.\ne.g. "The surprising history of coffee: how a banned drink changed the world" or "5 morning habits of high-performing CEOs backed by neuroscience"`}
-          rows={4}
+          placeholder={
+            mode === "link"
+              ? "Optional: what to focus on, e.g. \"just the 5 tips, for beginners\""
+              : `Describe your topic, or paste your own outline. The AI keeps your title and points.\ne.g. "The surprising history of coffee" or\n"7 AI workflows that save 10 hours: 1. hook 2. PDF → summary 3. …"`
+          }
+          rows={mode === "link" ? 2 : 4}
           disabled={isGenerating}
           className={clsx(
             "w-full bg-white/5 border border-white/10 rounded-2xl px-4 py-3.5 text-white placeholder-white/25",
@@ -342,8 +445,60 @@ export default function GeneratorForm({
         </div>
       </div>
 
+      {/* ── Own photos ── */}
+      <div className="flex flex-wrap items-center gap-2">
+        <input
+          ref={photoInput}
+          type="file"
+          accept="image/jpeg,image/png,image/webp"
+          multiple
+          hidden
+          onChange={(e) => {
+            void addPhotos(e.target.files);
+            e.target.value = "";
+          }}
+        />
+        <button
+          type="button"
+          onClick={() => photoInput.current?.click()}
+          disabled={isGenerating || photos.length >= MAX_PHOTOS}
+          className="flex items-center gap-1.5 text-xs bg-white/5 hover:bg-white/10 border border-white/10 text-white/60 hover:text-white/85 px-2.5 py-1.5 rounded-lg transition-colors disabled:opacity-40"
+          title="Use your own photos as slide backgrounds instead of AI images"
+        >
+          <ImagePlus className="w-3.5 h-3.5" />
+          {photos.length ? "Add more photos" : "Use my own photos"}
+        </button>
+        {photos.map((src, i) => (
+          <div key={i} className="relative w-10 h-10 rounded-lg overflow-hidden border border-white/15">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={src} alt={`Photo ${i + 1}`} className="w-full h-full object-cover" />
+            <button
+              type="button"
+              onClick={() => setPhotos((p) => p.filter((_, k) => k !== i))}
+              className="absolute top-0 right-0 bg-black/70 rounded-bl p-0.5"
+              aria-label={`Remove photo ${i + 1}`}
+            >
+              <X className="w-2.5 h-2.5 text-white" />
+            </button>
+          </div>
+        ))}
+        {photos.length > 0 && (
+          <span className="text-[11px] text-white/40">Used in order on your slides; repeats if there are more slides.</span>
+        )}
+      </div>
+
+      {template === "tweet" && (
+        <input
+          value={displayName}
+          onChange={(e) => setDisplayName(e.target.value.slice(0, 40))}
+          placeholder="Name shown on your tweet cards (e.g. Alex Rivera)"
+          disabled={isGenerating}
+          className="w-full bg-white/5 border border-white/10 rounded-xl px-3.5 py-2.5 text-white placeholder-white/25 text-xs outline-none focus:border-brand-500/60"
+        />
+      )}
+
       {/* ── Starters ── */}
-      {!isGenerating && (
+      {!isGenerating && mode === "topic" && (
         <div className="flex flex-wrap gap-1.5">
           <button
             type="button"
@@ -424,11 +579,11 @@ export default function GeneratorForm({
       {/* ── Submit ── */}
       <motion.button
         type="submit"
-        disabled={!topic.trim() || isGenerating}
-        whileTap={topic.trim() && !isGenerating ? { scale: 0.98 } : undefined}
+        disabled={!canSubmit}
+        whileTap={canSubmit ? { scale: 0.98 } : undefined}
         className={clsx(
           "w-full flex items-center justify-center gap-2 py-3.5 rounded-2xl font-semibold text-sm transition-colors",
-          !topic.trim() || isGenerating
+          !canSubmit
             ? "bg-white/5 text-white/30 cursor-not-allowed"
             : "bg-brand-600 hover:bg-brand-500 text-white shadow-lg shadow-brand-900/30"
         )}

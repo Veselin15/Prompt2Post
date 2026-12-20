@@ -19,6 +19,7 @@ import {
   REPURPOSE_SYSTEM,
   plannerUserPrompt,
   writerUserPrompt,
+  looksLikeOutline,
   briefUserPrompt,
   ideasUserPrompt,
   remixUserPrompt,
@@ -163,7 +164,7 @@ function validateContent(data: Record<string, unknown>): CreativeContent {
     headline: String(s.headline),
     body: String(s.body ?? ""),
     kicker: s.kicker ? String(s.kicker) : "",
-    image_prompt: String(s.image_prompt),
+    image_prompt: String(s.image_prompt ?? ""),
     text_position: (s.text_position ?? "bottom") as SlideData["text_position"],
     text_size: (s.text_size ?? "medium") as SlideData["text_size"],
   }));
@@ -271,6 +272,7 @@ export async function developBrief(
     language?: string;
     audience?: string;
     goal?: string;
+    requestedSlides?: number;
   },
   retries = 2
 ): Promise<CreativeBrief | null> {
@@ -310,10 +312,11 @@ export async function writeContent(
   textAmount: string,
   language = "",
   brief: CreativeBrief | null = null,
-  steer: { audience?: string; goal?: string; emoji?: string } = {},
+  steer: Parameters<typeof writerUserPrompt>[9] = {},
   retries = 3
 ): Promise<CreativeContent> {
   let lastError: Error | null = null;
+  const followOutline = looksLikeOutline(topic);
 
   for (let i = 0; i < retries; i++) {
     try {
@@ -328,16 +331,23 @@ export async function writeContent(
           { role: "user", content: writerUserPrompt(topic, tone, style, postType, numSlides, colorMood, textAmount, language, brief, steer) },
         ],
         response_format: { type: "json_object" },
-        // Hotter + dual penalties → more varied, less templated phrasing.
-        temperature: 0.88,
+        // Hotter + dual penalties → more varied, less templated phrasing; cooler
+        // when the user gave their own outline, so it is followed, not riffed on.
+        temperature: followOutline ? 0.6 : 0.88,
         top_p: 0.92,
         frequency_penalty: 0.35,
         presence_penalty: 0.3,
-        max_tokens: writerMaxTokens(numSlides, textAmount),
+        max_tokens: writerMaxTokens(numSlides, steer?.textCard ? "detailed" : textAmount),
       });
 
       const raw = extractJson(content) as Record<string, unknown>;
-      return validateContent(raw);
+      const result = validateContent(raw);
+      if (result.slides.length === 0) throw new Error("Writer returned no slides");
+      // Exactly the planned count, numbered in order, so the plan cap holds.
+      result.slides = result.slides
+        .slice(0, numSlides)
+        .map((slide, idx) => ({ ...slide, slide_number: idx + 1 }));
+      return result;
     } catch (err) {
       lastError = err instanceof Error ? err : new Error(String(err));
     }

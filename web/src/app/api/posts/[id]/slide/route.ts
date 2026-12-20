@@ -1,8 +1,8 @@
 import { auth } from "@clerk/nextjs/server";
 import { NextRequest, NextResponse } from "next/server";
 import { getPostById, updatePostSlides } from "@/lib/db";
-import { fetchImageBuffer, genDimensions } from "@/lib/image/pollinations";
 import { composeSlide } from "@/lib/image/compositor";
+import { renderSlide } from "@/lib/image/render-slide";
 import {
   uploadSlideImage,
   uploadSlideBackground,
@@ -10,8 +10,31 @@ import {
   rebuildZip,
 } from "@/lib/image/storage";
 import { rewriteSlideCopy } from "@/lib/ai/groq";
-import { POST_FORMATS, DEFAULT_FORMAT, resolveFormat } from "@/types";
+import { POST_FORMATS, DEFAULT_FORMAT, resolveFormat, isTextTemplate } from "@/types";
+import type { PostStructure, FormatSpec } from "@/types";
 import type { ComposeOptions } from "@/lib/image/compositor";
+
+function designOpts(
+  structure: PostStructure | undefined,
+  fmt: FormatSpec,
+  index: number,
+  total: number
+): ComposeOptions {
+  return {
+    width: fmt.width,
+    height: fmt.height,
+    template: structure?.template,
+    accentColor: structure?.accent_color,
+    handle: structure?.handle,
+    displayName: structure?.display_name,
+    textAmount: structure?.text_amount,
+    fontTheme: structure?.font_theme,
+    headlineCase: structure?.headline_case,
+    textAlign: structure?.text_align,
+    slideIndex: index,
+    slideTotal: total,
+  };
+}
 
 export const runtime = "nodejs";
 export const maxDuration = 120;
@@ -100,56 +123,37 @@ export async function POST(
       editedSlide.body = fresh.body;
     }
 
-    // ── 1. Obtain the background buffer ──────────────────────────────────────
-    let background: Buffer | null = null;
-
-    if (action === "reimage") {
-      const genDims = genDimensions(fmt.width, fmt.height);
-      const seed = Math.floor(Math.random() * 1_000_000_000);
-      background = await fetchImageBuffer(
-        editedSlide.image_prompt,
-        {
-          style: structure?.style ?? "",
-          colorMood: structure?.color_mood,
-          width: genDims.width,
-          height: genDims.height,
-        },
-        seed
-      );
-      await uploadSlideBackground(id, slideNumber, background);
-    } else {
-      // recompose: reuse the stored raw background…
-      background = await readSlideBackground(id, slideNumber);
-      // …and fall back to a fresh fetch for older posts that never stored one.
-      if (!background) {
-        const genDims = genDimensions(fmt.width, fmt.height);
-        background = await fetchImageBuffer(
-          editedSlide.image_prompt,
-          {
-            style: structure?.style ?? "",
-            colorMood: structure?.color_mood,
-            width: genDims.width,
-            height: genDims.height,
-          },
-          slideNumber
-        );
-        await uploadSlideBackground(id, slideNumber, background);
-      }
+    // ── 1+2. Background + composite, using the post's saved design ──────────
+    const total = post.slides.length;
+    const textCard = isTextTemplate(structure?.template);
+    let stored: Buffer | null = null;
+    if (!textCard && action !== "reimage") {
+      // Recompose reuses the stored raw background. Card-fallback slides have
+      // none and stay cards; older posts without one fetch a fresh image.
+      stored = await readSlideBackground(id, slideNumber);
     }
-
-    // ── 2. Composite text using the post's saved design ──────────────────────
-    const composeOpts: ComposeOptions = {
-      width: fmt.width,
-      height: fmt.height,
-      template: structure?.template,
-      accentColor: structure?.accent_color,
-      handle: structure?.handle,
-      textAmount: structure?.text_amount,
-      fontTheme: structure?.font_theme,
-      headlineCase: structure?.headline_case,
-      textAlign: structure?.text_align,
-    };
-    const finalBuf = await composeSlide(background, editedSlide, composeOpts);
+    const keepCard = !textCard && action !== "reimage" && !stored && !!editedSlide.card_style;
+    const rendered = keepCard
+      ? {
+          image: await composeSlide(Buffer.alloc(0), editedSlide, designOpts(structure, fmt, index, total)),
+          background: null,
+          slide: editedSlide,
+        }
+      : await renderSlide({
+          slide: editedSlide,
+          structure: structure ?? ({} as PostStructure),
+          fmt,
+          index,
+          total,
+          seed: action === "reimage" ? Math.floor(Math.random() * 1_000_000_000) : slideNumber,
+          storedBackground: stored,
+        });
+    if (rendered.background && rendered.background !== stored) {
+      await uploadSlideBackground(id, slideNumber, rendered.background);
+    }
+    const finalBuf = rendered.image;
+    Object.assign(editedSlide, rendered.slide);
+    if (!rendered.slide.card_style) delete editedSlide.card_style;
     const imageUrl = await uploadSlideImage(id, slideNumber, finalBuf);
 
     // ── 3. Persist the updated slide (overwrites file in place) ──────────────

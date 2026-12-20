@@ -1,8 +1,7 @@
 import { NextRequest } from "next/server";
 import { randomUUID } from "crypto";
 import { planStructure, writeContent } from "@/lib/ai/groq";
-import { fetchImageBuffer, genDimensions } from "@/lib/image/pollinations";
-import { composeSlide } from "@/lib/image/compositor";
+import { renderSlide } from "@/lib/image/render-slide";
 import { composeOutroSlide } from "@/lib/image/outro";
 import { uploadSlideImage, pruneDemoFiles } from "@/lib/image/storage";
 import { rateLimit, refundRateLimit, clientIp } from "@/lib/rate-limit";
@@ -128,7 +127,6 @@ export async function POST(req: NextRequest) {
       await send({ type: "content", content: contentMeta, progress: 34 });
 
       const fmt = POST_FORMATS[DEMO_FORMAT];
-      const genDims = genDimensions(fmt.width, fmt.height);
       const displayTotal = rawSlides.length + 1; // + the branded outro
       const composed: SlideData[] = [];
 
@@ -139,31 +137,19 @@ export async function POST(req: NextRequest) {
           progress: 36 + i * 26,
         });
 
-        const rawBuf = await fetchImageBuffer(
-          rawSlides[i].image_prompt,
-          {
-            style: structure.style,
-            colorMood: structure.color_mood,
-            width: genDims.width,
-            height: genDims.height,
-          },
-          i + 1
-        );
         // Raw backgrounds are only needed for re-compositing later, which the
         // demo can't do — so we skip storing them and halve the disk written.
-        const finalBuf = await composeSlide(rawBuf, rawSlides[i], {
-          width: fmt.width,
-          height: fmt.height,
-          template: "classic",
-          accentColor: structure.accent_color,
-          textAmount: structure.text_amount,
-          fontTheme: structure.font_theme,
-          headlineCase: structure.headline_case,
-          textAlign: structure.text_align,
+        const rendered = await renderSlide({
+          slide: rawSlides[i],
+          structure,
+          fmt,
+          index: i,
+          total: displayTotal,
+          seed: Math.floor(Math.random() * 1_000_000_000),
         });
-
+        const finalBuf = rendered.image;
         const imageUrl = await uploadSlideImage(demoId, i + 1, finalBuf);
-        const slide: SlideData = { ...rawSlides[i], image_url: imageUrl };
+        const slide: SlideData = { ...rendered.slide, image_url: imageUrl };
         composed.push(slide);
         await send({
           type: "slide",

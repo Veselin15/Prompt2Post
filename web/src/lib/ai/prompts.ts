@@ -77,7 +77,7 @@ Respond with valid JSON only — no markdown, no commentary.
   "social_caption": "<70-100 words: open with the single most surprising fact, 2 supporting lines that add specifics, one concrete CTA. 1-2 emojis max.>",
   "slides": [{
     "slide_number": 1,
-    "kicker": "<1-3 words: Fact 01, Step 2, The Twist — '' only for pure quotes>",
+    "kicker": "<1-3 words naming this slide's role: Step 2, The Catch, Myth, Tool #3 — '' on the cover and pure quotes>",
     "headline": "<2-5 words MAX, punchy fragment — renders HUGE on image>",
     "body": "<per TEXT AMOUNT in user message>",
     "image_prompt": "<20-40 words, see IMAGE PROMPTS rules below>",
@@ -85,6 +85,11 @@ Respond with valid JSON only — no markdown, no commentary.
     "text_size": "<large|medium|small>"
   }]
 }
+
+THE USER'S OWN PLAN WINS (check this first):
+  • If the TOPIC contains the user's own title, slide-by-slide outline, numbered points, or exact wording, that IS the post. The cover headline is THEIR title (trim only if it is over 8 words), and the content slides follow THEIR points in THEIR order, using their terms and examples. Never swap in your own angle, title, or list.
+  • If they outlined more points than there are slides, merge neighbouring points so every one of them still appears; never silently drop points.
+  • Your job with an outline is to sharpen it — tighter headlines, a concrete detail per slide — not to replace it. Fill in only what they left open.
 
 SLIDE ROLES (this defines the carousel structure — follow exactly):
   • Slide 1 is the COVER — a title card, NOT a content slide. headline = the post's title / big idea, rendered HUGE. body = ONE short hook/subtitle line (≤ 10 words) that sparks curiosity and promises the payoff — a teaser, NEVER a fact, stat, step, or tip. kicker = "". The cover's only job is to earn the swipe; ALL substance lives on later slides. This single hook line is shown even when TEXT AMOUNT is minimal.
@@ -105,7 +110,7 @@ BODY (follow TEXT AMOUNT in the user message EXACTLY):
   balanced → one fact-rich line (10-14 words) with a stat or named detail.
   detailed → 2-3 dense sentences (25-38 words) with a real mechanism or data point. Expand the headline, never restate it. Zero padding.
 
-KICKER: 1-3 words — "Fact 01", "Step 2", "The Catch". Use "" for pure quote slides.
+KICKER: 1-3 words that name the slide's role in THIS post — "Step 2", "The Catch", "Myth", "Tool #3", "Day 30". Never generic numbering like "Fact 01" unless the post literally is a numbered list of facts. Use "" on the cover and on pure quote slides.
 
 IMAGE PROMPTS — you are the art director (20-40 words each):
   • Describe ONE real, photographable scene built around a concrete real subject or object — a thing you could physically touch and photograph, not a concept.
@@ -116,6 +121,37 @@ IMAGE PROMPTS — you are the art director (20-40 words each):
   • NEVER put text, letters, numbers, words, captions, logos, signage, screens, or UI in the scene — the design layer adds all text afterward.
 
 ARC: slide 1 = the COVER (title + curiosity hook, no facts), slides 2…N = escalating depth using the strongest facts, final slide = a memorable closer or one clean CTA. (For a 1-slide post, that single slide leads with the biggest surprise.)`;
+
+/**
+ * True when the topic reads like the user's own plan (a title plus a list or a
+ * slide-by-slide outline) rather than a one-line subject.
+ */
+export function looksLikeOutline(topic: string): boolean {
+  const lines = topic.split(/\n+/).map((l) => l.trim()).filter(Boolean);
+  if (/\bslides?\s*\d|\b\d+\s*[-–]?\s*slides?\b/i.test(topic)) return true;
+  const listItems = lines.filter((l) => /^(\d+[.)\]:-]|[-•*–])\s+/.test(l)).length;
+  if (listItems >= 2) return true;
+  // "1. hook 2. PDF→summary 3. …" pasted on one line
+  return (topic.match(/(?:^|\s)\d+[.)]\s+\S/g) ?? []).length >= 3;
+}
+
+/** Steering line for an outline that has to fit fewer slides than it asked for. */
+export function outlineNote(topic: string, numSlides: number, requestedSlides?: number): string {
+  if (!looksLikeOutline(topic)) return "";
+  const fit =
+    requestedSlides && requestedSlides > numSlides
+      ? ` The user planned ${requestedSlides} slides but this post has ${numSlides}: keep their title and fit ALL of their points into ${numSlides} slides by merging neighbouring points.`
+      : "";
+  return `\nUSER OUTLINE DETECTED: the topic below is the user's own plan. Use their title as the cover headline and follow their points in order.${fit}\n`;
+}
+
+/** Extra rules when slides render as text cards (tweet, notebook, numbers, magazine). */
+const TEXT_CARD_RULE = `
+TEXT-CARD STYLE (mandatory): these slides are designed text posts with NO photo, so the words carry everything.
+  • headline: 4-12 words, a complete thought that reads well on its own (cover may stay short and punchy).
+  • body: 1-3 short sentences (15-40 words) with the concrete detail, even if TEXT AMOUNT says less. Cover body stays one hook line.
+  • Write like a person posting, not a brochure: direct "you", plain words, rhythm.
+  • image_prompt: write "" for every slide.`;
 
 export function plannerUserPrompt(
   topic: string,
@@ -160,7 +196,7 @@ const GOAL_GUIDE: Record<string, { brief: string; closer: string }> = {
 const EMOJI_GUIDE: Record<string, string> = {
   none: "EMOJI: use NO emojis anywhere — not in headlines, kickers, hook, hashtags, or the caption. Keep it clean and serious.",
   minimal: "EMOJI: at most 1–2 tasteful emojis, and ONLY in the social_caption. Never in headlines or kickers.",
-  expressive: "EMOJI: use emojis with personality — a few across the social_caption and, where it truly fits, one in a kicker. Never in headlines. Stay tasteful, never spammy.",
+  expressive: "EMOJI: use emojis with personality across the social_caption and hook. Never in headlines, kickers or body (slide text renders in a font with no emoji). Stay tasteful, never spammy.",
 };
 
 /** Audience + goal steering shared by the brief and the writer. Empty when neither is set. */
@@ -186,6 +222,7 @@ export function briefUserPrompt(
     language?: string;
     audience?: string;
     goal?: string;
+    requestedSlides?: number;
   }
 ): string {
   const languageRule = opts.language
@@ -193,8 +230,9 @@ export function briefUserPrompt(
     : "";
   const steering = audienceGoalLines(opts.audience, opts.goal);
   const steeringBlock = steering.length ? `\n${steering.join("\n")}` : "";
+  const outline = outlineNote(topic, opts.numSlides, opts.requestedSlides);
   return `TOPIC: ${topic}
-Tone: ${opts.tone} | Style: ${opts.style} | Slides: ${opts.numSlides} | Palette: ${opts.colorMood}${languageRule}${steeringBlock}
+Tone: ${opts.tone} | Style: ${opts.style} | Slides: ${opts.numSlides} | Palette: ${opts.colorMood}${languageRule}${steeringBlock}${outline}
 
 Produce the creative brief. The "arc" array must contain exactly ${opts.numSlides} beats — one per slide.`;
 }
@@ -246,7 +284,14 @@ export function writerUserPrompt(
   textAmount: string,
   language?: string,
   brief?: Parameters<typeof briefBlock>[0] | null,
-  steer?: { audience?: string; goal?: string; emoji?: string }
+  steer?: {
+    audience?: string;
+    goal?: string;
+    emoji?: string;
+    textCard?: boolean;
+    requestedSlides?: number;
+    fromArticle?: boolean;
+  }
 ): string {
   const amountGuide = TEXT_AMOUNT_GUIDE[textAmount] ?? TEXT_AMOUNT_GUIDE.balanced;
   const languageRule = language
@@ -267,13 +312,21 @@ export function writerUserPrompt(
     numSlides > 1
       ? `Slide 1 is the COVER (title headline + one short curiosity hook line, NO facts); slides 2-${numSlides} carry the real content (one specific fact/step/tip each); on slide ${numSlides}, ${closerRule}`
       : `This single slide is a complete standalone post — lead with the biggest surprise; ${closerRule}`;
+  const outline = outlineNote(topic, numSlides, steer?.requestedSlides);
+  const articleRule = steer?.fromArticle
+    ? `\nSOURCE ARTICLE: the topic is an article the user wants turned into a carousel. Every fact must come from the article text; do not add facts it does not contain. Credit nothing and add no links on the slides.\n`
+    : "";
+  const cardRule = steer?.textCard ? `\n${TEXT_CARD_RULE}\n` : "";
+  const imageRule = steer?.textCard
+    ? ""
+    : ` Every image_prompt must use the "${colorMood}" palette and stay inside ONE consistent visual world.`;
   return `TOPIC: ${topic}
 Tone: ${tone} | Style: ${style} | Type: ${postType} | Slides: ${numSlides} | Palette: ${colorMood}
-${languageRule}${briefSection}${steerSection}
+${outline}${articleRule}${languageRule}${briefSection}${steerSection}
 TEXT AMOUNT (mandatory, applies to CONTENT slides):
 ${amountGuide}
-
-Write all ${numSlides} slides. ${structureRule} Use real, specific facts on the content slides — never vague claims. Every image_prompt must use the "${colorMood}" palette and stay inside ONE consistent visual world.`;
+${cardRule}
+Write exactly ${numSlides} slides. ${structureRule} Use real, specific facts on the content slides — never vague claims.${imageRule}`;
 }
 
 // ── Idea Studio — niche → ready-to-generate content ideas ─────────────────────────

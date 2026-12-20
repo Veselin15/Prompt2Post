@@ -28,7 +28,7 @@ import {
   type PlanLimits,
 } from "@/types";
 
-const TEMPLATE_OPTIONS = ["auto", "classic", "banner", "quote", "minimal"] as const;
+const TEMPLATE_OPTIONS = ["auto", "classic", "banner", "quote", "minimal", "tweet", "notebook", "numbers", "magazine"] as const;
 
 interface Props {
   planKey: Plan;

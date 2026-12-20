@@ -1,8 +1,8 @@
 import { auth } from "@clerk/nextjs/server";
 import { NextRequest } from "next/server";
 import { planStructure, developBrief, writeContent } from "@/lib/ai/groq";
-import { fetchImageBuffer, genDimensions } from "@/lib/image/pollinations";
-import { composeSlide } from "@/lib/image/compositor";
+import { renderSlide, decodePhoto } from "@/lib/image/render-slide";
+import { fetchArticle, articleTopic } from "@/lib/article";
 import { composeOutroSlide } from "@/lib/image/outro";
 import { uploadSlideImage, uploadSlideBackground, uploadZip, deletePostFiles } from "@/lib/image/storage";
 import {
@@ -29,6 +29,7 @@ import {
   resolveAudience,
   resolveGoal,
   resolveEmoji,
+  isTextTemplate,
 } from "@/types";
 import type { GenerateEvent, SlideData } from "@/types";
 
@@ -51,9 +52,10 @@ export async function POST(req: NextRequest) {
   const {
     topic, tone, style, numSlides, format, template, accentColor, handle,
     textAmount, fontTheme, headlineCase, textAlign, language,
-    audience, goal, emoji,
+    audience, goal, emoji, sourceUrl, photos, displayName,
   } = await req.json();
-  if (!topic?.trim()) {
+  const wantsArticle = typeof sourceUrl === "string" && sourceUrl.trim().length > 0;
+  if (!topic?.trim() && !wantsArticle) {
     return new Response(sse({ type: "error", error: "Topic is required" }), {
       status: 400,
       headers: { "Content-Type": "text/event-stream" },
@@ -93,8 +95,33 @@ export async function POST(req: NextRequest) {
         return;
       }
 
-      const clampedSlides = numSlides
-        ? Math.min(Number(numSlides), limits.max_slides)
+      // ── 1b. Inputs: article link and own photos ───────────────────────────
+      let aiTopic: string = String(topic ?? "").trim();
+      let dbTopic = aiTopic;
+      let articleUrl = "";
+      if (wantsArticle) {
+        await send({ type: "status", message: "Reading the article…", progress: 4 });
+        const article = await fetchArticle(String(sourceUrl).slice(0, 2000));
+        aiTopic = articleTopic(article, aiTopic);
+        dbTopic = (article.title || article.url).slice(0, 300);
+        articleUrl = article.url;
+      }
+
+      const ownPhotos: Buffer[] = [];
+      if (Array.isArray(photos)) {
+        for (const p of photos.slice(0, 10)) {
+          const buf = await decodePhoto(p);
+          if (buf) ownPhotos.push(buf);
+        }
+        if (photos.length && !ownPhotos.length) {
+          await send({ type: "error", error: "Couldn't read your photos. Use JPG, PNG or WebP images at least 200px wide." });
+          return;
+        }
+      }
+
+      const requestedSlides = numSlides ? Math.max(1, Math.min(10, Number(numSlides) || 1)) : undefined;
+      const clampedSlides = requestedSlides
+        ? Math.min(requestedSlides, limits.max_slides)
         : undefined;
 
       // Gate format/template hints: only forward them to the planner if the
@@ -108,7 +135,7 @@ export async function POST(req: NextRequest) {
 
       // ── 2. Plan structure ─────────────────────────────────────────────────
       await send({ type: "status", message: "AI is planning your post structure…", progress: 8 });
-      const structure = await planStructure(topic, {
+      const structure = await planStructure(aiTopic, {
         tone,
         style,
         numSlides: clampedSlides,
@@ -119,11 +146,31 @@ export async function POST(req: NextRequest) {
       // Hard-gate: even if the AI picked a gated value, clamp to plan limits.
       if (!limits.formats.includes(structure.format)) structure.format = DEFAULT_FORMAT;
       if (!limits.templates.includes(structure.template)) structure.template = "classic";
+      // Own photos need a photo template: a text-card style would hide them.
+      if (ownPhotos.length && isTextTemplate(structure.template)) structure.template = "classic";
+
+      // The plan's slide cap applies however the count was chosen (slider,
+      // or "make a 9-slide carousel" in the topic). Say so instead of silently
+      // cutting, and have the writer fit the user's whole outline.
+      const askedFor = Math.max(requestedSlides ?? 0, structure.num_slides);
+      if (structure.num_slides > limits.max_slides) structure.num_slides = limits.max_slides;
+      if (askedFor > limits.max_slides) {
+        structure.requested_slides = askedFor;
+        await send({
+          type: "status",
+          message: `${limits.label} plan makes up to ${limits.max_slides} slides, so your ${askedFor}-slide idea is condensed into ${limits.max_slides}. Upgrade to Pro for up to 10.`,
+          progress: 14,
+        });
+      }
+      if (articleUrl) structure.source_url = articleUrl;
+      if (ownPhotos.length) structure.own_photos = ownPhotos.length;
 
       // User customisations (not LLM-decided) — applied on top of the plan,
       // but only when the plan allows the requested feature.
       structure.accent_color = resolveAccent(accentColor);
       structure.handle = limits.watermark ? resolveHandle(handle) : "";
+      // Tweet cards show a name; it's part of the card design, so every plan gets it.
+      structure.display_name = typeof displayName === "string" ? displayName.trim().slice(0, 40) : "";
       structure.text_amount = limits.text_amounts.includes(resolveTextAmount(textAmount))
         ? resolveTextAmount(textAmount)
         : "balanced";
@@ -148,7 +195,8 @@ export async function POST(req: NextRequest) {
       // cohesive visual world. Grounds the writer for sharper copy + better,
       // more consistent imagery. Resilient — returns null if it can't run.
       await send({ type: "status", message: "AI is researching the sharpest angle…", progress: 18 });
-      const brief = await developBrief(topic, {
+      const textCard = isTextTemplate(structure.template);
+      const brief = await developBrief(aiTopic, {
         tone: structure.tone,
         style: structure.style,
         numSlides: structure.num_slides,
@@ -156,12 +204,13 @@ export async function POST(req: NextRequest) {
         language: resolveLanguage(language),
         audience: steerAudience,
         goal: steerGoal,
+        requestedSlides: structure.requested_slides,
       });
 
       // ── 3b. Write creative content ────────────────────────────────────────
       await send({ type: "status", message: "AI is writing creative content…", progress: 24 });
       const content = await writeContent(
-        topic,
+        aiTopic,
         structure.tone,
         structure.style,
         structure.post_type,
@@ -170,7 +219,14 @@ export async function POST(req: NextRequest) {
         structure.text_amount,
         resolveLanguage(language),
         brief,
-        { audience: steerAudience, goal: steerGoal, emoji: steerEmoji }
+        {
+          audience: steerAudience,
+          goal: steerGoal,
+          emoji: steerEmoji,
+          textCard,
+          requestedSlides: structure.requested_slides,
+          fromArticle: !!articleUrl,
+        }
       );
       const { slides: rawSlides, ...contentMeta } = content;
       await send({ type: "content", content: contentMeta, progress: 32 });
@@ -178,7 +234,7 @@ export async function POST(req: NextRequest) {
       // ── 4. Create DB record early so we have a post ID ───────────────────
       const post = await createPost({
         user_id: userId,
-        topic,
+        topic: dbTopic,
         tone: structure.tone,
         style: structure.style,
         post_type: structure.post_type,
@@ -203,7 +259,6 @@ export async function POST(req: NextRequest) {
       const imageBuffers: { name: string; data: Buffer }[] = new Array(total);
 
       const fmt = POST_FORMATS[structure.format] ?? POST_FORMATS[DEFAULT_FORMAT];
-      const genDims = genDimensions(fmt.width, fmt.height);
 
       const progressBase = 34;
       const progressPerSlide = 56 / total;
@@ -212,41 +267,29 @@ export async function POST(req: NextRequest) {
       const processSlide = async (slide: SlideData, i: number) => {
         await send({
           type: "status",
-          message: `Generating image ${i + 1}/${total}…`,
+          message: textCard ? `Designing slide ${i + 1}/${total}…` : `Generating image ${i + 1}/${total}…`,
           progress: Math.round(progressBase + i * progressPerSlide),
         });
 
-        const rawBuf = await fetchImageBuffer(
-          slide.image_prompt,
-          {
-            style: structure.style,
-            colorMood: structure.color_mood,
-            width: genDims.width,
-            height: genDims.height,
-          },
-          i + 1
-        );
-
-        // Keep the raw AI background so the user can later re-edit this slide's
-        // copy and re-composite without spending another image generation.
-        await uploadSlideBackground(post.id, i + 1, rawBuf);
-
-        const finalBuf = await composeSlide(rawBuf, slide, {
-          width: fmt.width,
-          height: fmt.height,
-          template: structure.template,
-          accentColor: structure.accent_color,
-          handle: structure.handle,
-          textAmount: structure.text_amount,
-          fontTheme: structure.font_theme,
-          headlineCase: structure.headline_case,
-          textAlign: structure.text_align,
+        const rendered = await renderSlide({
+          slide,
+          structure,
+          fmt,
+          index: i,
+          total: displayTotal,
+          seed: Math.floor(Math.random() * 1_000_000_000),
+          ownPhoto: ownPhotos.length ? ownPhotos[i % ownPhotos.length] : null,
         });
 
+        // Keep the raw background so the user can later re-edit this slide's
+        // copy and re-composite without spending another image generation.
+        if (rendered.background) await uploadSlideBackground(post.id, i + 1, rendered.background);
+
+        const finalBuf = rendered.image;
         const imageUrl = await uploadSlideImage(post.id, i + 1, finalBuf);
         imageBuffers[i] = { name: `slide_${String(i + 1).padStart(2, "0")}.jpg`, data: finalBuf };
 
-        const composedSlide: SlideData = { ...slide, image_url: imageUrl };
+        const composedSlide: SlideData = { ...rendered.slide, image_url: imageUrl };
         composedSlides[i] = composedSlide;
 
         await send({

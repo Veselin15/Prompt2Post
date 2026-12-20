@@ -19,17 +19,44 @@ export function capHeight(font: Font, size: number): number {
   return (font.ascender / font.unitsPerEm) * size * 0.72;
 }
 
+/**
+ * Splits text into wrappable units: words, but each CJK character on its own
+ * (Japanese has no spaces), and any single word wider than a line into chunks.
+ */
+function units(font: Font, text: string, size: number, maxWidth: number): string[] {
+  const out: string[] = [];
+  for (const word of text.split(/\s+/).filter(Boolean)) {
+    if (/[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(word)) {
+      out.push(...[...word].map((ch) => "\u0000" + ch));
+      continue;
+    }
+    if (lineWidth(font, word, size) <= maxWidth) { out.push(word); continue; }
+    let chunk = "";
+    for (const ch of word) {
+      if (chunk && lineWidth(font, chunk + ch, size) > maxWidth) { out.push(chunk); chunk = ""; }
+      chunk += ch;
+    }
+    if (chunk) out.push(chunk);
+  }
+  return out;
+}
+
 /** Greedy word wrap using real glyph metrics. */
 export function wrap(font: Font, text: string, size: number, maxWidth: number): string[] {
-  const words = text.split(/\s+/).filter(Boolean);
+  const parts = units(font, text, size, maxWidth);
   const lines: string[] = [];
   let current = "";
-  for (const word of words) {
-    const test = current ? `${current} ${word}` : word;
-    if (lineWidth(font, test, size) <= maxWidth) current = test;
+  for (const part of parts) {
+    // \u0000 marks a CJK character: joined without a space
+    const glue = part.startsWith("\u0000") ? "" : " ";
+    const piece = part.replace("\u0000", "");
+    const test = current ? `${current}${glue}${piece}` : piece;
+    // Closing punctuation never starts a line (Japanese kinsoku rule)
+    const noBreak = /^[。、，．！？」』）】〉》ー・]$/.test(piece);
+    if (lineWidth(font, test, size) <= maxWidth || (noBreak && current)) current = test;
     else {
       if (current) lines.push(current);
-      current = word;
+      current = piece;
     }
   }
   if (current) lines.push(current);

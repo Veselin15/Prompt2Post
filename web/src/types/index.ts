@@ -30,7 +30,10 @@ export function resolveFormat(value: unknown): PostFormat {
 
 // ── Overlay template (the on-image text treatment) ───────────────────────────────
 
-export type OverlayTemplate = "classic" | "banner" | "quote" | "minimal";
+export type OverlayTemplate =
+  | "classic" | "banner" | "quote" | "minimal"
+  // Text-first styles: designed cards with no AI photo (instant, no image cost)
+  | "tweet" | "notebook" | "numbers" | "magazine";
 
 export interface TemplateSpec {
   label: string;
@@ -42,13 +45,25 @@ export const OVERLAY_TEMPLATES: Record<OverlayTemplate, TemplateSpec> = {
   banner: { label: "Banner", hint: "Solid card, magazine style" },
   quote: { label: "Quote", hint: "Centered quote with accent marks" },
   minimal: { label: "Minimal", hint: "Just text + soft shadow" },
+  tweet: { label: "Tweet", hint: "Text post styled like a tweet — no photo" },
+  notebook: { label: "Notebook", hint: "Ruled paper with highlighter accents — no photo" },
+  numbers: { label: "Big numbers", hint: "Giant step numbers on a dark card — no photo" },
+  magazine: { label: "Magazine", hint: "Serif editorial page — no photo" },
 };
+
+/** Styles rendered as designed text cards: they skip AI image generation. */
+export const TEXT_TEMPLATES: OverlayTemplate[] = ["tweet", "notebook", "numbers", "magazine"];
+export const IMAGE_TEMPLATES: OverlayTemplate[] = ["classic", "banner", "quote", "minimal"];
+
+export function isTextTemplate(t: unknown): boolean {
+  return TEXT_TEMPLATES.includes(t as OverlayTemplate);
+}
 
 export const DEFAULT_TEMPLATE: OverlayTemplate = "classic";
 
 export function resolveTemplate(value: unknown): OverlayTemplate {
-  return value === "classic" || value === "banner" || value === "quote" || value === "minimal"
-    ? value
+  return typeof value === "string" && value in OVERLAY_TEMPLATES
+    ? (value as OverlayTemplate)
     : DEFAULT_TEMPLATE;
 }
 
@@ -253,6 +268,10 @@ export interface SlideData {
   text_size: "small" | "medium" | "large";
   image_url?: string;   // Supabase Storage URL after generation
   is_outro?: boolean;   // branded closing slide — not user copy, not editable
+  /** Drawn as this text-card style because no background image was available. */
+  card_style?: OverlayTemplate;
+  /** Background is the user's own uploaded photo. */
+  own_photo?: boolean;
 }
 
 export interface PostStructure {
@@ -273,6 +292,14 @@ export interface PostStructure {
   audience?: string;
   goal?: Goal;
   emoji?: EmojiLevel;
+  /** Name shown on tweet-style cards (falls back to the handle). */
+  display_name?: string;
+  /** Article the post was built from ("Link → carousel"), for reference. */
+  source_url?: string;
+  /** Slides whose background is the user's own uploaded photo (1-based). */
+  own_photos?: number;
+  /** Slide count the user asked for when the plan capped it lower. */
+  requested_slides?: number;
 }
 
 /** Cross-platform versions of a post, generated on demand and stored in content JSONB. */
@@ -374,7 +401,7 @@ export const PLAN_LIMITS: Record<Plan, {
     priority: false,
     label: "Free",
     price_monthly: 0,
-    templates: ["classic"],
+    templates: ["classic", "tweet", "notebook"],
     formats: ["square", "portrait"],
     font_themes: ["modern"],
     text_amounts: ["minimal", "balanced"],
@@ -390,7 +417,7 @@ export const PLAN_LIMITS: Record<Plan, {
     priority: false,
     label: "Pro",
     price_monthly: 9,
-    templates: ["classic", "banner", "quote", "minimal"],
+    templates: ["classic", "banner", "quote", "minimal", "tweet", "notebook", "numbers", "magazine"],
     formats: ["square", "portrait", "story", "wide"],
     font_themes: ["modern", "editorial"],
     text_amounts: ["minimal", "balanced", "detailed"],
@@ -406,7 +433,7 @@ export const PLAN_LIMITS: Record<Plan, {
     priority: true,
     label: "Creator",
     price_monthly: 29,
-    templates: ["classic", "banner", "quote", "minimal"],
+    templates: ["classic", "banner", "quote", "minimal", "tweet", "notebook", "numbers", "magazine"],
     formats: ["square", "portrait", "story", "wide"],
     font_themes: ["modern", "editorial"],
     text_amounts: ["minimal", "balanced", "detailed"],

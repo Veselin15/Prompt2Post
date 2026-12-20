@@ -83,12 +83,20 @@ const ATTEMPT_TIMEOUTS = [35_000, 45_000, 55_000, 60_000, 65_000];
 // Delays between retries (ms).
 const RETRY_DELAYS     = [0, 3_000, 6_000, 10_000, 15_000];
 
-export async function fetchImageBuffer(
+// Pollinations is prepaid: once the balance is empty every call 402s. Skip it
+// for a while instead of burning a request (and retries) per slide.
+let pollinationsOutUntil = 0;
+const POLLINATIONS_COOLDOWN = 10 * 60 * 1000;
+
+export type ImageSource = "pollinations" | "cloudflare" | "placeholder";
+
+async function fetchPollinations(
   prompt: string,
   opts: ImageOptions,
   seed: number,
-  retries = 5
-): Promise<Buffer> {
+  retries: number
+): Promise<Buffer | null> {
+  if (Date.now() < pollinationsOutUntil) return null;
   let lastError: Error | null = null;
 
   for (let attempt = 0; attempt < retries; attempt++) {
@@ -109,7 +117,11 @@ export async function fetchImageBuffer(
       const res = await fetch(url, { signal: controller.signal });
       clearTimeout(timer);
 
-      if (res.status === 401 || res.status === 402) break; // balance exhausted
+      if (res.status === 401 || res.status === 402) {
+        pollinationsOutUntil = Date.now() + POLLINATIONS_COOLDOWN;
+        console.warn(`[pollinations] HTTP ${res.status} (balance/auth), pausing it for 10 min`);
+        return null;
+      }
       if (!res.ok) {
         lastError = new Error(`HTTP ${res.status}`);
         continue;
@@ -132,12 +144,95 @@ export async function fetchImageBuffer(
       console.warn(`[pollinations] attempt ${attempt + 1}/${retries} failed: ${lastError.message}`);
     }
   }
+  console.warn(`[pollinations] all ${retries} attempts failed (${lastError?.message})`);
+  return null;
+}
 
-  // All attempts exhausted — fall back to a gradient placeholder so generation
-  // never hard-fails. The compositor warning in the final output makes it
-  // clear which slides used the fallback.
-  console.warn(`[pollinations] all ${retries} attempts failed (${lastError?.message}), using gradient placeholder`);
-  return generateGradientBuffer(opts.style, seed, opts.width ?? 1080, opts.height ?? 1080);
+/**
+ * Free fallback: Cloudflare Workers AI (FLUX.1 schnell) on the account's daily
+ * free allowance. Needs CLOUDFLARE_ACCOUNT_ID + CLOUDFLARE_AI_TOKEN (a token
+ * with the "Workers AI" permission). Output is 1024x1024; the compositor
+ * crops it to the post's aspect ratio.
+ */
+async function fetchCloudflare(prompt: string, opts: ImageOptions, seed: number): Promise<Buffer | null> {
+  const account = process.env.CLOUDFLARE_ACCOUNT_ID;
+  const token = process.env.CLOUDFLARE_AI_TOKEN;
+  if (!account || !token) return null;
+  const model = process.env.CLOUDFLARE_AI_MODEL ?? "@cf/black-forest-labs/flux-1-schnell";
+  // Schnell takes up to 2048 chars and ignores negative prompts less than Pollinations does
+  const full = composePrompt(prompt, opts).slice(0, 2000);
+
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(new Error("Fetch timeout")), 60_000);
+    try {
+      const res = await fetch(
+        `https://api.cloudflare.com/client/v4/accounts/${account}/ai/run/${model}`,
+        {
+          method: "POST",
+          headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+          body: JSON.stringify({ prompt: full, steps: 8, seed: (seed * 7919 + attempt) % 2_147_483_647 }),
+          signal: controller.signal,
+        }
+      );
+      clearTimeout(timer);
+      if (!res.ok) {
+        const text = (await res.text()).slice(0, 200);
+        console.warn(`[cloudflare-ai] HTTP ${res.status}: ${text}`);
+        // 429 = daily free allowance used up; 401/403 = bad token. Neither recovers on retry.
+        if ([401, 403, 429].includes(res.status)) return null;
+        continue;
+      }
+      const ct = res.headers.get("content-type") ?? "";
+      let buf: Buffer;
+      if (ct.includes("image")) {
+        buf = Buffer.from(await res.arrayBuffer());
+      } else {
+        const data = (await res.json()) as { result?: { image?: string } };
+        if (!data.result?.image) continue;
+        buf = Buffer.from(data.result.image, "base64");
+      }
+      if (buf.byteLength < 15_000) continue;
+      return buf;
+    } catch (err) {
+      clearTimeout(timer);
+      console.warn(`[cloudflare-ai] attempt ${attempt + 1} failed: ${err instanceof Error ? err.message : err}`);
+    }
+  }
+  return null;
+}
+
+/**
+ * Background image for a slide: Pollinations first, then the free Cloudflare
+ * fallback, then a placeholder. `source` tells the caller which one it got, so a
+ * placeholder slide can be drawn as a designed text card instead of a bare
+ * gradient.
+ */
+export async function fetchImage(
+  prompt: string,
+  opts: ImageOptions,
+  seed: number,
+  retries = 5
+): Promise<{ buffer: Buffer; source: ImageSource }> {
+  const fromPollinations = await fetchPollinations(prompt, opts, seed, retries);
+  if (fromPollinations) return { buffer: fromPollinations, source: "pollinations" };
+  const fromCloudflare = await fetchCloudflare(prompt, opts, seed);
+  if (fromCloudflare) return { buffer: fromCloudflare, source: "cloudflare" };
+  console.warn("[images] no provider produced an image, using placeholder");
+  return {
+    buffer: await generateGradientBuffer(opts.style, seed, opts.width ?? 1080, opts.height ?? 1080),
+    source: "placeholder",
+  };
+}
+
+/** Back-compatible wrapper: just the bytes. */
+export async function fetchImageBuffer(
+  prompt: string,
+  opts: ImageOptions,
+  seed: number,
+  retries = 5
+): Promise<Buffer> {
+  return (await fetchImage(prompt, opts, seed, retries)).buffer;
 }
 
 async function generateGradientBuffer(

@@ -5,6 +5,7 @@ import {
   POST_FORMATS,
   resolveFormat,
   resolveTemplate,
+  isTextTemplate,
   type PostFormat,
   type OverlayTemplate,
   type FontTheme,
@@ -32,7 +33,86 @@ function sampleHeadline(topic: string): string {
   return words.charAt(0).toUpperCase() + words.slice(1);
 }
 
+/** Approximate CSS rendition of the text-card styles (the real ones are drawn server-side). */
+const CARD_LOOK: Record<string, { bg: string; ink: string; sub: string; serif?: boolean }> = {
+  tweet: { bg: "#ffffff", ink: "#0f1419", sub: "#536471" },
+  notebook: { bg: "#fbf8f1", ink: "#1d1b26", sub: "#3b3847" },
+  numbers: { bg: "#0d0c14", ink: "#ffffff", sub: "#c9c6d8" },
+  magazine: { bg: "#f3eee4", ink: "#1b1a17", sub: "#3d3a33", serif: true },
+};
+
+function TextCardPreview({ design, template }: { design: DesignState; template: OverlayTemplate }) {
+  const fmt = POST_FORMATS[design.format === "auto" ? "portrait" : resolveFormat(design.format)];
+  const look = CARD_LOOK[template];
+  const accent = design.accent;
+  const handle = design.handle.trim() ? `@${design.handle.trim().replace(/^@+/, "")}` : "@yourhandle";
+  const headline = sampleHeadline(design.topic);
+  const font = (w: number) => ({ fontFamily: "'Poppins Display', system-ui, sans-serif", fontWeight: w });
+  return (
+    <div
+      className="relative w-full max-w-sm mx-auto rounded-2xl overflow-hidden border border-white/10 shadow-2xl shadow-black/40"
+      style={{ aspectRatio: `${fmt.width} / ${fmt.height}`, containerType: "inline-size", background: look.bg }}
+    >
+      {template === "notebook" && (
+        <>
+          <div className="absolute inset-0" style={{ backgroundImage: "repeating-linear-gradient(to bottom, transparent 0, transparent 5.1cqw, rgba(150,180,220,0.45) 5.1cqw, rgba(150,180,220,0.45) 5.3cqw)" }} />
+          <div className="absolute top-0 bottom-0" style={{ left: "13%", width: "0.3cqw", background: "rgba(232,139,139,0.8)" }} />
+        </>
+      )}
+      {template === "numbers" && (
+        <div className="absolute inset-0" style={{ background: `radial-gradient(75% 75% at 85% 10%, ${accent}59, transparent)` }} />
+      )}
+      <div
+        className="absolute inset-0 flex flex-col justify-center"
+        style={{ padding: template === "notebook" ? "0 8cqw 0 17cqw" : "0 9cqw", gap: "2.6cqw" }}
+      >
+        {template === "tweet" && (
+          <div className="flex items-center" style={{ gap: "2.2cqw" }}>
+            <span className="rounded-full flex items-center justify-center text-white" style={{ ...font(800), width: "8.5cqw", height: "8.5cqw", background: accent, fontSize: "4.4cqw" }}>
+              {(handle.replace("@", "")[0] ?? "P").toUpperCase()}
+            </span>
+            <span className="flex flex-col" style={{ lineHeight: 1.2 }}>
+              <span style={{ ...font(800), color: look.ink, fontSize: "3.2cqw" }}>Your Name</span>
+              <span style={{ ...font(600), color: look.sub, fontSize: "2.6cqw" }}>{handle}</span>
+            </span>
+          </div>
+        )}
+        {template === "numbers" && (
+          <span style={{ ...font(800), color: accent, fontSize: "24cqw", lineHeight: 0.85 }}>01</span>
+        )}
+        {template === "magazine" && (
+          <span style={{ ...font(600), color: accent, fontSize: "2.2cqw", letterSpacing: "0.4cqw", borderTop: `0.3cqw solid ${look.ink}`, paddingTop: "2cqw" }}>FEATURE</span>
+        )}
+        <div
+          style={{
+            ...(look.serif ? { fontFamily: "'DM Serif Display', Georgia, serif", fontWeight: 400 } : font(800)),
+            color: look.ink,
+            fontSize: look.serif ? "9.4cqw" : "7.6cqw",
+            lineHeight: 1.1,
+            ...(template === "notebook" ? { background: `linear-gradient(transparent 38%, ${accent}55 38%, ${accent}55 85%, transparent 85%)`, width: "fit-content" } : {}),
+          }}
+        >
+          {headline}
+        </div>
+        <p style={{ ...font(600), color: look.sub, fontSize: "3.6cqw", lineHeight: 1.45 }}>
+          The detail that makes it worth saving goes right here.
+        </p>
+      </div>
+      <span
+        className="absolute rounded-full"
+        style={{ top: "3.5cqw", right: "4.5cqw", fontSize: "2.2cqw", padding: "0.8cqw 1.8cqw", ...font(600), color: look.ink, background: template === "numbers" ? "rgba(0,0,0,0.38)" : "rgba(0,0,0,0.07)" }}
+      >
+        2/5
+      </span>
+      <span className="absolute rounded-full" style={{ right: "4.5cqw", bottom: "4.5cqw", width: "5.6cqw", height: "5.6cqw", background: accent }} />
+    </div>
+  );
+}
+
 export default function DesignPreview({ design }: { design: DesignState }) {
+  if (design.template !== "auto" && isTextTemplate(design.template)) {
+    return <TextCardPreview design={design} template={resolveTemplate(design.template)} />;
+  }
   const fmt = POST_FORMATS[design.format === "auto" ? "square" : resolveFormat(design.format)];
   const template: OverlayTemplate = design.template === "auto" ? "classic" : resolveTemplate(design.template);
   const accent = design.accent;

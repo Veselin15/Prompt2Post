@@ -25,8 +25,10 @@ import {
   resolveHeadlineCase,
   resolveTextAlign,
 } from "@/types";
-import { getFont, fontsAvailable } from "./fonts";
+import { getFont, fontsAvailable, fontFor } from "./fonts";
 import { lineWidth, capHeight, wrap, fit, linePath } from "./textlayout";
+import { isTextTemplate } from "@/types";
+import { composeTextCard } from "./textcards";
 
 export interface ComposeOptions {
   width: number;
@@ -38,6 +40,11 @@ export interface ComposeOptions {
   fontTheme?: FontTheme;
   headlineCase?: HeadlineCase;
   textAlign?: TextAlign;
+  /** 0-based position in the carousel and its length: adds "2/5" + a swipe arrow. */
+  slideIndex?: number;
+  slideTotal?: number;
+  /** Name on tweet-style cards. */
+  displayName?: string;
 }
 
 interface RenderInput {
@@ -55,6 +62,8 @@ interface RenderInput {
   fontTheme: FontTheme;
   headlineCase: HeadlineCase;
   textAlign: TextAlign;
+  slideIndex: number;
+  slideTotal: number;
 }
 
 const BODY_MAX_LINES: Record<TextAmount, number> = { minimal: 0, balanced: 2, detailed: 5 };
@@ -64,11 +73,17 @@ const BODY_FONT_PX:  Record<TextAmount, number> = { minimal: 0, balanced: 30, de
 function renderOverlay(input: RenderInput): string {
   const {
     W, H, headline, body, kicker, position, textSize, template, accent, handle,
-    textAmount, fontTheme, headlineCase, textAlign,
+    textAmount, fontTheme, headlineCase, textAlign, slideIndex, slideTotal,
   } = input;
 
-  const SB = getFont("semibold");
-  const HF = fontTheme === "editorial" ? getFont("serif") : getFont("extrabold");
+  // Each text block gets a face that has its glyphs (Cyrillic, CJK...) and
+  // loses emoji, which no bundled font can draw.
+  const rawHeadline = headlineCase === "upper" ? headline.toUpperCase() : headline;
+  const head = fontFor(fontTheme === "editorial" ? "serif" : "extrabold", rawHeadline);
+  const bodyFont = fontFor("semibold", body);
+  const kick = fontFor("semibold", kicker.toUpperCase());
+  const HF = head.font;
+  const SB = bodyFont.font;
 
   const isQuote = template === "quote";
   const align: TextAlign = isQuote ? "center" : textAlign;
@@ -110,7 +125,7 @@ function renderOverlay(input: RenderInput): string {
   };
 
   // Headline (auto-fit). text_size nudges the upper bound; editorial serif runs a touch larger.
-  const headlineText = headlineCase === "upper" ? headline.toUpperCase() : headline;
+  const headlineText = head.text;
   const capBoost = (textSize === "large" ? 8 : textSize === "small" ? -10 : 0) + (fontTheme === "editorial" ? 6 : 0);
   const hMaxLines = position === "center" || isQuote ? 4 : 3;
   const hCap = (isQuote ? 88 : 96) + capBoost;
@@ -121,11 +136,12 @@ function renderOverlay(input: RenderInput): string {
   const hCapH = capHeight(HF, hSize);
 
   const maxBody = BODY_MAX_LINES[textAmount];
-  const bodyLines = body && maxBody > 0 ? wrap(SB, body, bodyMax, maxW).slice(0, maxBody) : [];
+  const bodyLines = bodyFont.text && maxBody > 0 ? wrap(SB, bodyFont.text, bodyMax, maxW).slice(0, maxBody) : [];
   // Tighter leading for detailed (more lines) so the block stays on-screen
   const bodyLead = Math.round(bodyMax * (textAmount === "detailed" ? 1.28 : 1.34));
 
-  const gapKicker = kicker ? Math.round(20 * scale) : 0;
+  const kickerText = kick.text;
+  const gapKicker = kickerText ? Math.round(20 * scale) : 0;
   const gapBar    = showBar ? Math.round(26 * scale) : 0;
   // Slightly more breathing room before the body when there's more of it
   const gapBody   = bodyLines.length ? Math.round((textAmount === "detailed" ? 28 : 24) * scale) : 0;
@@ -134,7 +150,7 @@ function renderOverlay(input: RenderInput): string {
 
   const blockH =
     quoteMarkH + gapQuote +
-    (kicker ? kCapH + gapKicker : 0) +
+    (kickerText ? kCapH + gapKicker : 0) +
     hLines.length * hLead +
     (showBar ? gapBar + barH : 0) +
     (bodyLines.length ? gapBody + bodyLines.length * bodyLead : 0);
@@ -204,8 +220,8 @@ function renderOverlay(input: RenderInput): string {
     y += quoteMarkH + gapQuote;
   }
 
-  if (kicker) {
-    els.push(emit(SB, kicker.toUpperCase(), kSize, y + kCapH, accent, { tracking: kTrack }));
+  if (kickerText) {
+    els.push(emit(kick.font, kickerText, kSize, y + kCapH, accent, { tracking: kTrack }));
     y += kCapH + gapKicker;
   }
 
@@ -233,17 +249,65 @@ function renderOverlay(input: RenderInput): string {
   }
 
   if (handle) {
-    els.push(emit(SB, handle, handleSize, H - Math.round(H * 0.045), "#ffffff", {
+    const h = fontFor("semibold", handle);
+    els.push(emit(h.font, h.text, handleSize, H - Math.round(H * 0.045), "#ffffff", {
       opacity: 0.75,
       tracking: 1 * scale,
     }));
   }
+
+  els.push(carouselChrome(W, H, slideIndex, slideTotal, accent, "dark"));
 
   return `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
     <defs>${defs.join("")}</defs>
     ${backing}
     ${els.join("\n")}
   </svg>`;
+}
+
+/**
+ * Carousel navigation cues: a "2/5" counter top-right on every slide and a
+ * swipe arrow bottom-right on all but the last — the cue that gets people to
+ * swipe. Empty for single posts.
+ */
+export function carouselChrome(
+  W: number,
+  H: number,
+  index: number,
+  total: number,
+  accent: string,
+  surface: "dark" | "light"
+): string {
+  if (total <= 1 || index < 0) return "";
+  const scale = W / 1080;
+  const SB = getFont("semibold");
+  const label = `${index + 1}/${total}`;
+  const size = Math.round(24 * scale);
+  const padX = Math.round(16 * scale);
+  const pillH = Math.round(44 * scale);
+  const textW = lineWidth(SB, label, size);
+  const pillW = Math.round(textW + padX * 2);
+  const x = W - Math.round(W * 0.045) - pillW;
+  const y = Math.round(H * 0.035);
+  const bg = surface === "dark" ? "#000000" : "#111111";
+  const bgOpacity = surface === "dark" ? 0.38 : 0.07;
+  const fg = surface === "dark" ? "#ffffff" : "#222222";
+  let out =
+    `<rect x="${x}" y="${y}" width="${pillW}" height="${pillH}" rx="${pillH / 2}" fill="${bg}" opacity="${bgOpacity}"/>` +
+    linePath(SB, label, x + padX, y + pillH / 2 + capHeight(SB, size) / 2, size, fg, 0.9);
+
+  if (index < total - 1) {
+    const r = Math.round(30 * scale);
+    const cx = W - Math.round(W * 0.045) - r;
+    const cy = H - Math.round(H * 0.045) - r;
+    const a = Math.round(9 * scale);
+    const sw = Math.max(2, Math.round(4 * scale));
+    out +=
+      `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${accent}" opacity="0.92"/>` +
+      `<path d="M ${cx - a} ${cy} L ${cx + a} ${cy} M ${cx + a * 0.15} ${cy - a * 0.85} L ${cx + a} ${cy} L ${cx + a * 0.15} ${cy + a * 0.85}" ` +
+      `stroke="#ffffff" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+  }
+  return out;
 }
 
 /** Last-resort overlay if the bundled fonts can't be loaded — keeps generation alive. */
@@ -268,6 +332,15 @@ export async function composeSlide(
 ): Promise<Buffer> {
   const W = opts.width;
   const H = opts.height;
+
+  // Text-first styles are whole designed cards, not an overlay on a photo
+  if (isTextTemplate(opts.template)) {
+    return composeTextCard(slide, opts);
+  }
+  if (slide.card_style && isTextTemplate(slide.card_style)) {
+    return composeTextCard(slide, { ...opts, template: slide.card_style });
+  }
+
   const input: RenderInput = {
     W,
     H,
@@ -283,6 +356,8 @@ export async function composeSlide(
     fontTheme: resolveFontTheme(opts.fontTheme),
     headlineCase: resolveHeadlineCase(opts.headlineCase),
     textAlign: resolveTextAlign(opts.textAlign),
+    slideIndex: opts.slideIndex ?? -1,
+    slideTotal: opts.slideTotal ?? 0,
   };
 
   const overlaySvg = fontsAvailable() ? renderOverlay(input) : fallbackOverlay(input);

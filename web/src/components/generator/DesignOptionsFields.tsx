@@ -19,6 +19,7 @@ import {
 import {
   POST_FORMATS,
   OVERLAY_TEMPLATES,
+  isTextTemplate,
   TEXT_AMOUNTS,
   FONT_THEMES,
   LANGUAGES,
@@ -53,6 +54,8 @@ import {
 } from "./design-form-ui";
 
 const TEMPLATE_OPTIONS: ("auto" | OverlayTemplate)[] = ["auto", "classic", "banner", "quote", "minimal"];
+/** Top-level look: AI photo slides, or one of the text-first card styles. */
+const LOOK_OPTIONS: ("photo" | OverlayTemplate)[] = ["photo", "tweet", "notebook", "numbers", "magazine"];
 
 export interface DesignOptionValues {
   tone: string;
@@ -163,19 +166,56 @@ export default function DesignOptionsFields({
         </div>
         {showSlides && onNumSlidesChange && (
           <div>
-            <Label>Slides (max {maxSlides})</Label>
+            <Label>Slides</Label>
             <div className="flex gap-1.5 flex-wrap">
-              {SLIDE_COUNTS.filter((n) => n <= maxSlides).map((n) => (
+              {SLIDE_COUNTS.map((n) => (
                 <Pill
                   key={n}
                   active={numSlides === n}
                   onClick={() => onNumSlidesChange(n)}
+                  locked={n > maxSlides}
+                  lockedMsg={`Free plan makes up to ${maxSlides} slides. Upgrade to Pro for up to 10.`}
                 >
                   {n}
                 </Pill>
               ))}
             </div>
+            {maxSlides < 10 && (
+              <p className="mt-1.5 text-[11px] text-white/40">
+                Free plan: up to {maxSlides} slides. Longer outlines are condensed to fit.{" "}
+                <Link href="/pricing" className="text-brand-300 hover:text-brand-200 underline-offset-2 hover:underline">
+                  Pro makes up to 10
+                </Link>
+              </p>
+            )}
           </div>
+        )}
+      </div>
+
+      <div>
+        <Label>Carousel style</Label>
+        <div className="flex gap-1.5 flex-wrap">
+          {LOOK_OPTIONS.map((l) => {
+            const isPhoto = l === "photo";
+            const active = isPhoto ? !isTextTemplate(template) : template === l;
+            return (
+              <Pill
+                key={l}
+                active={active}
+                onClick={() => onChange("template", isPhoto ? "auto" : (l as OverlayTemplate))}
+                title={isPhoto ? "AI-generated photo behind your text" : OVERLAY_TEMPLATES[l as OverlayTemplate].hint}
+                locked={!isPhoto && !lim.templates.includes(l as OverlayTemplate)}
+                lockedMsg={!isPhoto ? `Upgrade to Pro to unlock the ${OVERLAY_TEMPLATES[l as OverlayTemplate].label} style` : undefined}
+              >
+                {isPhoto ? "AI photos" : OVERLAY_TEMPLATES[l as OverlayTemplate].label}
+              </Pill>
+            );
+          })}
+        </div>
+        {isTextTemplate(template) && (
+          <p className="mt-1.5 text-[11px] text-white/40">
+            Text-first design, no photo: ready in seconds.
+          </p>
         )}
       </div>
 
@@ -286,6 +326,7 @@ export default function DesignOptionsFields({
                   <Label>Text layout</Label>
                   <div className="flex gap-1.5 flex-wrap">
                     {TEMPLATE_OPTIONS.map((t) => {
+                      if (isTextTemplate(template)) return null;
                       const isLocked = t !== "auto" && !lim.templates.includes(t);
                       return (
                         <Pill
