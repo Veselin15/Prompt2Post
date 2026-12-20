@@ -285,9 +285,10 @@ export default function GeneratorForm({
       textAlign: align,
       textAmount,
       handle,
+      displayName,
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [topic, format, template, accent, fontTheme, headlineCase, align, textAmount, handle]);
+  }, [topic, format, template, accent, fontTheme, headlineCase, align, textAmount, handle, displayName]);
 
   /** Drop a rich, specific prompt into the topic box (never repeats the current one). */
   function surpriseMe() {
@@ -491,7 +492,7 @@ export default function GeneratorForm({
         <input
           value={displayName}
           onChange={(e) => setDisplayName(e.target.value.slice(0, 40))}
-          placeholder="Name shown on your tweet cards (e.g. Alex Rivera)"
+          placeholder="Name on your cards (leave empty to use your account name)"
           disabled={isGenerating}
           className="w-full bg-white/5 border border-white/10 rounded-xl px-3.5 py-2.5 text-white placeholder-white/25 text-xs outline-none focus:border-brand-500/60"
         />

@@ -1,4 +1,4 @@
-import { auth } from "@clerk/nextjs/server";
+import { auth, currentUser } from "@clerk/nextjs/server";
 import { NextRequest } from "next/server";
 import { planStructure, developBrief, writeContent } from "@/lib/ai/groq";
 import { renderSlide, decodePhoto } from "@/lib/image/render-slide";
@@ -182,7 +182,13 @@ export async function POST(req: NextRequest) {
       structure.accent_color = resolveAccent(accentColor);
       structure.handle = limits.watermark ? resolveHandle(handle) : "";
       // Tweet cards show a name; it's part of the card design, so every plan gets it.
-      structure.display_name = typeof displayName === "string" ? displayName.trim().slice(0, 40) : "";
+      // Blank name → the account's own name, never a "Your Name" placeholder.
+      let cardName = typeof displayName === "string" ? displayName.trim().slice(0, 40) : "";
+      if (!cardName && structure.template === "tweet") {
+        const u = await currentUser().catch(() => null);
+        cardName = ([u?.firstName, u?.lastName].filter(Boolean).join(" ") || u?.username || "").slice(0, 40);
+      }
+      structure.display_name = cardName;
       structure.text_amount = limits.text_amounts.includes(resolveTextAmount(textAmount))
         ? resolveTextAmount(textAmount)
         : "balanced";

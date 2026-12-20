@@ -207,14 +207,22 @@ export default function DesignOptionsFields({
                 locked={!isPhoto && !lim.templates.includes(l as OverlayTemplate)}
                 lockedMsg={!isPhoto ? `Upgrade to Pro to unlock the ${OVERLAY_TEMPLATES[l as OverlayTemplate].label} style` : undefined}
               >
-                {isPhoto ? "AI photos" : OVERLAY_TEMPLATES[l as OverlayTemplate].label}
+                {isPhoto ? "AI photos" : `${OVERLAY_TEMPLATES[l as OverlayTemplate].label} · text`}
               </Pill>
             );
           })}
         </div>
         {isTextTemplate(template) && (
-          <p className="mt-1.5 text-[11px] text-white/40">
-            Text-first design, no photo: ready in seconds.
+          <p className="mt-2 rounded-lg border border-amber-400/20 bg-amber-400/[0.06] px-2.5 py-1.5 text-[11px] text-amber-200/90">
+            Text-only style: slides are clean text cards with <strong>no pictures</strong>.{" "}
+            <button
+              type="button"
+              onClick={() => onChange("template", "auto")}
+              className="underline underline-offset-2 hover:text-amber-100"
+            >
+              Switch to AI photos
+            </button>{" "}
+            if you want images.
           </p>
         )}
       </div>

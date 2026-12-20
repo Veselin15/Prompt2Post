@@ -84,8 +84,9 @@ function tweetCard(c: CardCtx): string {
   const { W, H, S, slide, accent } = c;
   const pad = Math.round(W * 0.09);
   const maxW = W - pad * 2;
-  const name = c.displayName || c.handle.replace(/^@/, "") || "Your Name";
-  const handle = c.handle || "@yourhandle";
+  const name = c.displayName || c.handle.replace(/^@/, "") || "Creator";
+  // No handle set → show just the name, never a placeholder handle.
+  const handle = c.handle || "";
 
   const nameF = fontFor("extrabold", name);
   const handleF = fontFor("semibold", handle);
@@ -115,8 +116,12 @@ function tweetCard(c: CardCtx): string {
   const textX = pad + avatarR * 2 + Math.round(24 * S);
   const nameSize = Math.round(34 * S);
   const handleSize = Math.round(28 * S);
-  svg += linePath(nameF.font, nameF.text, textX, ay - Math.round(6 * S), nameSize, "#0f1419");
-  svg += linePath(handleF.font, handleF.text, textX, ay + Math.round(36 * S), handleSize, "#536471");
+  if (handle) {
+    svg += linePath(nameF.font, nameF.text, textX, ay - Math.round(6 * S), nameSize, "#0f1419");
+    svg += linePath(handleF.font, handleF.text, textX, ay + Math.round(36 * S), handleSize, "#536471");
+  } else {
+    svg += linePath(nameF.font, nameF.text, textX, ay + capHeight(nameF.font, nameSize) / 2, nameSize, "#0f1419");
+  }
 
   y += headerH + gapHeader;
   const h = drawLines(stack.h, pad, y, "#0f1419");

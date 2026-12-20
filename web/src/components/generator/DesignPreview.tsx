@@ -24,6 +24,8 @@ export interface DesignState {
   textAlign: TextAlign;
   textAmount: TextAmount;
   handle: string;
+  /** Name on tweet cards; blank uses the account name when generating. */
+  displayName?: string;
 }
 
 function sampleHeadline(topic: string): string {
@@ -45,7 +47,8 @@ function TextCardPreview({ design, template }: { design: DesignState; template: 
   const fmt = POST_FORMATS[design.format === "auto" ? "portrait" : resolveFormat(design.format)];
   const look = CARD_LOOK[template];
   const accent = design.accent;
-  const handle = design.handle.trim() ? `@${design.handle.trim().replace(/^@+/, "")}` : "@yourhandle";
+  const handle = design.handle.trim() ? `@${design.handle.trim().replace(/^@+/, "")}` : "";
+  const cardName = design.displayName?.trim() || "Your account name";
   const headline = sampleHeadline(design.topic);
   const font = (w: number) => ({ fontFamily: "'Poppins Display', system-ui, sans-serif", fontWeight: w });
   return (
@@ -69,11 +72,11 @@ function TextCardPreview({ design, template }: { design: DesignState; template: 
         {template === "tweet" && (
           <div className="flex items-center" style={{ gap: "2.2cqw" }}>
             <span className="rounded-full flex items-center justify-center text-white" style={{ ...font(800), width: "8.5cqw", height: "8.5cqw", background: accent, fontSize: "4.4cqw" }}>
-              {(handle.replace("@", "")[0] ?? "P").toUpperCase()}
+              {(design.displayName?.trim()[0] ?? handle.replace("@", "")[0] ?? "P").toUpperCase()}
             </span>
             <span className="flex flex-col" style={{ lineHeight: 1.2 }}>
-              <span style={{ ...font(800), color: look.ink, fontSize: "3.2cqw" }}>Your Name</span>
-              <span style={{ ...font(600), color: look.sub, fontSize: "2.6cqw" }}>{handle}</span>
+              <span style={{ ...font(800), color: look.ink, fontSize: "3.2cqw" }}>{cardName}</span>
+              {handle && <span style={{ ...font(600), color: look.sub, fontSize: "2.6cqw" }}>{handle}</span>}
             </span>
           </div>
         )}
