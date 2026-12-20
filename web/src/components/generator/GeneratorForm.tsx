@@ -578,7 +578,7 @@ export default function GeneratorForm({
       </AnimatePresence>
 
       {/* ── Submit — sticks to the bottom of the screen so it's always reachable ── */}
-      <div className="sticky bottom-0 z-10 -mx-5 -mb-5 px-5 pb-5 pt-3 rounded-b-2xl bg-gradient-to-t from-[#0d0d14] via-[#0d0d14]/95 to-transparent">
+      <div className="sticky bottom-0 z-10 -mx-5 -mb-5 px-5 pb-5 pt-3 rounded-b-2xl bg-gradient-to-t from-[#0c0c13] from-75% to-transparent">
       <motion.button
         type="submit"
         disabled={!canSubmit}
@@ -586,7 +586,7 @@ export default function GeneratorForm({
         className={clsx(
           "w-full flex items-center justify-center gap-2 py-3.5 rounded-2xl font-semibold text-sm transition-colors outline-none focus-visible:ring-2 focus-visible:ring-brand-300",
           !canSubmit
-            ? "bg-white/[0.06] text-white/35 cursor-not-allowed"
+            ? "bg-[#1b1b26] border border-white/10 text-white/40 cursor-not-allowed"
             : "bg-gradient-to-r from-brand-600 to-purple-600 hover:from-brand-500 hover:to-purple-500 text-white shadow-lg shadow-brand-900/40"
         )}
       >
