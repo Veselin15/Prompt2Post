@@ -54,7 +54,9 @@ function getClient(): Groq {
   if (!_client) {
     const key = process.env.GROQ_API_KEY;
     if (!key) throw new Error("GROQ_API_KEY is not set");
-    _client = new Groq({ apiKey: key });
+    // No hidden SDK retries: on a 429 the SDK would sleep for Groq's retry-after
+    // (several seconds) before we ever get to switch models. Our callers retry.
+    _client = new Groq({ apiKey: key, maxRetries: 0, timeout: 45_000 });
   }
   return _client;
 }
@@ -113,8 +115,18 @@ function contentOf(res: unknown): string {
  * unavailable, retries on the best live model, so neither an env override nor a
  * Groq deprecation can brick generation.
  */
+// Models that just hit their per-minute limit are skipped for a minute, so later
+// calls go straight to a model with headroom instead of failing first.
+const limitedUntil = new Map<string, number>();
+const MODEL_COOLDOWN = 60 * 1000;
+
 async function createCompletion(params: CreateParams): Promise<string> {
   const groq = getClient();
+  const requested = String(params.model);
+  if ((limitedUntil.get(requested) ?? 0) > Date.now()) {
+    const alt = await liveFallbackModel(requested);
+    if (alt) params = { ...params, model: alt };
+  }
   try {
     return contentOf(await groq.chat.completions.create(withReasoningOff(params)));
   } catch (err) {
@@ -123,6 +135,7 @@ async function createCompletion(params: CreateParams): Promise<string> {
     // answers in seconds instead.
     const limited = isRateLimitError(err);
     if (!isModelError(err) && !limited) throw err;
+    if (limited) limitedUntil.set(String(params.model), Date.now() + MODEL_COOLDOWN);
     const fallback = await liveFallbackModel(String(params.model));
     if (!fallback) throw err;
     console.warn(`[groq] model ${params.model} ${limited ? "rate-limited" : "unavailable"}, using ${fallback}`);

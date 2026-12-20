@@ -365,9 +365,8 @@ export async function POST(req: NextRequest) {
         );
         if (failure) throw failure.reason;
       } else {
-        // Free / Pro: a few at a time. One-by-one made a 6-slide post wait for six
-        // image round trips in a row; 3 lanes cut that to two without hammering
-        // the free image providers.
+        // Free / Pro: up to 5 at a time, so a typical 5-slide post is one round of
+        // ~2 s image calls. Creator (priority) runs every slide at once above.
         let next = 0;
         const lane = async () => {
           while (next < rawSlides.length) {
@@ -376,7 +375,7 @@ export async function POST(req: NextRequest) {
           }
         };
         const results = await Promise.allSettled(
-          Array.from({ length: Math.min(3, rawSlides.length) }, lane)
+          Array.from({ length: Math.min(5, rawSlides.length) }, lane)
         );
         const failure = results.find(
           (r): r is PromiseRejectedResult => r.status === "rejected"
