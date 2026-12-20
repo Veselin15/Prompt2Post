@@ -154,7 +154,7 @@ async function fetchPollinations(
  * with the "Workers AI" permission). Output is 1024x1024; the compositor
  * crops it to the post's aspect ratio.
  */
-async function fetchCloudflare(prompt: string, opts: ImageOptions, seed: number): Promise<Buffer | null> {
+async function fetchCloudflare(prompt: string, opts: ImageOptions): Promise<Buffer | null> {
   const account = process.env.CLOUDFLARE_ACCOUNT_ID;
   const token = process.env.CLOUDFLARE_AI_TOKEN;
   if (!account || !token) return null;
@@ -171,7 +171,9 @@ async function fetchCloudflare(prompt: string, opts: ImageOptions, seed: number)
         {
           method: "POST",
           headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-          body: JSON.stringify({ prompt: full, steps: 8, seed: (seed * 7919 + attempt) % 2_147_483_647 }),
+          // flux-1-schnell's schema accepts only prompt + steps (a "seed" field is a 400);
+          // its output already varies per request.
+          body: JSON.stringify({ prompt: full, steps: 8 }),
           signal: controller.signal,
         }
       );
@@ -216,7 +218,7 @@ export async function fetchImage(
 ): Promise<{ buffer: Buffer; source: ImageSource }> {
   const fromPollinations = await fetchPollinations(prompt, opts, seed, retries);
   if (fromPollinations) return { buffer: fromPollinations, source: "pollinations" };
-  const fromCloudflare = await fetchCloudflare(prompt, opts, seed);
+  const fromCloudflare = await fetchCloudflare(prompt, opts);
   if (fromCloudflare) return { buffer: fromCloudflare, source: "cloudflare" };
   console.warn("[images] no provider produced an image, using placeholder");
   return {
