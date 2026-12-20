@@ -72,8 +72,11 @@ function decodeEntities(s: string): string {
     .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)));
 }
 
+// A tag, skipping over quoted attribute values (which may contain ">")
+const TAG_RE = /<(?:"[^"]*"|'[^']*'|[^'">])*>/g;
+
 function stripTags(html: string): string {
-  return decodeEntities(html.replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim();
+  return decodeEntities(html.replace(TAG_RE, " ")).replace(/\s+/g, " ").trim();
 }
 
 /** Readable text: headings, paragraphs and list items from the main content. */
@@ -91,7 +94,7 @@ export function extractArticle(html: string): { title: string; text: string } {
     /<main[\s\S]*?<\/main>/i.exec(clean)?.[0] ??
     clean;
   const blocks: string[] = [];
-  const re = /<(h[1-4]|p|li|blockquote)[^>]*>([\s\S]*?)<\/\1>/gi;
+  const re = /<(h[1-4]|p|li|blockquote)\b(?:"[^"]*"|'[^']*'|[^'">])*>([\s\S]*?)<\/\1>/gi;
   let m: RegExpExecArray | null;
   while ((m = re.exec(scope))) {
     const t = stripTags(m[2]);

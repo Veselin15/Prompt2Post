@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { SITE_URL } from "@/lib/seo";
 
 /**
  * Invite links: /r/{code} remembers who sent the visitor for 30 days, then
@@ -7,7 +8,9 @@ import { NextRequest, NextResponse } from "next/server";
  */
 export async function GET(req: NextRequest, { params }: { params: Promise<{ code: string }> }) {
   const { code } = await params;
-  const res = NextResponse.redirect(new URL("/sign-up?ref=invite", req.url));
+  // Absolute public URL: behind the proxy req.url is the container's address
+  void req;
+  const res = NextResponse.redirect(new URL("/sign-up?ref=invite", SITE_URL));
   if (/^[a-z0-9]{6,12}$/i.test(code)) {
     res.cookies.set("p2p_ref", code.toLowerCase(), {
       maxAge: 60 * 60 * 24 * 30,

@@ -140,7 +140,7 @@ export function outlineNote(topic: string, numSlides: number, requestedSlides?: 
   if (!looksLikeOutline(topic)) return "";
   const fit =
     requestedSlides && requestedSlides > numSlides
-      ? ` The user planned ${requestedSlides} slides but this post has ${numSlides}: keep their title and fit ALL of their points into ${numSlides} slides by merging neighbouring points.`
+      ? ` The user planned ${requestedSlides} slides but this post has ${numSlides}. Keep their title on the cover, then split ALL of their remaining points evenly across the ${Math.max(1, numSlides - 1)} content slide(s): each content slide's headline names its group (e.g. "Workflows 1-4: Paperwork"), and its body lists EVERY point in that group in 2-5 words each, separated by " · ". Every point from their outline must appear somewhere; this overrides the TEXT AMOUNT word limits. A closing CTA point they asked for goes at the end of the last slide's body.`
       : "";
   return `\nUSER OUTLINE DETECTED: the topic below is the user's own plan. Use their title as the cover headline and follow their points in order.${fit}\n`;
 }

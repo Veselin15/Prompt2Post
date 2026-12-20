@@ -36,7 +36,7 @@ export const IDEA_NICHES: IdeaNiche[] = Object.entries(
   intro: n.intro.slice(0, 2),
   ideas: n.ideas.slice(0, 12).map((i) => ({
     ...i,
-    slides: (i.slides ?? []).slice(0, 6),
+    slides: (i.slides ?? []).slice(0, 9),
     style: (STYLES.has(i.style) ? i.style : "photo") as IdeaStyle,
   })),
   faq: n.faq.slice(0, 3),
