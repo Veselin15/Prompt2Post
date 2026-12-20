@@ -149,7 +149,7 @@ export default function DesignOptionsFields({
         </div>
       </div>
 
-      <div className={showSlides ? "grid grid-cols-2 gap-3" : undefined}>
+      <div className={showSlides ? "grid grid-cols-1 sm:grid-cols-2 gap-3" : undefined}>
         <div>
           <Label>Tone</Label>
           <select
@@ -167,7 +167,7 @@ export default function DesignOptionsFields({
         {showSlides && onNumSlidesChange && (
           <div>
             <Label>Slides</Label>
-            <div className="flex gap-1.5 flex-wrap">
+            <div className="grid grid-cols-5 gap-1.5">
               {SLIDE_COUNTS.map((n) => (
                 <Pill
                   key={n}

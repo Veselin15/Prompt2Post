@@ -576,16 +576,17 @@ export default function GeneratorForm({
         )}
       </AnimatePresence>
 
-      {/* ── Submit ── */}
+      {/* ── Submit — sticks to the bottom of the screen so it's always reachable ── */}
+      <div className="sticky bottom-0 z-10 -mx-5 -mb-5 px-5 pb-5 pt-3 rounded-b-2xl bg-gradient-to-t from-[#0d0d14] via-[#0d0d14]/95 to-transparent">
       <motion.button
         type="submit"
         disabled={!canSubmit}
         whileTap={canSubmit ? { scale: 0.98 } : undefined}
         className={clsx(
-          "w-full flex items-center justify-center gap-2 py-3.5 rounded-2xl font-semibold text-sm transition-colors",
+          "w-full flex items-center justify-center gap-2 py-3.5 rounded-2xl font-semibold text-sm transition-colors outline-none focus-visible:ring-2 focus-visible:ring-brand-300",
           !canSubmit
-            ? "bg-white/5 text-white/30 cursor-not-allowed"
-            : "bg-brand-600 hover:bg-brand-500 text-white shadow-lg shadow-brand-900/30"
+            ? "bg-white/[0.06] text-white/35 cursor-not-allowed"
+            : "bg-gradient-to-r from-brand-600 to-purple-600 hover:from-brand-500 hover:to-purple-500 text-white shadow-lg shadow-brand-900/40"
         )}
       >
         {isGenerating ? (
@@ -600,6 +601,12 @@ export default function GeneratorForm({
           </>
         )}
       </motion.button>
+      {!canSubmit && !isGenerating && (
+        <p className="mt-2 text-center text-[11px] text-white/35">
+          {mode === "link" ? "Paste a valid article link to start." : "Type a topic above to start."}
+        </p>
+      )}
+      </div>
     </form>
   );
 }

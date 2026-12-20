@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 import { toast } from "sonner";
 import { AnimatePresence, motion } from "framer-motion";
 import { Zap } from "lucide-react";
@@ -179,6 +179,13 @@ export default function CreatePageClient({ planKey, limits, postsThisMonth, pref
   }
 
   const showResult  = isGenerating || slides.length > 0 || structure !== null;
+
+  // On phones the result appears above the form, so bring it into view when
+  // a generation starts (the user is scrolled down at the Generate button).
+  useEffect(() => {
+    if (!isGenerating || window.innerWidth >= 1024) return;
+    document.querySelector("main")?.scrollTo({ top: 0, behavior: "smooth" });
+  }, [isGenerating]);
   const activeStage = progress?.value === 100
     ? 3
     : progress
@@ -204,7 +211,7 @@ export default function CreatePageClient({ planKey, limits, postsThisMonth, pref
             )}
           </div>
           <p className="text-white/50 text-sm mt-1">
-            Describe a topic, dial in the look on the right, and generate a ready-to-post carousel.
+            Describe a topic, pick a look, and get a ready-to-post carousel in seconds.
           </p>
         </div>
         {post && !isGenerating && (
@@ -218,8 +225,8 @@ export default function CreatePageClient({ planKey, limits, postsThisMonth, pref
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,400px)]">
-        {/* ── Left: controls + progress — form appears below preview on mobile ── */}
-        <div className="min-w-0 space-y-4 order-2 lg:order-1">
+        {/* ── Left: controls + progress. On phones the form comes first until there is a result. ── */}
+        <div className={clsx("min-w-0 space-y-4 lg:order-1", showResult ? "order-2" : "order-1")}>
           <QuickStarts currentTopic={design.topic} disabled={isGenerating} />
 
           <div className="glass rounded-2xl p-5">
@@ -336,8 +343,8 @@ export default function CreatePageClient({ planKey, limits, postsThisMonth, pref
           )}
         </div>
 
-        {/* ── Right: live preview → result — shown first on mobile ── */}
-        <div className="min-w-0 space-y-4 lg:sticky lg:top-6 self-start order-1 lg:order-2">
+        {/* ── Right: live preview → result (shown first on phones once generating) ── */}
+        <div className={clsx("min-w-0 space-y-4 lg:sticky lg:top-6 self-start lg:order-2", showResult ? "order-1" : "order-2")}>
           <AnimatePresence mode="wait">
             {showResult ? (
               <motion.div
@@ -372,7 +379,9 @@ export default function CreatePageClient({ planKey, limits, postsThisMonth, pref
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
               >
-                <DesignPreview design={design} />
+                <div className="mx-auto max-w-[300px] sm:max-w-sm lg:max-w-none">
+                  <DesignPreview design={design} />
+                </div>
                 <p className="text-center text-[11px] text-white/30 mt-3">
                   Live preview · final images use AI-generated backgrounds
                 </p>

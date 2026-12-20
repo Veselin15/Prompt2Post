@@ -69,7 +69,7 @@ export function Pill({
         type="button"
         onClick={() => toast.info(lockedMsg ?? "Upgrade your plan to unlock this feature")}
         title={lockedMsg}
-        className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-white/[0.03] text-white/25 border border-white/[0.06] cursor-pointer"
+        className="flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-white/[0.03] text-white/25 border border-white/[0.06] cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-brand-400/70"
       >
         {children}
         <Lock className="w-2.5 h-2.5 ml-0.5 shrink-0" />
@@ -82,7 +82,7 @@ export function Pill({
       onClick={onClick}
       title={title}
       className={clsx(
-        "flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors capitalize",
+        "flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors capitalize outline-none focus-visible:ring-2 focus-visible:ring-brand-400/70",
         active
           ? "bg-brand-600 text-white shadow-sm shadow-brand-900/40"
           : "bg-white/5 text-white/60 hover:bg-white/10"

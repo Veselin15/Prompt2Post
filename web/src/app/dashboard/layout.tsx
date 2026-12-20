@@ -7,7 +7,8 @@ export default function DashboardLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex h-[100dvh] overflow-hidden bg-[#08080d]">
+    <div className="flex h-[100dvh] overflow-hidden bg-[#08080d] pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0">
+      {/* bottom padding keeps the scroll area above the phone tab bar */}
       <Sidebar />
       <CommandPaletteLazy />
       {/* pt-14 clears the fixed mobile top bar; desktop has the sidebar instead */}

@@ -22,6 +22,7 @@ import {
   Circle,
   Rocket,
   Activity,
+  CalendarDays,
 } from "lucide-react";
 
 export default async function DashboardOverview() {
@@ -47,6 +48,7 @@ export default async function DashboardOverview() {
 
   const maxDaily = Math.max(1, ...activity.map((d) => d.count));
   const activityTotal = activity.reduce((sum, d) => sum + d.count, 0);
+  const thisWeek = activity.slice(-7).reduce((sum, d) => sum + d.count, 0);
 
   const postsLeft = limits.posts_per_month === Infinity
     ? Infinity
@@ -73,6 +75,11 @@ export default async function DashboardOverview() {
       label: "Slides generated",
       value: stats.total_slides,
     },
+    {
+      icon: <CalendarDays className="w-4 h-4 text-emerald-400" />,
+      label: "Posts this week",
+      value: thisWeek,
+    },
   ];
 
   // ── Onboarding checklist — built from real account state ──
@@ -95,7 +102,8 @@ export default async function DashboardOverview() {
 
   return (
     <div className="p-4 sm:p-6 lg:p-8 max-w-4xl mx-auto">
-      <div className="mb-8">
+      <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+        <div>
         <h1 className="text-2xl font-bold">Hey, {name} 👋</h1>
         <p className="text-white/50 text-sm mt-1">
           Ready to create? You have{" "}
@@ -104,6 +112,13 @@ export default async function DashboardOverview() {
           </span>{" "}
           posts left this month.
         </p>
+        </div>
+        <Link
+          href="/dashboard/create"
+          className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-brand-600 to-purple-600 hover:from-brand-500 hover:to-purple-500 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-brand-900/30 transition-colors"
+        >
+          <PlusCircle className="w-4 h-4" /> New post
+        </Link>
       </div>
 
       {/* Onboarding checklist */}
