@@ -240,7 +240,15 @@ export function photoQuery(prompt: string): string {
   return words.slice(0, 5).join(" ");
 }
 
+// Pixabay's terms ask for search results to be cached for 24 hours.
+const stockCache = new Map<string, { at: number; urls: string[] }>();
+const STOCK_TTL = 24 * 60 * 60 * 1000;
+
 async function pixabaySearch(query: string, orientation: string, key: string): Promise<string[]> {
+  const cacheKey = `${orientation}|${query}`;
+  const hit = stockCache.get(cacheKey);
+  if (hit && Date.now() - hit.at < STOCK_TTL) return hit.urls;
+  if (stockCache.size > 2000) stockCache.clear();
   const url =
     `https://pixabay.com/api/?key=${encodeURIComponent(key)}&q=${encodeURIComponent(query)}` +
     `&image_type=photo&orientation=${orientation}&safesearch=true&per_page=20&min_width=1000`;
@@ -250,7 +258,9 @@ async function pixabaySearch(query: string, orientation: string, key: string): P
     return [];
   }
   const data = (await res.json()) as { hits?: { largeImageURL: string }[] };
-  return (data.hits ?? []).map((h) => h.largeImageURL).filter(Boolean);
+  const urls = (data.hits ?? []).map((h) => h.largeImageURL).filter(Boolean);
+  stockCache.set(cacheKey, { at: Date.now(), urls });
+  return urls;
 }
 
 /**
